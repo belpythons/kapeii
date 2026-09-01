@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-muted">Total: <strong th:text="${parameters.size()}">0</strong> parameters</span>
+        <a th:if="${pageActions['/admin/parameter'] != null and pageActions['/admin/parameter'].contains('CREATE')}"
+           th:href="@{/admin/parameter/new}" class="btn btn-info btn-sm text-white">
+            <i class="bi bi-plus-lg me-1"></i>New Parameter
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table id="paramTable" class="table table-hover table-sm w-100">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Parameter ID</th>
+                        <th>Value</th>
+                        <th>Description</th>
+                        <th>Updated By</th>
+                        <th>Updated Date</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p, iter : ${parameters}">
+                        <td th:text="${iter.count}">1</td>
+                        <td><code th:text="${p.paramId}">KEY</code></td>
+                        <td th:text="${p.paramValue}">value</td>
+                        <td th:text="${p.paramDesc}">desc</td>
+                        <td th:text="${p.updatedBy}">-</td>
+                        <td th:text="${#dates.format(p.updatedDate, 'dd-MM-yyyy HH:mm')}">-</td>
+                        <td class="col-actions">
+                            <a th:if="${pageActions['/admin/parameter'] != null and pageActions['/admin/parameter'].contains('UPDATE')}"
+                               th:href="@{/admin/parameter/{id}/edit(id=${p.paramId})}"
+                               class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+<th:block layout:fragment="scripts-extra">
+<script>
+$(document).ready(function() { $('#paramTable').DataTable({ pageLength: 25 }); });
+</script>
+</th:block>
+</body>
+</html>

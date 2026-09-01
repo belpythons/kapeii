@@ -1,0 +1,455 @@
+/* =========================================================
+   KPI Badak NGL — Modern Corporate Theme
+   Warna biru utama: #2B6884 (sesuai permintaan)
+   Status dokumen: hijau = tersedia, merah = belum ada
+   ========================================================= */
+
+:root{
+  --blue-900:#1c4756;   /* turunan gelap dari #2B6884, utk gradient/heading */
+  --blue-700:#2B6884;   /* warna biru utama yang diminta */
+  --blue-600:#357d9c;
+  --blue-100:#e9f1f4;
+  --red-600:#c81e2c;
+  --red-700:#a8121f;
+  --green-600:#1f9d55;
+  --green-700:#177a42;
+  --bg:#f3f5f9;
+  --card:#ffffff;
+  --line:#e2e6ef;
+  --text:#1a2233;
+  --muted:#69707f;
+  --muted-2:#9aa1b0;
+  --radius:8px;         /* ditegaskan, tidak terlalu rounded */
+  --radius-sm:6px;
+  --font: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box;}
+
+body.kpi-modern{
+  margin:0;
+  background:var(--bg);
+  font-family:var(--font);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Masthead ---------- */
+.kpi-masthead{
+  position:relative;
+  box-shadow:0 6px 18px rgba(28,71,86,.14);
+}
+.kpi-masthead img{display:block; width:100%; height:auto;}
+.kpi-topbar{
+  height:5px;
+  background:linear-gradient(90deg,var(--red-600),var(--blue-700) 45%,var(--blue-900));
+}
+
+/* ---------- App shell ---------- */
+.kpi-shell{
+  display:flex;
+  align-items:flex-start;
+  max-width:1400px;
+  margin:0 auto;
+  gap:22px;
+  padding:22px 22px 60px;
+}
+
+/* ---------- Sidebar ---------- */
+.kpi-sidebar{
+  flex:0 0 264px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  position:sticky;
+  top:22px;
+}
+.kpi-sidebar-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:13.5px;
+  color:var(--blue-900);
+  letter-spacing:.02em;
+  padding-bottom:10px;
+  margin-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.kpi-sidebar-title .dot{
+  width:9px; height:9px; border-radius:50%;
+  background:var(--red-600);
+  flex:none;
+}
+/* Menu lama (go_menu2020.js / stlib.js) dirender apa adanya di sini.
+   Widget ini mem-posisikan setiap link pakai koordinat absolut lewat
+   JS (bukan flow HTML biasa), makanya wrapper diberi ukuran & posisi
+   eksplisit yang match dengan konfigurasi width di go_menu2020.js (230px)
+   supaya link antar-tahun tidak saling tumpuk saat berpindah halaman. */
+.kpi-sidebar-menu{
+  position:relative;
+  width:230px;
+  min-height:340px;
+  overflow:visible;
+  font-size:12.5px;
+  line-height:1.9;
+}
+.kpi-sidebar-menu a{
+  color:var(--blue-700) !important;
+  text-decoration:none !important;
+  display:block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:230px;
+  padding:2px 4px;
+  border-radius:var(--radius-sm);
+}
+.kpi-sidebar-menu a:hover{
+  background:var(--blue-100);
+  color:var(--blue-900) !important;
+}
+
+/* ---------- Main column ---------- */
+.kpi-main{flex:1; min-width:0;}
+
+.kpi-page-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:18px;
+}
+.kpi-page-head h1{
+  margin:0 0 4px;
+  font-size:22px;
+  letter-spacing:.01em;
+  color:var(--blue-900);
+}
+.kpi-page-head p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ---------- Period filter chips ---------- */
+.kpi-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+.kpi-filters button{
+  appearance:none;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:12.5px;
+  font-weight:600;
+  padding:7px 14px;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.kpi-filters button:hover{border-color:var(--blue-700); color:var(--blue-900);}
+.kpi-filters button.active{
+  background:var(--blue-900);
+  border-color:var(--blue-900);
+  color:#fff;
+}
+.kpi-filters button.active[data-period="all"]{
+  background:var(--red-600);
+  border-color:var(--red-600);
+}
+
+/* ---------- Division block ---------- */
+.kpi-division{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin-bottom:18px;
+  overflow:hidden;
+}
+.kpi-division-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 18px;
+  background:linear-gradient(135deg,var(--blue-900),var(--blue-700));
+  color:#fff;
+}
+.kpi-division-head h2{
+  margin:0;
+  font-size:14.5px;
+  letter-spacing:.03em;
+  font-weight:700;
+}
+
+.kpi-row{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:14px 18px;
+  border-top:1px solid var(--line);
+}
+.kpi-row.is-main{background:var(--blue-100);}
+.kpi-row.is-sub{position:relative; padding-left:40px;}
+
+/* garis penghubung org-chart untuk sub-departemen */
+.kpi-row.is-sub::before{
+  content:"";
+  position:absolute;
+  left:22px; top:0; bottom:0;
+  width:1px;
+  background:var(--line);
+}
+.kpi-row.is-sub::after{
+  content:"";
+  position:absolute;
+  left:22px; top:26px;
+  width:12px; height:1px;
+  background:var(--line);
+}
+.kpi-row.is-sub:last-child::before{ bottom:auto; height:27px; }
+
+/* Baris departemen yang punya breakdown Section (dulu dibuka lewat show()) */
+.kpi-row.has-sections{cursor:pointer; user-select:none;}
+.kpi-row.has-sections:hover{background:var(--blue-100);}
+.kpi-caret{
+  display:inline-block;
+  margin-right:4px;
+  color:var(--blue-700);
+  transition:transform .15s ease;
+  font-size:10px;
+}
+.kpi-row.has-sections.is-open .kpi-caret{transform:rotate(90deg);}
+
+.kpi-sections{
+  display:none;
+  background:#fbfcfe;
+  border-top:1px dashed var(--line);
+}
+.kpi-sections.is-open{display:block;}
+.kpi-row.is-section{
+  padding:10px 18px 10px 58px;
+  border-top:1px solid var(--line);
+  position:relative;
+}
+.kpi-row.is-section:first-child{border-top:none;}
+.kpi-row.is-section::before{
+  content:"–";
+  position:absolute;
+  left:40px; top:9px;
+  color:var(--muted-2);
+  font-weight:700;
+}
+.kpi-row.is-section .kpi-row-name{
+  font-weight:500;
+  font-size:12px;
+  color:var(--muted);
+  flex:0 0 210px;
+  padding-top:0;
+}
+
+.kpi-row-name{
+  flex:0 0 230px;
+  min-width:0;
+  font-weight:700;
+  font-size:13px;
+  color:var(--blue-900);
+  padding-top:6px;
+}
+.kpi-row.is-sub .kpi-row-name{
+  font-weight:600;
+  font-size:12.5px;
+  color:var(--text);
+}
+
+.kpi-links{
+  flex:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* Pill status dokumen:
+   - tersedia  -> stroke/teks hijau
+   - belum ada -> stroke/teks merah   */
+.kpi-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 11px 6px 8px;
+  border-radius:var(--radius-sm);
+  font-size:11.5px;
+  font-weight:600;
+  text-decoration:none;
+  border:1.5px solid var(--green-600);
+  background:#f2fbf6;
+  color:var(--green-700);
+  transition:all .15s ease;
+  white-space:nowrap;
+}
+.kpi-pill svg{flex:none; width:13px; height:13px;}
+.kpi-pill:hover{
+  border-color:var(--green-700);
+  background:#e4f8ec;
+  transform:translateY(-1px);
+}
+.kpi-pill .lbl{color:inherit; font-weight:600; opacity:.85;}
+
+.kpi-pill.is-empty{
+  border:1.5px solid var(--red-600);
+  background:#fdf2f3;
+  color:var(--red-700);
+  cursor:default;
+}
+.kpi-pill.is-empty:hover{transform:none; background:#fdf2f3;}
+
+/* sembunyikan pill yang tidak sesuai filter aktif */
+body.kpi-modern.filtering .kpi-pill{display:none;}
+body.kpi-modern.filtering .kpi-pill.show-me{display:inline-flex;}
+
+/* ---------- Breakdown per-Section (accordion pengganti show()/onclick.js lama) ---------- */
+.kpi-row.has-sections{cursor:pointer; user-select:none;}
+.kpi-row.has-sections:hover{background:var(--blue-100);}
+.kpi-caret{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px; height:18px;
+  margin-right:6px;
+  border-radius:5px;
+  background:var(--blue-100);
+  color:var(--blue-700);
+  transition:transform .15s ease, background .15s ease;
+  vertical-align:-4px;
+}
+.kpi-caret svg{width:13px; height:13px;}
+.kpi-row.has-sections.is-open .kpi-caret{transform:rotate(90deg); background:var(--blue-700); color:#fff;}
+
+.kpi-badge{
+  display:inline-block;
+  margin-left:10px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--blue-700);
+  color:#fff;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  vertical-align:2px;
+}
+.kpi-row.has-sections:hover .kpi-badge{background:var(--blue-900);}
+
+.kpi-sections{
+  display:none;
+  position:relative;
+  padding:6px 18px 14px 96px;
+  background:#fafbfd;
+  border-top:1px dashed var(--line);
+}
+.kpi-sections.is-open{display:block;}
+/* garis vertikal penghubung, menunjukkan section ini "anak" dari baris di atasnya */
+.kpi-sections::before{
+  content:"";
+  position:absolute;
+  left:58px; top:0; bottom:14px;
+  width:1px;
+  background:var(--line);
+}
+
+.kpi-row.is-section{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:8px 0;
+  border-top:1px solid var(--line);
+}
+.kpi-row.is-section:first-child{border-top:none;}
+.kpi-row.is-section::before{
+  content:"";
+  position:absolute;
+  left:-38px; top:17px;
+  width:26px; height:1px;
+  background:var(--line);
+}
+.kpi-row.is-section .kpi-row-name{
+  flex:0 0 200px;
+  font-weight:600;
+  font-size:12px;
+  color:var(--muted);
+  padding-top:5px;
+}
+
+/* ---------- PIC page (pic.html) & grid chip ---------- */
+.kpi-pic-list{padding:8px 18px 18px;}
+.kpi-pic-loading,.kpi-pic-empty{color:var(--muted); font-size:13px; margin:12px 0;}
+.kpi-pic-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+.kpi-pic-table th{
+  text-align:left;
+  padding:8px 10px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--line);
+}
+.kpi-pic-table td{
+  padding:9px 10px;
+  border-bottom:1px solid var(--line);
+  color:var(--text);
+}
+.kpi-pic-table tr:last-child td{border-bottom:none;}
+.kpi-pic-table td:nth-child(3){color:var(--muted);}
+
+/* Chip "PIC: <nama>" + link ke pic.html di baris section grid */
+.kpi-pic-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-left:8px;
+  padding:1px 8px;
+  border-radius:999px;
+  background:var(--blue-100);
+  color:var(--blue-700);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  vertical-align:2px;
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:all .15s ease;
+  white-space:nowrap;
+}
+.kpi-pic-chip:hover{background:var(--blue-700); color:#fff; border-color:var(--blue-700);}
+.kpi-pic-chip .arrow{font-weight:700;}
+
+/* ---------- Footer ---------- */
+.kpi-footer{
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  font-size:12px;
+}
+.kpi-footer a{color:var(--blue-700); font-weight:600; text-decoration:none;}
+.kpi-footer a:hover{text-decoration:underline;}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  .kpi-shell{flex-direction:column; padding:14px;}
+  .kpi-sidebar{position:static; width:100%; flex:none;}
+  .kpi-row{flex-direction:column; gap:8px;}
+  .kpi-row.is-sub{padding-left:26px;}
+  .kpi-row.is-sub::before,.kpi-row.is-sub::after{display:none;}
+  .kpi-row-name{flex:none; padding-top:0;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .kpi-pill{transition:none;}
+}

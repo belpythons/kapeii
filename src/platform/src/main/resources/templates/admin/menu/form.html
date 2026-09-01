@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div layout:fragment="content">
+    <div class="row"><div class="col-12 col-lg-7">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/admin/menu/save}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <input type="hidden" th:field="*{menu.menuId}"/>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Menu Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{menu.menuName}" required maxlength="100"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Linked Page</label>
+                    <select class="form-select" th:field="*{menu.pageId}">
+                        <option value="">-- None (group / section header) --</option>
+                        <option th:each="p : ${allPages}"
+                                th:value="${p.pageId}"
+                                th:text="${p.pageName + ' — ' + p.pageUrl}">
+                        </option>
+                    </select>
+                    <div class="form-text">URL is sourced from the selected page; updates there propagate automatically.</div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Icon (Bootstrap Icon class)</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i id="iconPreview"></i></span>
+                            <input type="text" class="form-control" id="menuIcon" th:field="*{menu.menuIcon}"
+                                   maxlength="50" placeholder="bi bi-house-door  or  fa-solid fa-house"/>
+                            <button type="button" class="btn btn-outline-secondary" id="btnPickIcon"
+                                    title="Browse icons"><i class="bi bi-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Order</label>
+                        <input type="number" class="form-control" th:field="*{menu.menuOrder}" min="0"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select class="form-select" th:field="*{menu.activeFlag}">
+                            <option th:each="opt : ${appCats['BOOL']}"
+                                    th:value="${opt.catValue}"
+                                    th:text="${opt.catLabel}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3 mt-3">
+                    <label class="form-label fw-semibold">Parent Menu</label>
+                    <select class="form-select" name="parentMenuId">
+                        <option value="">-- None (Top Level) --</option>
+                        <option th:each="m : ${allMenus}"
+                                th:value="${m.menuId}"
+                                th:text="${m.menuName}"
+                                th:selected="${menu.parentMenuId != null and menu.parentMenuId == m.menuId}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button th:if="${pageActions['/admin/menu/form'] != null and pageActions['/admin/menu/form'].contains('SUBMIT')}"
+                            type="submit" class="btn btn-warning"><i class="bi bi-save me-1"></i>Save</button>
+                    <a th:href="@{/admin/menu}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div></div>
+</div>
+
+<th:block layout:fragment="scripts-extra">
+<script th:inline="javascript">
+    var pickerUrl = /*[[@{/admin/menu/icon-picker}]]*/ '/admin/menu/icon-picker';
+
+    function normalizeIconClass(raw) {
+        if (!raw) return '';
+        var s = raw.trim();
+        if (!s) return '';
+        if (s.indexOf(' ') !== -1) return s;
+        if (s.indexOf('fa-') === 0) return 'fa-solid ' + s;
+        if (s.indexOf('bi-') === 0) return 'bi ' + s;
+        return s;
+    }
+    function refreshIconPreview() {
+        var v = document.getElementById('menuIcon').value;
+        document.getElementById('iconPreview').className = normalizeIconClass(v);
+    }
+    document.getElementById('menuIcon').addEventListener('input', refreshIconPreview);
+    refreshIconPreview();
+
+    document.getElementById('btnPickIcon').addEventListener('click', function () {
+        var w = window.open(pickerUrl, 'iconPicker',
+                'width=720,height=600,resizable=yes,scrollbars=yes');
+        if (w) w.focus();
+    });
+
+    // Receive picked icon from popup
+    window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'iconPicked' && typeof e.data.icon === 'string') {
+            var input = document.getElementById('menuIcon');
+            input.value = e.data.icon;
+            refreshIconPreview();
+        }
+    });
+</script>
+</th:block>
+</body>
+</html>

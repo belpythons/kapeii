@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div layout:fragment="content">
+    <div class="row"><div class="col-12 col-lg-7">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/admin/page/save}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <input type="hidden" th:field="*{page.pageId}"/>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Page Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{page.pageName}" required maxlength="100"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">URL <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{page.pageUrl}" required maxlength="200"
+                           placeholder="/admin/example"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea class="form-control" th:field="*{page.pageDesc}" rows="2" maxlength="300"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Status</label>
+                    <select class="form-select" th:field="*{page.activeFlag}">
+                        <option th:each="opt : ${appCats['BOOL']}"
+                                th:value="${opt.catValue}"
+                                th:text="${opt.catLabel}">
+                        </option>
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button th:if="${pageActions['/admin/page/form'] != null and pageActions['/admin/page/form'].contains('SUBMIT')}"
+                            type="submit" class="btn btn-info text-white"><i class="bi bi-save me-1"></i>Save</button>
+                    <a th:href="@{/admin/page}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div></div>
+</div>
+</body>
+</html>

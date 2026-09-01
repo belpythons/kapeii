@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title th:text="${pageTitle}">Catalog Entry</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="row"><div class="col-12 col-lg-8">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/admin/cat/save}" method="post" th:object="${cat}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Type <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control font-monospace"
+                               th:field="*{catType}" required maxlength="50"
+                               placeholder="e.g. GENDER"
+                               th:readonly="${!#strings.isEmpty(catType)}"
+                               th:classappend="${!#strings.isEmpty(catType)} ? 'bg-light' : ''"
+                               style="text-transform:uppercase;"/>
+                        <div class="form-text" th:if="${#strings.isEmpty(catType)}">
+                            Uppercase with underscores. Cannot be changed after creation.
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Value <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control font-monospace"
+                               th:field="*{catValue}" required maxlength="50"
+                               placeholder="e.g. M"
+                               th:readonly="${!#strings.isEmpty(catValue)}"
+                               th:classappend="${!#strings.isEmpty(catValue)} ? 'bg-light' : ''"
+                               style="text-transform:uppercase;"/>
+                        <div class="form-text" th:if="${#strings.isEmpty(catValue)}">
+                            Cannot be changed after creation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Label <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{catLabel}" required maxlength="200"/>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Order</label>
+                        <input type="number" class="form-control" th:field="*{orderBy}" min="0"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Status <span class="text-danger">*</span></label>
+                        <select class="form-select" th:field="*{isActive}">
+                            <option th:each="opt : ${appCats['BOOL']}"
+                                    th:value="${opt.catValue}"
+                                    th:text="${opt.catLabel}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card bg-light mb-3">
+                    <div class="card-header py-2 small fw-semibold text-muted">Additional Fields (optional)</div>
+                    <div class="card-body pb-1">
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small">Other 1</label>
+                                <input type="text" class="form-control form-control-sm" th:field="*{catOther1}" maxlength="200"/>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small">Other 2</label>
+                                <input type="text" class="form-control form-control-sm" th:field="*{catOther2}" maxlength="200"/>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small">Other 3</label>
+                                <input type="text" class="form-control form-control-sm" th:field="*{catOther3}" maxlength="200"/>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small">Other 4</label>
+                                <input type="text" class="form-control form-control-sm" th:field="*{catOther4}" maxlength="200"/>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small">Other 5</label>
+                                <input type="text" class="form-control form-control-sm" th:field="*{catOther5}" maxlength="200"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button th:if="${pageActions['/admin/cat/form'] != null and pageActions['/admin/cat/form'].contains('SUBMIT')}"
+                            type="submit" class="btn btn-info text-white">
+                        <i class="bi bi-save me-1"></i>Save
+                    </button>
+                    <a th:href="@{/admin/cat}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div layout:fragment="content">
+    <div class="row"><div class="col-12 col-lg-7">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/admin/parameter/save}" method="post" th:object="${parameter}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Parameter ID <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control font-monospace"
+                           th:field="*{paramId}" required maxlength="50"
+                           placeholder="e.g. APP_NAME"
+                           th:readonly="${!#strings.isEmpty(paramId)}"
+                           th:classappend="${!#strings.isEmpty(paramId)} ? 'bg-light' : ''"
+                           style="text-transform:uppercase;"/>
+                    <div class="form-text" th:if="${#strings.isEmpty(paramId)}">
+                        Use uppercase with underscores. Cannot be changed after creation.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Value <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{paramValue}" required maxlength="500"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea class="form-control" th:field="*{paramDesc}" rows="2" maxlength="200"></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button th:if="${pageActions['/admin/parameter/form'] != null and pageActions['/admin/parameter/form'].contains('SUBMIT')}"
+                            type="submit" class="btn btn-info text-white"><i class="bi bi-save me-1"></i>Save</button>
+                    <a th:href="@{/admin/parameter}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div></div>
+</div>
+</body>
+</html>

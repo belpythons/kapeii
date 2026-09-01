@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath />
+    </parent>
+
+    <groupId>com.badaklng</groupId>
+    <artifactId>kpi-portal</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+    <name>KPI Portal</name>
+    <description>KPI Portal — standalone Spring Boot product (clone of the engineering-base template) with the full /api/kpi/* backend ported from the hybrid python service.</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <platform.version>1.2.1</platform.version>
+        <ojdbc.version>21.9.0.0</ojdbc.version>
+    </properties>
+
+    <dependencies>
+        <!-- Platform library -->
+        <dependency>
+            <groupId>com.badaklng</groupId>
+            <artifactId>platform</artifactId>
+            <version>${platform.version}</version>
+        </dependency>
+
+        <!-- Web / MVC / Thymeleaf -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.thymeleaf.extras</groupId>
+            <artifactId>thymeleaf-extras-springsecurity5</artifactId>
+        </dependency>
+
+        <!-- Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- JPA -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- LDAP — enables LdapTemplate autoconfiguration used by LdapAuthenticationService -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-ldap</artifactId>
+        </dependency>
+
+        <!-- Scheduler & Mail -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-quartz</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+        <!-- Actuator + Prometheus -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+
+        <!-- Oracle JDBC — bundled in the WAR; WebLogic's own driver is excluded via
+        prefer-application-packages -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <version>${ojdbc.version}</version>
+        </dependency>
+
+        <!-- H2 — in-memory database for local demo boot without the office network (h2 profile) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Hot reload in dev — excluded from the WAR at package time -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Embedded Tomcat — provided; WebLogic supplies its own container -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <spring.profiles.active>dev</spring.profiles.active>
+            </properties>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <spring.profiles.active>prod</spring.profiles.active>
+            </properties>
+        </profile>
+        <profile>
+            <id>h2</id>
+            <properties>
+                <spring.profiles.active>h2</spring.profiles.active>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <finalName>kpi</finalName>
+        <!-- Dokumen KPI (PDF) disajikan dari filesystem via ${kpi.root} (lihat
+             WebConfig), bukan dari classpath — jangan dibungkus ke dalam WAR.
+             Tanpa exclude ini WAR membengkak dari ~15 MB menjadi ~246 MB.
+             Mendefinisikan <resources> mengganti default Maven, jadi filtering
+             tetap off: application*.properties berisi placeholder ${...} milik
+             Spring yang tidak boleh disentuh Maven. -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes>
+                    <exclude>static/2025/**/*.pdf</exclude>
+                    <exclude>static/2025/_uploads/**</exclude>
+                    <exclude>**/Thumbs.db</exclude>
+                    <exclude>**/*.psd</exclude>
+                    <!-- Sisa sistem PHP lama. Spring menyajikannya apa adanya
+                         sebagai application/octet-stream tanpa autentikasi, dan
+                         includes/users.php memuat bcrypt password hash. Tidak
+                         dipakai app Spring (ACL ada di KPI_ACL_USER_T). -->
+                    <exclude>static/2025/includes/**</exclude>
+                    <exclude>static/2025/assceo/**</exclude>
+                    <exclude>static/2025/kpi_data.php</exclude>
+                    <exclude>static/2025/kpi_data_backups/**</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <profiles>
+                        <profile>${spring.profiles.active}</profile>
+                    </profiles>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>gitea</id>
+            <name>Gitea Maven Registry — PTB_IT</name>
+            <url>https://gitea.badaklng.com/api/packages/PTB_IT/maven</url>
+        </repository>
+    </repositories>
+
+    <distributionManagement>
+        <repository>
+            <id>gitea</id>
+            <name>Gitea Maven Registry — PTB_IT</name>
+            <url>https://gitea.badaklng.com/api/packages/PTB_IT/maven</url>
+        </repository>
+    </distributionManagement>
+
+</project>

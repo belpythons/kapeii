@@ -1,0 +1,61 @@
+﻿/* CSS layout */
+
+
+
+#layout {
+	color: #000000;
+	font-family: Tahoma, Verdana;
+	font-size: 8pt;
+	
+}
+
+#masthead {
+	background: url('images/goheader22_.png') no-repeat;
+	color: #000000;
+	font-family: Tahoma, Verdana;
+	font-size: 8pt;
+	height: 92px;
+
+}
+
+#top_nav {
+}
+
+
+#left_col {
+	width: 200px;
+	position: absolute;
+	left: 0px;
+	top: 0 px;
+	height: 75;
+}
+
+#page_content {
+	margin-left: 221px;
+	color: #000000;
+	font-family: Tahoma, Verdana;
+	font-size: 8pt;
+	top: 0 px;
+
+}
+
+#container {
+	
+	border: thin #E0E0FE;
+	position: relative;
+	width: 100%;
+	font-family: Tahoma, Verdana;
+	font-size: 8pt;
+	color: #000000;
+	height: 100%;
+}
+
+#footer {
+	border: thin #E0E0FE;
+	position: relative;
+	width: 100%;
+	font-family: Tahoma, Verdana;
+	font-size: 8pt;
+	color: #000000;
+}
+

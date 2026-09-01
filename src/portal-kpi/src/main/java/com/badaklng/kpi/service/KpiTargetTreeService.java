@@ -1,0 +1,92 @@
+package com.badaklng.kpi.service;
+
+import com.badaklng.kpi.model.KpiTarget;
+import com.badaklng.kpi.model.KpiTargetNode;
+import com.badaklng.kpi.repository.KpiDao;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Builds the MAIN -&gt; SUB -&gt; SECTION org tree that used to be hand-authored
+ * once into the static index.html files, straight from KPI_TARGET_T instead.
+ * Adding, renaming or reordering a department/section is now a plain
+ * INSERT/UPDATE against KPI_TARGET_T (e.g. via a future admin screen) —
+ * never a static-HTML edit or app redeploy.
+ *
+ * <p>Rows that don't fit cleanly into the tree (row_level != MAIN but
+ * parent_target is missing/unresolvable) are logged and skipped rather than
+ * rendered as bogus top-level rows. This is a real scenario, not just
+ * defensive paranoia: an out-of-band migration tool once bulk-inserted ~17
+ * such orphaned/duplicate rows directly into KPI_TARGET_T (all sharing
+ * CREATED_BY='AUTO_MIGRATE', ROW_LEVEL='SUB', PARENT_TARGET=NULL), which is
+ * what caused a batch of real documents filed under those rows to silently
+ * lose their delete button on the old static-HTML page (their target_name
+ * never matched any hand-authored row). Skipping unparented non-MAIN rows
+ * here means that class of bad data degrades to "document temporarily
+ * invisible until the data is fixed" instead of "fake extra department shown
+ * to every visitor".
+ */
+@Service
+public class KpiTargetTreeService {
+
+    private final KpiDao dao;
+
+    public KpiTargetTreeService(KpiDao dao) {
+        this.dao = dao;
+    }
+
+    /** Root (MAIN) nodes for the year, in DISPLAY_ORDER, with children attached. */
+    public List<KpiTargetNode> buildTree(int year) {
+        List<KpiTarget> flat = dao.listTargets(year);
+
+        // LinkedHashMap: preserves DISPLAY_ORDER iteration order from the DAO,
+        // which is also the order children get appended to their parent below.
+        Map<String, KpiTargetNode> byName = new LinkedHashMap<>();
+        for (KpiTarget t : flat) {
+            if (t.getActive() != null && !"Y".equalsIgnoreCase(t.getActive())) {
+                continue; // soft-deactivated row: never rendered
+            }
+            byName.put(t.getTargetName(), new KpiTargetNode(t));
+        }
+
+        List<KpiTargetNode> roots = new ArrayList<>();
+        for (KpiTargetNode node : byName.values()) {
+            String parent = node.getTarget().getParentTarget();
+            String level = node.getTarget().getRowLevel();
+            if (parent == null || parent.trim().isEmpty()) {
+                if ("MAIN".equals(level)) {
+                    roots.add(node);
+                } else {
+                    System.out.println("[kpi-tree] year " + year + ": skipping orphaned " + level
+                            + " row with no parent_target: " + node.getTarget().getTargetName());
+                }
+                continue;
+            }
+            KpiTargetNode parentNode = byName.get(parent);
+            if (parentNode == null) {
+                System.out.println("[kpi-tree] year " + year + ": skipping row '"
+                        + node.getTarget().getTargetName() + "' -- parent_target '" + parent
+                        + "' not found (missing or inactive)");
+                continue;
+            }
+            parentNode.getChildren().add(node);
+        }
+
+        assignAnchors(roots, new int[]{0});
+        return roots;
+    }
+
+    /** Depth-first, stable per-request anchor ids for the accordion toggle/panel pair. */
+    private void assignAnchors(List<KpiTargetNode> nodes, int[] seq) {
+        for (KpiTargetNode n : nodes) {
+            if (!n.getChildren().isEmpty()) {
+                n.setSectionAnchor("kpi-sec-" + (seq[0]++));
+                assignAnchors(n.getChildren(), seq);
+            }
+        }
+    }
+}

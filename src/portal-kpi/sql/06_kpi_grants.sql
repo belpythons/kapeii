@@ -1,0 +1,37 @@
+-- ── KPI Oracle backend: optional grants to a separate application role ────
+-- Purpose:       Everything below is OPTIONAL and commented out. Use it
+--                only if the application connects as a DIFFERENT database
+--                user than the schema owner that ran 01-05 (e.g. a
+--                low-privilege KPI_APP account instead of BADAK_UTIL
+--                itself). If kpi_db.py connects directly as the owning
+--                schema, this script is not needed at all.
+-- Prerequisites: 02-03 (tables/constraints must exist), 01 (sequences must
+--                exist). Run as the schema OWNER, not as the grantee.
+-- Rollback:      REVOKE the same privileges, or simply never run this
+--                script — nothing here is required for 01-05 to work.
+--
+-- Data-modifying privileges only (SELECT/INSERT/UPDATE) — DELETE is
+-- deliberately not granted anywhere: the design is soft-delete
+-- (KPI_DOC_T.STATUS='D') plus an append-only history/audit trail, so the
+-- application never issues a DELETE statement against these tables. If
+-- that changes, add DELETE explicitly and explain why in this header.
+-- ───────────────────────────────────────────────────────────────────────────
+
+-- Replace KPI_APP_ROLE with the actual application account/role name
+-- before uncommenting. If it does not exist yet:
+--   CREATE ROLE KPI_APP_ROLE;
+--   GRANT KPI_APP_ROLE TO <application_db_user>;
+
+-- -- Tables
+-- GRANT SELECT, INSERT, UPDATE ON KPI_TARGET_T       TO KPI_APP_ROLE;
+-- GRANT SELECT, INSERT, UPDATE ON KPI_DOC_T          TO KPI_APP_ROLE;
+-- GRANT SELECT, INSERT, UPDATE ON KPI_DOC_HISTORY_T  TO KPI_APP_ROLE;
+-- GRANT SELECT, INSERT, UPDATE ON KPI_AUDIT_LOG_T    TO KPI_APP_ROLE;
+-- GRANT SELECT, INSERT, UPDATE ON KPI_ACL_USER_T     TO KPI_APP_ROLE;
+-- GRANT SELECT, INSERT, UPDATE ON KPI_ACL_TARGET_T   TO KPI_APP_ROLE;
+
+-- -- Sequences — SELECT is the privilege that lets a grantee call
+-- -- .NEXTVAL / .CURRVAL on someone else's sequence.
+-- GRANT SELECT ON SEQ_KPI_DOC          TO KPI_APP_ROLE;
+-- GRANT SELECT ON SEQ_KPI_DOC_HISTORY  TO KPI_APP_ROLE;
+-- GRANT SELECT ON SEQ_KPI_AUDIT_LOG    TO KPI_APP_ROLE;

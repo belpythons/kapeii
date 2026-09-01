@@ -1,0 +1,37 @@
+# Artifact build & backup
+*.war
+*.war.bak-*
+app.pid
+
+# Runtime
+logs/
+backups/
+*.log
+
+# Data KPI — dokumen PDF hidup di server (KPI_ROOT), bukan di git
+*.pdf
+kpi/2025/_uploads/
+kpi/2025/uploads.json
+
+# Salinan data dev (dev profile pakai KPI_ROOT ke kpi/2025 di root)
+src/portal-kpi/kpi/
+
+# Sampah OS / editor
+Thumbs.db
+*.psd
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Sisa sistem PHP lama (sudah digantikan app Spring). includes/users.php memuat
+# bcrypt password hash — jangan pernah masuk history git. File tetap di disk;
+# penghapusan dari server produksi ditangani terpisah.
+kpi/2025/includes/
+kpi/2025/assceo/
+kpi/2025/kpi_data.php
+kpi/2025/kpi_data_backups/
+src/portal-kpi/src/main/resources/static/2025/includes/
+src/portal-kpi/src/main/resources/static/2025/assceo/
+src/portal-kpi/src/main/resources/static/2025/kpi_data.php
+src/portal-kpi/src/main/resources/static/2025/kpi_data_backups/

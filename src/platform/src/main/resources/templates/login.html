@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="'Login | ' + ${appName}">Login</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}" />
+    <link rel="stylesheet" th:href="@{/vendor/animate/animate.min.css}" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            min-height: 100vh;
+        }
+
+        .login-card {
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+        }
+
+        .login-brand {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body class="d-flex align-items-center justify-content-center">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card login-card animate__animated animate__fadeInDown">
+                    <div class="card-body p-5">
+
+                        <!-- Brand -->
+                        <div class="text-center mb-4">
+                            <img th:src="@{/image/ptb_logo.png}" alt="PTB" />
+                            <div class="login-brand text-primary mt-2" th:text="${appName}">MyApps</div>
+                            <!-- <small class="text-muted" th:text="${appParams['APP_OWNER']}">PT Badak NGL</small> -->
+                        </div>
+
+                        <!-- Error -->
+                        <div th:if="${param.error}" class="alert alert-danger py-2 small">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            Invalid username or password.
+                        </div>
+                        <div th:if="${param.logout}" class="alert alert-success py-2 small">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            You have been logged out.
+                        </div>
+                        <div th:if="${param.expired}" class="alert alert-warning py-2 small">
+                            <i class="bi bi-clock-history me-1"></i>
+                            Session expired. Please login again.
+                        </div>
+
+                        <!-- Login form -->
+                        <form th:action="@{/login}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control" name="username" autocomplete="username"
+                                        required autofocus />
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-semibold">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" name="password"
+                                        autocomplete="current-password" required />
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 fw-bold">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div layout:fragment="content">
+
+    <div class="row"><div class="col-12">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/admin/role/save}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <input type="hidden" th:field="*{role.roleId}"/>
+
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold">Role Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" th:field="*{role.roleName}" required maxlength="50"/>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold">Description</label>
+                        <input type="text" class="form-control" th:field="*{role.roleDesc}" maxlength="200"/>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select class="form-select" th:field="*{role.activeFlag}">
+                            <option th:each="opt : ${appCats['BOOL']}"
+                                    th:value="${opt.catValue}"
+                                    th:text="${opt.catLabel}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mt-3 g-3">
+                    <!-- Pages with per-action checkboxes -->
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-semibold">Pages &amp; Actions</span>
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-outline-secondary"
+                                        onclick="toggleAllRows(true)">Grant All</button>
+                                <button type="button" class="btn btn-outline-secondary"
+                                        onclick="toggleAllRows(false)">Clear All</button>
+                            </div>
+                        </div>
+                        <div class="border rounded" style="max-height:420px; overflow-y:auto;">
+                            <table class="table table-sm table-hover mb-0 align-middle">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th style="min-width:240px;">Page</th>
+                                        <th th:each="act : ${appCats['PAGE_ACTION']}"
+                                            class="text-center" style="width:1%; white-space:nowrap;">
+                                            <span th:text="${act.catLabel}">Action</span>
+                                        </th>
+                                        <th class="text-center" style="width:1%;">All</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="pg : ${allPages}">
+                                        <td>
+                                            <span th:text="${pg.pageName}">Page</span>
+                                            <small class="text-muted d-block" th:text="${pg.pageUrl}"></small>
+                                        </td>
+                                        <td th:each="act : ${appCats['PAGE_ACTION']}" class="text-center">
+                                            <input type="checkbox" class="form-check-input page-action"
+                                                   th:name="'pageActions[' + ${pg.pageId} + ']'"
+                                                   th:value="${act.catValue}"
+                                                   th:data-page="${pg.pageId}"
+                                                   th:checked="${role.hasAction(pg.pageId, act.catValue)}"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="checkbox" class="form-check-input row-toggle"
+                                                   th:data-page="${pg.pageId}"
+                                                   onclick="toggleRow(this)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <small class="text-muted">Tick at least one action to grant the role access to that page.</small>
+                    </div>
+
+                    <!-- Menus (unchanged checkbox list) -->
+                    <div class="col-lg-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-semibold">Menus</span>
+                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                    onclick="toggleAll('menuIds')">Toggle All</button>
+                        </div>
+                        <div class="border rounded p-3" style="max-height:420px; overflow-y:auto;">
+                            <div th:each="mn : ${allMenus}" class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="menuIds" th:value="${mn.menuId}"
+                                       th:checked="${role.menuIds != null and role.menuIds.contains(mn.menuId)}"
+                                       th:id="'mn-' + ${mn.menuId}"/>
+                                <label class="form-check-label" th:for="'mn-' + ${mn.menuId}"
+                                       th:text="${mn.menuName}">Menu</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button th:if="${pageActions['/admin/role/form'] != null and pageActions['/admin/role/form'].contains('SUBMIT')}"
+                            type="submit" class="btn btn-success">
+                        <i class="bi bi-save me-1"></i>Save
+                    </button>
+                    <a th:href="@{/admin/role}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div></div>
+
+</div>
+
+<th:block layout:fragment="scripts-extra">
+<script>
+function toggleAll(name) {
+    const boxes = document.querySelectorAll('input[name="' + name + '"]');
+    const allChecked = [...boxes].every(b => b.checked);
+    boxes.forEach(b => b.checked = !allChecked);
+}
+function toggleRow(toggle) {
+    const pageId = toggle.dataset.page;
+    document.querySelectorAll('input.page-action[data-page="' + pageId + '"]')
+        .forEach(b => b.checked = toggle.checked);
+}
+function toggleAllRows(check) {
+    document.querySelectorAll('input.page-action').forEach(b => b.checked = check);
+    document.querySelectorAll('input.row-toggle').forEach(b => b.checked = check);
+}
+// Sync row-toggle state with action boxes on load
+document.querySelectorAll('input.row-toggle').forEach(t => {
+    const pageId = t.dataset.page;
+    const boxes = document.querySelectorAll('input.page-action[data-page="' + pageId + '"]');
+    t.checked = boxes.length > 0 && [...boxes].every(b => b.checked);
+});
+</script>
+</th:block>
+</body>
+</html>

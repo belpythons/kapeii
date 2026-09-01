@@ -1,0 +1,148 @@
+<!doctype html>
+<!--
+  Server-rendered replacement for the old hand-authored static index.html.
+  The org chart (MAIN/SUB/SECTION rows) comes from KPI_TARGET_T and the
+  filled/empty pill state comes from KPI_DOC_T, both via KpiPageController --
+  see KpiTargetTreeService for how the tree is assembled. Adding, renaming,
+  reordering, or removing a department/section is now purely a KPI_TARGET_T
+  data change; it never requires touching this file or redeploying the app.
+
+  kpi-portal.js / kpi-upload.js / kpi-preview.js are UNCHANGED and still run
+  on top of this markup -- everything they expect (data-target-name,
+  data-period-index, data-doc-id, the .kpi-pill-wrap + .kpi-del-btn shape for
+  filled slots, the .kpi-pill.is-empty shape for empty slots) is rendered
+  here directly, so their DOMContentLoaded overlay pass finds already-correct
+  state and is a no-op on first paint. They remain responsible for live
+  updates after an upload/delete without a full page reload.
+-->
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="'Key Performance Indicator ' + ${year} + ' - PT Badak NGL'">Key Performance Indicator - PT Badak NGL</title>
+<link rel="stylesheet" type="text/css" href="../GO_.css" th:href="@{/{year}/GO_.css(year=${year})}" />
+<link rel="stylesheet" type="text/css" href="../kpi-modern.css" th:href="@{/{year}/kpi-modern.css(year=${year})}" />
+<link rel="stylesheet" type="text/css" href="../kpi-upload.css" th:href="@{/{year}/kpi-upload.css(year=${year})}" />
+<link rel="stylesheet" type="text/css" href="../kpi-preview.css" th:href="@{/{year}/kpi-preview.css(year=${year})}" />
+</head>
+<body class="kpi-modern">
+
+<div class="kpi-masthead">
+  <div id="masthead"></div>
+</div>
+<div class="kpi-topbar"></div>
+
+<div class="kpi-shell">
+
+  <aside class="kpi-sidebar">
+    <div class="kpi-sidebar-title"></div>
+    <div class="kpi-sidebar-menu">
+      <script type="text/javascript" th:src="@{/{year}/stlib.js(year=${year})}"></script>
+      <script type="text/javascript" th:src="@{/{year}/go_menu2020.js(year=${year})}"></script>
+    </div>
+  </aside>
+
+  <main class="kpi-main">
+
+    <div class="kpi-page-head" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 id="kpiMainTitle" th:text="'Key Performance Indicator ' + ${year}">Key Performance Indicator</h1>
+        <p>Rekap dokumen KPI, Petunjuk Teknis, dan realisasi Tri Wulan per unit kerja.</p>
+      </div>
+      <a id="kpiPicLink" th:href="@{/{year}/pic.html(year=${year})}" style="background: var(--blue-700); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; transition: background 0.2s;">&#9881; Pengaturan PIC</a>
+    </div>
+
+    <div class="kpi-filters" id="kpiFilters">
+      <button type="button" class="active" data-period="all">Semua Periode</button>
+      <th:block th:each="period, ps : ${periods}">
+        <button type="button" th:attr="data-period=${period}"
+                th:text="${ps.index == 0} ? 'KPI ' + ${year} : (${ps.index == 1} ? 'Juknis' : (${ps.index == 2} ? 'TW-I' : (${ps.index == 3} ? 'TW-II' : (${ps.index == 4} ? 'TW-III' : 'TW-IV'))))">KPI</button>
+      </th:block>
+    </div>
+
+    <!-- One <section class="kpi-division"> per MAIN target, each recursively
+         containing its SUB/SECTION rows and period pills -- pre-rendered
+         server-side by KpiGridHtmlRenderer from KPI_TARGET_T/KPI_DOC_T (see
+         KpiPageController). Rendered as a raw HTML string rather than a
+         recursive Thymeleaf fragment -- see KpiGridHtmlRenderer's javadoc for
+         why. Every dynamic *value* embedded in it (target/period/doc names)
+         is HTML-escaped inside that renderer before this point. -->
+    <div th:utext="${bodyHtml}"></div>
+
+    <div class="kpi-footer">
+      Intranet PT Badak NGL 2026. <a href="http://portal.badaklng.home/">Contacts</a>
+    </div>
+
+  </main>
+</div>
+
+<script th:inline="none">
+(function(){
+  // Accordion: klik nama departemen yang punya breakdown Section untuk buka/tutup
+  document.querySelectorAll('[data-toggle]').forEach(function(row){
+    row.addEventListener('click', function(e){
+      if (e.target.closest('a.kpi-pill') || e.target.closest('button.kpi-pill')) return; // klik pill jangan ikut toggle
+      var id = row.getAttribute('data-toggle');
+      var panel = document.getElementById(id);
+      if (!panel) return;
+      var open = panel.classList.toggle('is-open');
+      row.classList.toggle('is-open', open);
+    });
+  });
+})();
+
+(function(){
+  var filterBar = document.getElementById('kpiFilters');
+  if(!filterBar) return;
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    filterBar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var period = btn.getAttribute('data-period');
+    var body = document.body;
+    if(period === 'all'){
+      body.classList.remove('filtering');
+      return;
+    }
+    body.classList.add('filtering');
+    document.querySelectorAll('.kpi-pill').forEach(function(p){
+      p.classList.toggle('show-me', p.getAttribute('data-period') === period);
+    });
+  });
+})();
+</script>
+
+<script th:inline="none">
+// Detect KPI_YEAR from URL path (/2022/, /2023/, /2024/, /2025/, /2026/...)
+window.KPI_YEAR = (function () {
+  var m = location.pathname.match(/\/(\d{4})\//);
+  return m ? parseInt(m[1], 10) : 2025;
+})();
+
+// API base-path helper (context-aware for /kpi in dev and prod).
+window.KPI_API_BASE = (function () {
+  var p = location.pathname;
+  var m = p.match(/\/\d{4}\//);
+  var i = m ? p.indexOf(m[0]) : -1;
+  return (i >= 0 ? p.slice(0, i) : '') + '/api/kpi';
+})();
+
+// Dynamic page title and PIC link (redundant with the server-rendered values
+// above once every year is server-rendered, kept so cached/offline copies of
+// this markup still self-correct).
+(function () {
+  var yr = window.KPI_YEAR;
+  document.title = 'Key Performance Indicator ' + yr + ' - PT Badak NGL';
+  var titleEl = document.getElementById('kpiMainTitle');
+  if (titleEl) titleEl.textContent = 'Key Performance Indicator ' + yr;
+  var picLink = document.getElementById('kpiPicLink');
+  if (picLink) picLink.href = 'pic.html?year=' + yr;
+})();
+</script>
+<script th:src="@{/{year}/kpi-upload.js(year=${year})}"></script>
+<script th:src="@{/{year}/kpi-preview.js(year=${year})}"></script>
+<script th:src="@{/{year}/kpi-portal.js(year=${year})}"></script>
+
+</body>
+</html>
