@@ -25,16 +25,10 @@ fi
 
 if [ ! -f "$APP_JAR" ]; then
   echo "ERROR: $APP_JAR not found."
-  echo "kpi.war adalah hasil build dan tidak disimpan di git (63 MB per versi)."
-  echo
-  echo "Ambil dari Gitea Releases (server tidak perlu JDK/Maven):"
-  echo "  curl -fL -o $APP_JAR https://gitea.badaklng.com/PTB_IT/kpi/releases/download/<TAG>/kpi.war"
-  echo
-  echo "Atau build dari source:"
+  echo "kpi.war ikut di dalam repo, jadi normalnya cukup 'git pull'."
+  echo "Kalau perlu build ulang dari source:"
   echo "  cd $APP_DIR/src/portal-kpi && mvn -Pprod clean package -DskipTests"
   echo "  cp $APP_DIR/src/portal-kpi/target/kpi.war $APP_JAR"
-  echo
-  echo "Publikasi rilis baru: src/portal-kpi/scripts/prod/publish_release.sh"
   exit 1
 fi
 

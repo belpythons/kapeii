@@ -1,5 +1,10 @@
 # Artifact build & backup
+# kpi.war di root SENGAJA ikut ter-track supaya server cukup 'git pull' tanpa
+# perlu JDK/Maven. Konsekuensinya tiap commit WAR menambah ~63 MB permanen ke
+# history git dan tidak bisa dikecilkan tanpa rewrite — jangan commit WAR tiap
+# build, cukup saat rilis. WAR di target/ tetap diabaikan (src/*/.gitignore).
 *.war
+!/kpi.war
 *.war.bak-*
 app.pid
 
