@@ -1,0 +1,420 @@
+/* =========================================================
+   KPI grid — dipetik dari kpi-modern.css portal 8117.
+   Bagian shell-nya DIBUANG (masthead, topbar, .kpi-shell,
+   .kpi-sidebar, .kpi-year-nav, body.kpi-modern): shell sekarang
+   milik layout platform (sidebar + navbar Bootstrap).
+   Nuansa birunya DISAMAKAN dengan theme.css. Sebelumnya berkas
+   ini membawa palet biru keduanya sendiri (#2B6884 dkk.) warisan
+   8117, sehingga ada dua sistem warna dalam satu aplikasi.
+
+   --radius, --radius-sm, dan --text SENGAJA TIDAK didefinisikan
+   lagi di sini: menimpanya membuat kartu di dalam .kpi-grid
+   ber-radius 8px sementara kartu lain di halaman yang sama 13,6px.
+   Sekarang diwarisi dari theme.css.
+
+   Hijau dan merah TIDAK ikut berubah — keduanya status dokumen
+   (ada / belum ada), bukan warna merek.
+   ========================================================= */
+
+.kpi-grid{
+  --blue-900:#0a4a54;
+  --blue-700:#0e7c8c;
+  --blue-100:#e1f3f6;
+  --red-600:#c81e2c;
+  --red-700:#a8121f;
+  --green-600:#1f9d55;
+  --green-700:#177a42;
+  --card:#ffffff;
+  --line:#e2e6ef;
+  --muted:#69707f;
+  --muted-2:#9aa1b0;
+}
+.kpi-grid *{box-sizing:border-box;}
+
+
+.kpi-page-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:18px;
+}
+.kpi-page-head h1{
+  margin:0 0 4px;
+  font-size:22px;
+  letter-spacing:.01em;
+  color:var(--blue-900);
+}
+.kpi-page-head p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ---------- Period filter chips ---------- */
+.kpi-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+.kpi-filters button{
+  appearance:none;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--bs-body-color);
+  font-size:12.5px;
+  font-weight:600;
+  padding:7px 14px;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.kpi-filters button:hover{border-color:var(--blue-700); color:var(--blue-900);}
+.kpi-filters button.active{
+  background:var(--blue-900);
+  border-color:var(--blue-900);
+  color:#fff;
+}
+.kpi-filters button.active[data-period="all"]{
+  background:var(--red-600);
+  border-color:var(--red-600);
+}
+
+/* ---------- Division block ---------- */
+.kpi-division{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin-bottom:18px;
+  overflow:hidden;
+}
+.kpi-division-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 18px;
+  background:linear-gradient(135deg,var(--blue-900),var(--blue-700));
+  color:#fff;
+}
+.kpi-division-head h2{
+  margin:0;
+  font-size:14.5px;
+  letter-spacing:.03em;
+  font-weight:700;
+}
+
+.kpi-row{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:14px 18px;
+  border-top:1px solid var(--line);
+}
+.kpi-row.is-main{background:var(--blue-100);}
+.kpi-row.is-sub{position:relative; padding-left:40px;}
+
+/* garis penghubung org-chart untuk sub-departemen */
+.kpi-row.is-sub::before{
+  content:"";
+  position:absolute;
+  left:22px; top:0; bottom:0;
+  width:1px;
+  background:var(--line);
+}
+.kpi-row.is-sub::after{
+  content:"";
+  position:absolute;
+  left:22px; top:26px;
+  width:12px; height:1px;
+  background:var(--line);
+}
+.kpi-row.is-sub:last-child::before{ bottom:auto; height:27px; }
+
+/* Baris departemen yang punya breakdown Section (dulu dibuka lewat show()) */
+.kpi-row.has-sections{cursor:pointer; user-select:none;}
+.kpi-row.has-sections:hover{background:var(--blue-100);}
+.kpi-caret{
+  display:inline-block;
+  margin-right:4px;
+  color:var(--blue-700);
+  transition:transform .15s ease;
+  font-size:10px;
+}
+.kpi-row.has-sections.is-open .kpi-caret{transform:rotate(90deg);}
+
+.kpi-sections{
+  display:none;
+  background:#f4fafb;
+  border-top:1px dashed var(--line);
+}
+.kpi-sections.is-open{display:block;}
+.kpi-row.is-section{
+  padding:10px 18px 10px 58px;
+  border-top:1px solid var(--line);
+  position:relative;
+}
+.kpi-row.is-section:first-child{border-top:none;}
+.kpi-row.is-section::before{
+  content:"–";
+  position:absolute;
+  left:40px; top:9px;
+  color:var(--muted-2);
+  font-weight:700;
+}
+.kpi-row.is-section .kpi-row-name{
+  font-weight:500;
+  font-size:12px;
+  color:var(--muted);
+  flex:0 0 210px;
+  padding-top:0;
+}
+
+.kpi-row-name{
+  flex:0 0 230px;
+  min-width:0;
+  font-weight:700;
+  font-size:13px;
+  color:var(--blue-900);
+  padding-top:6px;
+}
+.kpi-row.is-sub .kpi-row-name{
+  font-weight:600;
+  font-size:12.5px;
+  color:var(--bs-body-color);
+}
+
+.kpi-links{
+  flex:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* Pill status dokumen:
+   - tersedia  -> stroke/teks hijau
+   - belum ada -> stroke/teks merah   */
+.kpi-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 11px 6px 8px;
+  border-radius:var(--radius-sm);
+  font-size:11.5px;
+  font-weight:600;
+  text-decoration:none;
+  border:1.5px solid var(--green-600);
+  background:#f2fbf6;
+  color:var(--green-700);
+  transition:all .15s ease;
+  white-space:nowrap;
+}
+.kpi-pill svg{flex:none; width:13px; height:13px;}
+.kpi-pill:hover{
+  border-color:var(--green-700);
+  background:#e4f8ec;
+  transform:translateY(-1px);
+}
+.kpi-pill .lbl{color:inherit; font-weight:600; opacity:.85;}
+
+.kpi-pill.is-empty{
+  border:1.5px solid var(--red-600);
+  background:#fdf2f3;
+  color:var(--red-700);
+  cursor:default;
+}
+.kpi-pill.is-empty:hover{transform:none; background:#fdf2f3;}
+
+/* sembunyikan pill yang tidak sesuai filter aktif */
+
+/* ---------- Breakdown per-Section (accordion pengganti show()/onclick.js lama) ---------- */
+.kpi-row.has-sections{cursor:pointer; user-select:none;}
+.kpi-row.has-sections:hover{background:var(--blue-100);}
+.kpi-caret{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px; height:18px;
+  margin-right:6px;
+  border-radius:5px;
+  background:var(--blue-100);
+  color:var(--blue-700);
+  transition:transform .15s ease, background .15s ease;
+  vertical-align:-4px;
+}
+.kpi-caret svg{width:13px; height:13px;}
+.kpi-row.has-sections.is-open .kpi-caret{transform:rotate(90deg); background:var(--blue-700); color:#fff;}
+
+.kpi-badge{
+  display:inline-block;
+  margin-left:10px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--blue-700);
+  color:#fff;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  vertical-align:2px;
+}
+.kpi-row.has-sections:hover .kpi-badge{background:var(--blue-900);}
+
+.kpi-sections{
+  display:none;
+  position:relative;
+  padding:6px 18px 14px 96px;
+  background:#f4fafb;
+  border-top:1px dashed var(--line);
+}
+.kpi-sections.is-open{display:block;}
+/* garis vertikal penghubung, menunjukkan section ini "anak" dari baris di atasnya */
+.kpi-sections::before{
+  content:"";
+  position:absolute;
+  left:58px; top:0; bottom:14px;
+  width:1px;
+  background:var(--line);
+}
+
+.kpi-row.is-section{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:8px 0;
+  border-top:1px solid var(--line);
+}
+.kpi-row.is-section:first-child{border-top:none;}
+.kpi-row.is-section::before{
+  content:"";
+  position:absolute;
+  left:-38px; top:17px;
+  width:26px; height:1px;
+  background:var(--line);
+}
+.kpi-row.is-section .kpi-row-name{
+  flex:0 0 200px;
+  font-weight:600;
+  font-size:12px;
+  color:var(--muted);
+  padding-top:5px;
+}
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  .kpi-row{flex-direction:column; gap:8px;}
+  .kpi-row.is-sub{padding-left:26px;}
+  .kpi-row.is-sub::before,.kpi-row.is-sub::after{display:none;}
+  .kpi-row-name{flex:none; padding-top:0;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .kpi-pill{transition:none;}
+}
+
+/* ---------- Tombol hapus pada pill ----------
+   Diport dari kpi-preview.css portal 8117 (baris 115-148). Blok ini
+   TERTINGGAL saat porting awal karena hanya kpi-modern.css yang disalin,
+   sehingga .kpi-pill-wrap dan .kpi-del-btn tidak punya satu pun aturan dan
+   tombolnya tampil sebagai kotak abu-abu bawaan browser.
+
+   position:absolute penting bukan sekadar kosmetik: tombol jadi TIDAK
+   menempati ruang, sehingga baris untuk admin (punya tombol hapus) dan baris
+   untuk user biasa (tidak punya) otomatis sama lebarnya.
+
+   Aturan `body.kpi-modern.filtering …` milik 8117 sengaja TIDAK ikut diport —
+   filter periode sudah diganti pemilih tahun, jadi tidak akan pernah cocok. */
+.kpi-pill-wrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+}
+.kpi-del-btn{
+  position:absolute;
+  top:-7px;
+  right:-7px;
+  width:20px; height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:2px solid var(--red-600);
+  border-radius:50%;
+  background:#fff;
+  color:var(--red-700);
+  cursor:pointer;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:background .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.kpi-del-btn svg{width:12px; height:12px;}
+.kpi-del-btn:hover{
+  background:var(--red-600);
+  color:#fff;
+  transform:scale(1.1);
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+.kpi-del-btn:focus-visible{outline:2px solid var(--red-600); outline-offset:2px;}
+
+/* Petunjuk "↑ Upload" pada slot kosong (dari kpi-upload.css 8117). */
+.up-ic{
+  font-weight:700;
+  letter-spacing:.02em;
+  opacity:.85;
+}
+/* Slot kosong yang tidak boleh diunggah user ini: bentuk dan ukurannya tetap
+   IDENTIK dengan yang bisa diunggah -- hanya afordansinya yang dimatikan,
+   supaya baris terlihat sama untuk semua role. */
+.kpi-pill.is-empty:disabled{
+  cursor:default;
+  opacity:.55;
+}
+.kpi-pill.is-empty:disabled .up-ic{visibility:hidden;}
+
+/* Ringkasan di bawah judul Dashboard. */
+.kpi-page-stats{
+  margin:.35rem 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .kpi-del-btn{transition:none;}
+}
+
+/* ---------- Daftar centang pengajuan PIC ----------
+   Dipindahkan dari <style> inline di pic-request.html. Di sana seluruh
+   warnanya di-hardcode (rgba(0,84,166,…), #e6f0fa, #123a5e) sehingga tidak
+   ikut berubah saat palet diganti -- straggler paling mungkin terlewat.
+   Sekarang seluruhnya lewat token.
+
+   Gayanya meniru daftar "scopes" pada halaman personal access token GitHub:
+   department sebagai induk tebal, section menjorok di bawahnya. */
+.scope-group{
+  border:1px solid rgba(var(--blue-rgb), .12);
+  border-radius:var(--radius-sm);
+  margin-bottom:1rem;
+}
+.scope-group > h6{
+  margin:0;
+  padding:.6rem .9rem;
+  background:var(--blue-subtle-bg);
+  border-bottom:1px solid rgba(var(--blue-rgb), .12);
+  border-radius:var(--radius-sm) var(--radius-sm) 0 0;
+  font-size:.8rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--blue-text-emphasis);
+}
+.scope-dept{
+  padding:.7rem .9rem;
+  border-bottom:1px solid rgba(var(--blue-rgb), .08);
+}
+.scope-dept:last-child{border-bottom:0;}
+.scope-dept > .form-check > label{font-weight:700;}
+.scope-sections{margin:.4rem 0 0 1.7rem;}
+.scope-sections .form-check{margin-bottom:.15rem;}
+.scope-hint{
+  font-size:.8rem;
+  color:var(--bs-secondary-color, #6c757d);
+}
