@@ -136,7 +136,7 @@
                 <activeByDefault>true</activeByDefault>
             </activation>
             <properties>
-                <spring.profiles.active>dev</spring.profiles.active>
+                <spring.profiles.active>elldev</spring.profiles.active>
                 <active.module>boot</active.module>
             </properties>
         </profile>

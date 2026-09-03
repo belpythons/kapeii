@@ -130,7 +130,7 @@
                         <artifactId>spring-boot-maven-plugin</artifactId>
                         <configuration>
                             <excludeDevtools>false</excludeDevtools>
-                            <jvmArguments>-Dspring.profiles.active=dev</jvmArguments>
+                            <jvmArguments>-Dspring.profiles.active=elldev</jvmArguments>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -161,7 +161,7 @@
                         <artifactId>spring-boot-maven-plugin</artifactId>
                         <configuration>
                             <excludeDevtools>false</excludeDevtools>
-                            <jvmArguments>-Dspring.profiles.active=dev,h2</jvmArguments>
+                            <jvmArguments>-Dspring.profiles.active=elldev,h2</jvmArguments>
                         </configuration>
                     </plugin>
                 </plugins>

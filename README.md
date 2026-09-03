@@ -53,9 +53,22 @@ mvn install:install-file -Dfile=ojdbc8.jar \
 
 ## Menjalankan secara lokal
 
+Profil bawaannya `elldev` — database pengembangan `kpi@10.10.214.48:1521/ELLDEV`:
+
 ```bash
 mvn install -N                     # sekali, dan tiap kali pom.xml root berubah
-export DB_USERNAME=BADAK_UTIL      # Windows cmd: set DB_USERNAME=BADAK_UTIL
+export DB_USERNAME=kpi             # Windows cmd: set DB_USERNAME=kpi
+export DB_PASSWORD=...
+mvn spring-boot:run -pl boot \
+  -Dspring-boot.run.jvmArguments="-Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false"
+```
+
+Untuk menempel ke database **produksi** yang sama dengan portal 8117, profilnya
+harus disebut eksplisit — ini disengaja, supaya tidak ada jalan tak sengaja ke
+sana:
+
+```bash
+export DB_USERNAME=BADAK_UTIL
 export DB_PASSWORD=...
 mvn spring-boot:run -pl boot -Dspring-boot.run.profiles=local \
   -Dspring-boot.run.jvmArguments="-Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false"
@@ -92,11 +105,16 @@ bawaan. Itu disengaja.
 
 | Profil | Port / context | Datasource | `ddl-auto` |
 |---|---|---|---|
+| `elldev` | 8119 `/kpi` | Oracle `//10.10.214.48:1521/ELLDEV`, user `kpi` — terpisah dari 8117. **Bawaan** | `none` |
 | `local` | 8119 `/kpi` | Oracle `//10.10.1.187:1521/XE` — **schema PRODUKSI** `BADAK_UTIL`, sama dengan portal 8117 | `none` |
-| `elldev` | 8119 `/kpi` | Oracle `//10.10.214.48:1521/ELLDEV`, user `kpi` — terpisah dari 8117 | `none` |
 | `h2` | 8080 `/myapps` | H2 berkas `./data/devdb` | `update` |
-| `dev` | 8080 `/myapps` | Oracle `elldev.badaklng.com:1521:ELLDEV` (sisa template) | `validate` |
 | `prod` | 8443 | Oracle `ellprd.badaklng.com:1521:ELLPRD` | `none` |
+
+Profil Maven `dev` (masih `activeByDefault` di `pom.xml` root) sekarang
+mengaktifkan profil Spring `elldev`; `application-dev.properties` sudah dihapus.
+Berkas itu menunjuk host dan bentuk URL yang salah, user template `myapps_dev`,
+dan `ddl-auto=validate` yang akan menggagalkan boot terhadap schema mana pun
+yang menyimpang dari DDL platform 1.2.2.
 
 Kalau tidak ingin menyetel env var, taruh override di
 **`config/application-local.properties`** di direktori kerja. Spring Boot
@@ -203,9 +221,19 @@ Semua skrip di `sql/` bersifat aditif dan idempoten.
 > hidup akan hilang. `sql/01_platform_missing.sql` di repo ini adalah salinan
 > DDL yang sama **tanpa** blok `DROP` itu.
 
-Profil `elldev` menunjuk database pengembangan `kpi@10.10.214.48:1521/ELLDEV`.
-Schema itu **belum berisi satu pun tabel `KPI_*`** — lihat catatan di
-`application-elldev.properties`.
+Profil `elldev` — sekarang profil **bawaan** — menunjuk database pengembangan
+`kpi@10.10.214.48:1521/ELLDEV`. Schema itu diisi salinan struktur dan data dari
+`BADAK_UTIL@10.10.1.187/XE` lewat [`sql/SyncElldev.java`](sql/SyncElldev.java);
+lihat bagian "Menyalin schema + data ke `kpi@ELLDEV`" di
+[`sql/README.md`](sql/README.md).
+
+Nama tabelnya **sama persis** di kedua database, prefiks `KPI_` dan semuanya.
+Tidak ada satu pun referensi berkualifikasi schema di kode ini — tidak ada
+`BADAK_UTIL.X`, tidak ada `hibernate.default_schema`, tidak ada
+`@Table(schema=…)` — jadi Oracle menyelesaikan setiap tabel ke schema user yang
+login. Itulah sebabnya pindah schema tidak butuh perubahan kode; sebaliknya,
+**mengubah nama tabel akan merusaknya**: `KPI_*` di-hardcode sebagai string
+literal di `KpiDao`, `KpiPicRequestDao`, dan `KpiPicRequestService`.
 
 ---
 
@@ -335,8 +363,6 @@ Format commit, penamaan branch, dan alur pull request Gitea ada di
   sehingga setiap 403 yang sah berubah menjadi 500 berhalaman rusak.
 - `artifactId` parent masih `skeleton`, nama template asalnya — belum diganti
   jadi `kpi-portal` karena menyentuh perintah `mvn install -N` dan nama jar.
-- Profil `dev` masih menunjuk schema template `myapps_dev` yang tidak dipakai,
-  padahal ia `activeByDefault` di `pom.xml` root.
 - FontAwesome dimuat di setiap halaman oleh layout platform tapi tidak dipakai
   sama sekali oleh KPI.
 - Kelas `btn-xs` yang dipakai halaman admin platform tidak ada di Bootstrap 5

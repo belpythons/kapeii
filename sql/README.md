@@ -34,6 +34,92 @@ lama di `http://10.10.1.187:8117/kpi`.
 
 Semua sudah dijalankan pada **3 September 2026** terhadap `BADAK_UTIL@XE`.
 
+Skrip `01`–`05` **hanya untuk `BADAK_UTIL@XE`**. Untuk `kpi@ELLDEV` yang dipakai
+satu berkas lain, [`SyncElldev.java`](SyncElldev.java) — lihat bagian berikutnya.
+
+### Menyalin schema + data ke `kpi@ELLDEV`
+
+Skrip `01`–`05` di atas hanya menutup **selisih** terhadap `BADAK_UTIL`, yang
+sudah berisi tabel `KPI_*` sejak portal 8117. Untuk `kpi@10.10.214.48:1521/ELLDEV`
+skrip itu tidak cukup — DDL tabel KPI inti tidak pernah ada di repo mana pun, dan
+datanya juga harus ikut. Yang dipakai satu berkas:
+
+| Berkas | Dijalankan di | Sifat |
+|---|---|---|
+| `SyncElldev.java` | workstation, lewat JDBC ke **kedua** database | DROP + CREATE + salin data + verifikasi |
+| `11_elldev_schema.sql` | — | **generated** oleh tool di atas; arsip DDL yang dijalankan |
+| `13_elldev_fk.sql` | — | **generated**; FK yang dipasang sesudah data masuk |
+| `elldev_views_backup.sql` | — | **generated**; cadangan DDL ke-14 view ELLDEV |
+
+```powershell
+$env:SRC_URL="jdbc:oracle:thin:@//10.10.1.187:1521/XE"
+$env:SRC_USER="BADAK_UTIL"; $env:SRC_PW="<password>"
+$env:DST_URL="jdbc:oracle:thin:@//10.10.214.48:1521/ELLDEV"
+$env:DST_USER="kpi";        $env:DST_PW="<password>"
+
+$OJ="$env:USERPROFILE\.m2epository\com\oracle\database\jdbc\ojdbc11.5.0.24.07\ojdbc11-23.5.0.24.07.jar"
+$JAVA="C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspotin\java.exe"
+
+& $JAVA -cp $OJ "-Duser.timezone=UTC" "-Doracle.jdbc.timezoneAsRegion=false" sql\SyncElldev.java          # dry-run
+& $JAVA -cp $OJ "-Duser.timezone=UTC" "-Doracle.jdbc.timezoneAsRegion=false" sql\SyncElldev.java --yes    # sungguhan
+```
+
+Tanpa `--yes` tool hanya mencetak rencana dan menulis ketiga berkas `generated`
+di atas — tidak ada satu pun perubahan di database.
+
+#### Kenapa JDBC, bukan dblink atau Data Pump
+
+Rencana awal repo ini (`10_extract_ddl.sql` + `12_elldev_copy_data.sql`, keduanya
+sudah dihapus) menyalin lewat database link. **Tidak bisa:** user `kpi` di ELLDEV
+tidak punya privilege `CREATE DATABASE LINK` — yang dimiliki hanya
+`CREATE SESSION/TABLE/VIEW/SEQUENCE/PROCEDURE/TRIGGER/SYNONYM/TYPE/MATERIALIZED VIEW`.
+Data Pump juga tertutup: tidak ada `sqlplus`/`sqlcl`/`expdp` di workstation dan
+tidak ada akses DBA di kedua sisi. Yang tersisa: satu proses JDBC di workstation,
+karena hanya workstation yang menjangkau kedua host.
+
+#### Yang dilakukan tool, berurutan
+
+1. **DROP** tabel `APP_*`/`KPI_*` dan sequence `SEQ_APP_*`/`SEQ_KPI_*` di tujuan.
+2. **CREATE** dari `DBMS_METADATA.GET_DDL` sumber — sequence, tabel (PK/UK/CHECK
+   inline), index non-constraint. Tablespace & storage dibuang; tujuan memakai
+   `KPI_DATA`/`KPI_LOB` sendiri.
+3. **Salin data** 24 tabel non-LOB secara batch.
+4. **Salin BLOB** `APP_FILE` (~2,2 GB), `KPI_DOC_T`, `KPI_DOC_HISTORY_T` (~346 MB)
+   baris-per-baris secara streaming. **Resumable**: baris yang PK-nya sudah ada di
+   tujuan dilewati, jadi kalau koneksi putus cukup jalankan ulang perintah yang sama.
+5. **FK** dipasang setelah semua data masuk — urutan insert jadi tidak relevan.
+   Gagal di sini berarti ada baris yatim, bukan constraint yang salah.
+6. **Sequence** diselaraskan ke `last_number` sumber. Tanpa ini upload dokumen
+   pertama kena `ORA-00001`.
+7. **View di-`COMPILE` ulang**, lalu diverifikasi.
+
+#### Yang TIDAK disentuh: ke-14 view di ELLDEV
+
+Delapan di antaranya (`APP_PERSON` 8834 baris, `APP_ORGANIZATION`,
+`APP_EMP_INFO_VIEW`, `APP_EMP_LKP_VIEW`, `APP_POSITION_VIEW`,
+`APP_POSITION_LIST_VIEW`, `APP_POSITION_LKP_VIEW`, `APP_POSITION_TMP_VIEW`)
+membaca schema **`ELLORA`** — data HR sungguhan, tidak ada hubungannya dengan
+tabel `APP_*`. Namanya kebetulan juga berawalan `APP_`, jadi **loop `DROP` apa pun
+yang memfilter `APP\_%` tanpa membatasi `object_type='TABLE'` akan
+menghancurkannya.** Filter di `SyncElldev.java` sengaja dibatasi ke `user_tables`.
+
+Enam sisanya (`APP_FILE_VIEW`, `APP_MAIL_VIEW`, `APP_MAIL_QUEUE_VIEW`,
+`APP_MENU_VIEW`, `APP_MENU_LVL_VIEW`, `APP_ROLE_MENU_VIEW`) berdiri di atas tabel
+`APP_*`, jadi jadi `INVALID` sesaat setelah DROP dan di-`COMPILE` ulang di langkah 7.
+
+#### Verifikasi yang wajib dibaca
+
+Tool berhenti dengan exit code 1 bila ada selisih. Yang diperiksa: jumlah baris
+per tabel sumber-vs-tujuan, `SUM(DBMS_LOB.GETLENGTH())` ketiga kolom BLOB,
+`APP_FILE` yang panjang BLOB-nya ≠ `FILE_SIZE`, dan jumlah objek `INVALID`.
+Ini bukan formalitas: `KpiDao` sengaja fail-open, jadi tabel yang gagal tersalin
+muncul sebagai **grid kosong tanpa error apa pun**.
+
+#### Sesudah sinkronisasi, `01`–`05` tidak perlu dijalankan di ELLDEV
+
+Sumber sudah memuat hasilnya — halaman 101–107, menu `'101'`–`'104'`, tabel
+`KPI_PIC_REQUEST_T`/`_D_T`, dan akun demo — jadi semuanya ikut tersalin.
+
 ---
 
 ## Keadaan awal (hasil `00_precheck.sql`)
@@ -338,7 +424,7 @@ mengganggu portal 8117.
 
 ```bash
 # Invarian database (harus 0 baris di kelima query)
-sqlplus BADAK_UTIL/Badak2026@10.10.1.187:1521/XE @sql/90_check_pic_idempotent.sql
+sqlplus BADAK_UTIL/<password>@10.10.1.187:1521/XE @sql/90_check_pic_idempotent.sql
 
 # Logika penyaringan target saat approve
 java -ea -cp boot/target/classes com.badaklng.kpi.service.KpiPicRequestSelfCheck

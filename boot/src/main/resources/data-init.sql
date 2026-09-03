@@ -131,8 +131,8 @@ MERGE INTO app_role (
 ) KEY (role_id)
 VALUES (
         3,
-        'VIEWER',
-        'Read-only access',
+        'USER',
+        'Karyawan / Standard User',
         'Y',
         'system',
         CURRENT_TIMESTAMP
@@ -464,6 +464,132 @@ VALUES (
         'system',
         CURRENT_TIMESTAMP
     );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        101,
+        'Upload File',
+        '/upload',
+        'Unggah dokumen KPI sesuai penanggungan',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        102,
+        'Upload File Action',
+        '/upload/form',
+        'Aksi unggah / hapus dokumen',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        103,
+        'Dashboard KPI',
+        '/dashboard',
+        'Rekap dokumen KPI seluruh unit kerja',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        104,
+        'Dashboard KPI Action',
+        '/dashboard/form',
+        'Aksi hapus dokumen dari dashboard',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        105,
+        'Request PIC',
+        '/pic-request',
+        'Pengajuan penanggungan department / section',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        106,
+        'PIC Request Approval',
+        '/admin/request',
+        'Daftar pengajuan PIC menunggu persetujuan',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        107,
+        'PIC Request Action',
+        '/admin/request/form',
+        'Aksi setujui / tolak pengajuan PIC',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
 -- ------------------------------------------------------------
 -- APP_MENU  (3-level tree: Administration > System Adm. > items)
 -- ------------------------------------------------------------
@@ -756,6 +882,94 @@ VALUES (
         'system',
         CURRENT_TIMESTAMP
     );
+MERGE INTO app_menu (
+    menu_id,
+    menu_name,
+    page_id,
+    menu_icon,
+    menu_order,
+    active_flag,
+    parent_menu_id,
+    created_by,
+    created_date
+) KEY (menu_id)
+VALUES (
+        101,
+        'KPI',
+        NULL,
+        'bi-clipboard-data',
+        20,
+        'Y',
+        NULL,
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_menu (
+    menu_id,
+    menu_name,
+    page_id,
+    menu_icon,
+    menu_order,
+    active_flag,
+    parent_menu_id,
+    created_by,
+    created_date
+) KEY (menu_id)
+VALUES (
+        102,
+        'Upload File',
+        101,
+        'bi-cloud-arrow-up',
+        10,
+        'Y',
+        101,
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_menu (
+    menu_id,
+    menu_name,
+    page_id,
+    menu_icon,
+    menu_order,
+    active_flag,
+    parent_menu_id,
+    created_by,
+    created_date
+) KEY (menu_id)
+VALUES (
+        103,
+        'Dashboard KPI',
+        103,
+        'bi-grid-3x3-gap',
+        20,
+        'Y',
+        101,
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_menu (
+    menu_id,
+    menu_name,
+    page_id,
+    menu_icon,
+    menu_order,
+    active_flag,
+    parent_menu_id,
+    created_by,
+    created_date
+) KEY (menu_id)
+VALUES (
+        104,
+        'Requested',
+        106,
+        'bi-inbox',
+        30,
+        'Y',
+        101,
+        'system',
+        CURRENT_TIMESTAMP
+    );
 -- ------------------------------------------------------------
 -- APP_ROLE_PAGE â€” ADMIN and SYSADM get all pages
 -- ------------------------------------------------------------
@@ -831,6 +1045,48 @@ MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) K
 VALUES (2, 17, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
 MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
 VALUES (2, 18, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+-- KPI page grants for ADMIN (1) & SYSADM (2)
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 101, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 102, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 103, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 104, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 105, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 106, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 107, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 101, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 102, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 103, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 104, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 105, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 106, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 107, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+
+-- KPI page grants for USER (3)
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (3, 101, 'READ', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (3, 102, 'SUBMIT,DELETE', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (3, 103, 'READ', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (3, 104, 'DELETE', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (3, 105, 'READ,SUBMIT', 'system', CURRENT_TIMESTAMP);
 -- ------------------------------------------------------------
 -- APP_ROLE_MENU â€” ADMIN and SYSADM get all menus
 -- ------------------------------------------------------------
@@ -886,10 +1142,36 @@ MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, 
 VALUES (2, 12, 'system', CURRENT_TIMESTAMP);
 MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
 VALUES (2, 13, 'system', CURRENT_TIMESTAMP);
+-- KPI menu grants for ADMIN (1) & SYSADM (2)
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (1, 101, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (1, 102, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (1, 103, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (1, 104, 'system', CURRENT_TIMESTAMP);
+
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (2, 101, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (2, 102, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (2, 103, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (2, 104, 'system', CURRENT_TIMESTAMP);
+
+-- KPI menu grants for USER (3)
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (3, 101, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (3, 102, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (3, 103, 'system', CURRENT_TIMESTAMP);
 -- ------------------------------------------------------------
 -- APP_USER
 -- Fixed UUIDs so re-runs don't create duplicates.
--- Password: admin123  (BCrypt $2a$10$...)
+-- Password: admin123 / user123 (BCrypt $2a$10$...)
 -- ------------------------------------------------------------
 MERGE INTO app_user (
     user_id,
@@ -935,6 +1217,28 @@ VALUES (
         'system',
         CURRENT_TIMESTAMP
     );
+MERGE INTO app_user (
+    user_id,
+    username,
+    password,
+    full_name,
+    email,
+    auth_type,
+    active_flag,
+    created_by,
+    created_date
+) KEY (user_id)
+VALUES (
+        '00000000-0000-0000-0000-000000000010',
+        'user',
+        '$2a$10$Bpe6Lz1m2320YntDO7KuCOcdM0lx9Ml5FjuLL8ntgpAPhBBTMY1X.',
+        'Demo User',
+        'demo@badaklng.com',
+        'LOCAL',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
 -- ------------------------------------------------------------
 -- APP_USER_ROLE
 -- ------------------------------------------------------------
@@ -952,6 +1256,13 @@ VALUES (
         'system',
         CURRENT_TIMESTAMP
     );
+MERGE INTO app_user_role (user_id, role_id, added_by, added_date) KEY (user_id, role_id)
+VALUES (
+        '00000000-0000-0000-0000-000000000010',
+        3,
+        'system',
+        CURRENT_TIMESTAMP
+    );
 -- ------------------------------------------------------------
 -- Advance sequences past the highest ID currently in each table.
 -- Using MAX(id)+1 makes this safe on every restart, even after
@@ -961,3 +1272,176 @@ ALTER SEQUENCE seq_app_role RESTART WITH (SELECT COALESCE(MAX(role_id), 0) + 1 F
 ALTER SEQUENCE seq_app_page RESTART WITH (SELECT COALESCE(MAX(page_id), 0) + 1 FROM app_page);
 ALTER SEQUENCE seq_app_menu RESTART WITH (SELECT COALESCE(MAX(menu_id), 0) + 1 FROM app_menu);
 ALTER SEQUENCE seq_app_job  RESTART WITH (SELECT COALESCE(MAX(job_id),  0) + 1 FROM app_job);
+
+-- ============================================================
+-- KPI Core Schema & Tables (for H2 Local Environment)
+-- ============================================================
+
+CREATE SEQUENCE IF NOT EXISTS SEQ_KPI_PIC_REQ START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS SEQ_KPI_DOC START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS SEQ_KPI_DOC_HISTORY START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS SEQ_KPI_AUDIT_LOG START WITH 1 INCREMENT BY 1;
+
+CREATE TABLE IF NOT EXISTS KPI_TARGET_T (
+    KPI_YEAR INT NOT NULL,
+    TARGET_NAME VARCHAR(100) NOT NULL,
+    ROW_LEVEL VARCHAR(10) NOT NULL,
+    PARENT_TARGET VARCHAR(100),
+    DIVISION VARCHAR(100),
+    DISPLAY_ORDER INT NOT NULL,
+    ACTIVE VARCHAR(1) DEFAULT 'Y' NOT NULL,
+    CREATED_BY VARCHAR(50) DEFAULT 'SYSTEM' NOT NULL,
+    CREATED_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UPDATED_BY VARCHAR(50),
+    UPDATED_DATE TIMESTAMP,
+    CONSTRAINT PK_KPI_TARGET PRIMARY KEY (KPI_YEAR, TARGET_NAME)
+);
+
+CREATE TABLE IF NOT EXISTS KPI_DOC_T (
+    DOC_ID BIGINT NOT NULL,
+    KPI_YEAR INT NOT NULL,
+    TARGET_NAME VARCHAR(100) NOT NULL,
+    PERIOD_INDEX INT NOT NULL,
+    PERIOD_LABEL VARCHAR(50) NOT NULL,
+    DOC_NAME VARCHAR(255) NOT NULL,
+    CONTENT_TYPE VARCHAR(100) NOT NULL,
+    DOC_SIZE BIGINT NOT NULL,
+    DOC_SHA256 VARCHAR(64) NOT NULL,
+    DOC_FILE BLOB,
+    APP_FILE_ID VARCHAR(36),
+    SOURCE_PATH VARCHAR(500),
+    STATUS VARCHAR(1) DEFAULT 'A' NOT NULL,
+    CREATED_BY VARCHAR(50) NOT NULL,
+    CREATED_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UPDATED_BY VARCHAR(50),
+    UPDATED_DATE TIMESTAMP,
+    CONSTRAINT PK_KPI_DOC PRIMARY KEY (DOC_ID),
+    CONSTRAINT UK_KPI_DOC_SLOT UNIQUE (KPI_YEAR, TARGET_NAME, PERIOD_INDEX)
+);
+
+CREATE TABLE IF NOT EXISTS KPI_DOC_HISTORY_T (
+    HIST_ID BIGINT NOT NULL PRIMARY KEY,
+    HIST_ACTION VARCHAR(1) NOT NULL,
+    HIST_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    HIST_ACTOR VARCHAR(50) NOT NULL,
+    DOC_ID BIGINT NOT NULL,
+    KPI_YEAR INT NOT NULL,
+    TARGET_NAME VARCHAR(100) NOT NULL,
+    PERIOD_INDEX INT NOT NULL,
+    PERIOD_LABEL VARCHAR(50) NOT NULL,
+    DOC_NAME VARCHAR(255) NOT NULL,
+    CONTENT_TYPE VARCHAR(100) NOT NULL,
+    DOC_SIZE BIGINT NOT NULL,
+    DOC_SHA256 VARCHAR(64) NOT NULL,
+    DOC_FILE BLOB,
+    SOURCE_PATH VARCHAR(500),
+    STATUS VARCHAR(1) NOT NULL,
+    CREATED_BY VARCHAR(50) NOT NULL,
+    CREATED_DATE TIMESTAMP NOT NULL,
+    UPDATED_BY VARCHAR(50),
+    UPDATED_DATE TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS KPI_ACL_USER_T (
+    USERNAME VARCHAR(64) NOT NULL PRIMARY KEY,
+    DISPLAY_NAME VARCHAR(100) NOT NULL,
+    AUTH_MODE VARCHAR(20) DEFAULT 'LOCAL' NOT NULL,
+    IS_ADMIN VARCHAR(1) DEFAULT 'N' NOT NULL,
+    ACTIVE VARCHAR(1) DEFAULT 'Y' NOT NULL,
+    CREATED_BY VARCHAR(50) DEFAULT 'SYSTEM' NOT NULL,
+    CREATED_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UPDATED_BY VARCHAR(50),
+    UPDATED_DATE TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS KPI_ACL_TARGET_T (
+    USERNAME VARCHAR(64) NOT NULL,
+    KPI_YEAR INT NOT NULL,
+    TARGET_NAME VARCHAR(100) NOT NULL,
+    CAN_UPLOAD VARCHAR(1) DEFAULT 'Y' NOT NULL,
+    CAN_DELETE VARCHAR(1) DEFAULT 'Y' NOT NULL,
+    ACTIVE VARCHAR(1) DEFAULT 'Y' NOT NULL,
+    CREATED_BY VARCHAR(50) DEFAULT 'SYSTEM' NOT NULL,
+    CREATED_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UPDATED_BY VARCHAR(50),
+    UPDATED_DATE TIMESTAMP,
+    CONSTRAINT PK_KPI_ACL_TARGET PRIMARY KEY (USERNAME, KPI_YEAR, TARGET_NAME)
+);
+
+CREATE TABLE IF NOT EXISTS KPI_AUDIT_LOG_T (
+    LOG_ID BIGINT NOT NULL PRIMARY KEY,
+    LOG_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    ACTION VARCHAR(50) NOT NULL,
+    RESULT VARCHAR(20) NOT NULL,
+    DENY_REASON VARCHAR(200),
+    AUTH_METHOD VARCHAR(20),
+    ACTOR_USER VARCHAR(64),
+    ACTOR_IP VARCHAR(50),
+    KPI_YEAR INT,
+    TARGET_NAME VARCHAR(100),
+    PERIOD_INDEX INT,
+    DOC_ID BIGINT,
+    DOC_NAME VARCHAR(255),
+    DOC_SIZE BIGINT,
+    MESSAGE VARCHAR(500),
+    USER_AGENT VARCHAR(300)
+);
+
+CREATE TABLE IF NOT EXISTS KPI_PIC_REQUEST_T (
+    REQ_ID BIGINT NOT NULL PRIMARY KEY,
+    USERNAME VARCHAR(64) NOT NULL,
+    STATUS VARCHAR(10) DEFAULT 'PENDING' NOT NULL,
+    REJECT_REASON VARCHAR(500),
+    NOTIFIED VARCHAR(1) DEFAULT 'N' NOT NULL,
+    CREATED_BY VARCHAR(50) NOT NULL,
+    CREATED_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UPDATED_BY VARCHAR(50),
+    UPDATED_DATE TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS KPI_PIC_REQUEST_D_T (
+    REQ_ID BIGINT NOT NULL,
+    TARGET_NAME VARCHAR(100) NOT NULL,
+    SELECTED VARCHAR(1) DEFAULT 'Y' NOT NULL,
+    CONSTRAINT PK_KPI_PIC_REQUEST_D PRIMARY KEY (REQ_ID, TARGET_NAME)
+);
+
+-- Seed Initial Target Taxonomy for 2026
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2026, 'PRESIDENT DIRECTOR & CEO', 'MAIN', NULL, NULL, 10, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2026, 'INTERNAL AUDIT DEPT', 'SUB', 'PRESIDENT DIRECTOR & CEO', 'PRESIDENT DIRECTOR & CEO', 20, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2026, 'F & A DEPT', 'SUB', 'PRESIDENT DIRECTOR & CEO', 'PRESIDENT DIRECTOR & CEO', 30, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2026, 'IT Section', 'SECTION', 'F & A DEPT', 'PRESIDENT DIRECTOR & CEO', 40, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2026, 'Accounting Section', 'SECTION', 'F & A DEPT', 'PRESIDENT DIRECTOR & CEO', 50, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2026, 'Legal Section', 'SECTION', 'PRESIDENT DIRECTOR & CEO', 'PRESIDENT DIRECTOR & CEO', 60, 'Y');
+
+-- Seed Initial Target Taxonomy for 2025
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2025, 'PRESIDENT DIRECTOR & CEO', 'MAIN', NULL, NULL, 10, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2025, 'INTERNAL AUDIT DEPT', 'SUB', 'PRESIDENT DIRECTOR & CEO', 'PRESIDENT DIRECTOR & CEO', 20, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2025, 'F & A DEPT', 'SUB', 'PRESIDENT DIRECTOR & CEO', 'PRESIDENT DIRECTOR & CEO', 30, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2025, 'IT Section', 'SECTION', 'F & A DEPT', 'PRESIDENT DIRECTOR & CEO', 40, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2025, 'Accounting Section', 'SECTION', 'F & A DEPT', 'PRESIDENT DIRECTOR & CEO', 50, 'Y');
+MERGE INTO KPI_TARGET_T (KPI_YEAR, TARGET_NAME, ROW_LEVEL, PARENT_TARGET, DIVISION, DISPLAY_ORDER, ACTIVE)
+KEY (KPI_YEAR, TARGET_NAME)
+VALUES (2025, 'Legal Section', 'SECTION', 'PRESIDENT DIRECTOR & CEO', 'PRESIDENT DIRECTOR & CEO', 60, 'Y');
