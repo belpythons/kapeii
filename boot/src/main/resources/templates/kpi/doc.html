@@ -31,20 +31,35 @@
         // tombol tutup yang menyembunyikan halaman kosong: di halaman ini
         // viewer MEMANG isinya, jadi menutupnya berarti kembali ke Dashboard.
         (function () {
-            var id = String(/*[[${doc.docId}]]*/ '0');
-            var pill = document.querySelector('#kpiDocLinks .kpi-pill[data-doc-id="' + id + '"]');
-            if (!pill) return;
-
-            document.addEventListener('DOMContentLoaded', function () {
+            function initDocViewer() {
+                var id = String(/*[[${doc.docId}]]*/ '0');
                 var root = document.getElementById('kpiViewer');
-                // Ditandai SEBELUM open(): applyMode() membacanya untuk memilih
-                // tata letak, dan tanpa penanda ini kelas .is-modal.is-full akan
-                // menang atas .is-standalone.
+                if (!root) return;
+
                 root.dataset.standalone = '';
+
+                var pill = document.querySelector('#kpiDocLinks .kpi-pill[data-doc-id="' + id + '"]');
+                if (!pill) {
+                    var box = document.querySelector('#kpiDocLinks .kpi-links');
+                    if (!box) {
+                        box = document.createElement('div');
+                        box.className = 'kpi-links';
+                        var docLinks = document.getElementById('kpiDocLinks');
+                        if (docLinks) docLinks.appendChild(box);
+                    }
+                    pill = document.createElement('a');
+                    pill.className = 'kpi-pill';
+                    pill.setAttribute('data-kpi-preview', '');
+                    pill.setAttribute('data-doc-id', id);
+                    pill.setAttribute('data-target-name', /*[[${doc.targetName}]]*/ '');
+                    pill.setAttribute('data-period-index', /*[[${doc.periodIndex}]]*/ 0);
+                    pill.setAttribute('data-period', /*[[${periodLabel}]]*/ '');
+                    pill.setAttribute('href', /*[[@{/api/kpi/file(id=${doc.docId})}]]*/ '');
+                    if (box) box.appendChild(pill);
+                }
+
                 KpiViewer.open(pill);
 
-                // Di halaman ini tombol X berarti kembali ke Dashboard --
-                // menutup viewer akan menyisakan halaman kosong.
                 var close = root.querySelector('[data-viewer="close"]');
                 if (close) {
                     close.title = 'Kembali ke Dashboard';
@@ -55,7 +70,13 @@
                         location.href = /*[[@{/dashboard}]]*/ '/dashboard';
                     }, true);
                 }
-            });
+            }
+
+            if (document.readyState !== 'loading') {
+                initDocViewer();
+            } else {
+                document.addEventListener('DOMContentLoaded', initDocViewer);
+            }
         })();
     </script>
 </th:block>

@@ -147,7 +147,14 @@ Ada dua wadah, MODAL dan DRAWER, tapi hanya satu subtree DOM: kelas
         if (el.standalone && el.root.dataset.docUrl) {
             // <a href> sungguhan, bukan handler klik: bisa dibuka di tab baru
             // dengan klik tengah dan bisa di-bookmark.
-            el.standalone.href = el.root.dataset.docUrl.replace('__ID__', slot.docId);
+            var baseDocUrl = el.root.dataset.docUrl;
+            if (baseDocUrl.indexOf('__ID__') >= 0) {
+                el.standalone.href = baseDocUrl.replace('__ID__', slot.docId);
+            } else if (baseDocUrl.endsWith('/ID')) {
+                el.standalone.href = baseDocUrl.substring(0, baseDocUrl.length - 2) + slot.docId;
+            } else {
+                el.standalone.href = baseDocUrl.replace(/\/?$/, '/') + slot.docId;
+            }
         }
         renderDots();
 

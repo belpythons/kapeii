@@ -57,10 +57,18 @@ public class KpiDocViewController {
         this.guard = guard;
     }
 
-    @GetMapping("/dashboard/doc/{docId}")
-    public String view(@PathVariable("docId") long docId, HttpServletRequest req,
+    @GetMapping({"/dashboard/doc/{docId}", "/doc/{docId}"})
+    public String view(@PathVariable("docId") String docIdRaw, HttpServletRequest req,
                        Model model, RedirectAttributes ra) {
         guard.require(KpiDashboardController.LIST_URL);
+
+        long docId;
+        try {
+            docId = Long.parseLong(docIdRaw);
+        } catch (NumberFormatException e) {
+            ra.addFlashAttribute("errorMsg", "Dokumen tidak ditemukan atau sudah dihapus.");
+            return "redirect:/dashboard";
+        }
 
         KpiDoc meta = dao.getDocMeta(docId);
         if (meta == null || "D".equals(meta.getStatus())) {

@@ -35,7 +35,7 @@ __MACOSX/
 .claude/
 
 # Runtime
-/logs/
+logs/
 *.log
 app.pid
 
