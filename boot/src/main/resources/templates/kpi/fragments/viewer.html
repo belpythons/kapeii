@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Viewer dokumen. Satu subtree untuk dua mode (jendela tengah / panel samping);
+  kpi-viewer.js yang menukar kelas .is-modal <-> .is-drawer.
+
+  Dipakai halaman dashboard dan upload lewat:
+      <th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
+  dan asetnya lewat:
+      <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
+      <th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
+-->
+<th:block th:fragment="viewer">
+    <div id="kpiViewer" class="kpi-viewer" hidden
+         th:attr="data-pdfjs-base=@{/vendor/pdfjs/},
+                  data-doc-url=@{/dashboard/doc/}">
+
+        <div class="kpi-viewer-backdrop"></div>
+
+        <div class="kpi-viewer-panel">
+            <!-- Hanya aktif pada mode drawer; menarik lebar panel. -->
+            <div class="kpi-viewer-grip" title="Tarik untuk mengubah lebar"
+                 role="separator" aria-orientation="vertical"
+                 aria-label="Tarik untuk mengubah lebar panel"></div>
+
+            <div class="kpi-viewer-head">
+                <div class="kpi-viewer-meta">
+                    <div class="kpi-viewer-title">&nbsp;</div>
+                    <div class="kpi-viewer-subtitle">&nbsp;</div>
+                </div>
+
+                <div class="kpi-viewer-nav">
+                    <button type="button" class="btn btn-sm btn-outline-secondary border-0"
+                            data-viewer="prev" title="Periode sebelumnya (←)" aria-label="Periode sebelumnya">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <div class="kpi-viewer-dots"></div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary border-0"
+                            data-viewer="next" title="Periode berikutnya (→)" aria-label="Periode berikutnya">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="kpi-viewer-actions">
+                    <button type="button" class="btn btn-sm btn-outline-secondary border-0"
+                            data-viewer="mode" title="Ubah tata letak"
+                            aria-label="Ubah tata letak"><i class="bi bi-layout-sidebar-reverse"></i></button>
+                    <!-- Menggilir lebar jendela 70 -> 90 -> 100%. Disembunyikan pada
+                         mode panel samping, yang lebarnya ditarik dengan grip. -->
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            data-viewer="width" title="Lebar jendela">90%</button>
+                    <!-- <a href> sungguhan supaya bisa dibuka di tab baru dengan klik
+                         tengah dan bisa di-bookmark. -->
+                    <a class="btn btn-sm btn-outline-secondary border-0"
+                       data-viewer="standalone" href="#"
+                       title="Buka di halaman sendiri" aria-label="Buka di halaman sendiri">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                    <!-- Unduh lewat endpoint (dl=1), bukan tombol bawaan PDF.js:
+                         PDF.js menyimpan blob dengan nama bikinan sendiri,
+                         sedangkan ini memakai nama berkas aslinya. -->
+                    <a class="btn btn-sm btn-outline-primary" data-viewer="download" aria-label="Unduh dokumen"
+                       href="#" title="Unduh dokumen"><i class="bi bi-download"></i></a>
+                    <button type="button" class="btn btn-sm btn-outline-secondary border-0"
+                            data-viewer="close" title="Tutup (Esc)" aria-label="Tutup">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="kpi-viewer-body"></div>
+        </div>
+    </div>
+</th:block>
+
+<th:block th:fragment="viewer-css">
+    <link rel="stylesheet" th:href="@{/css/kpi-viewer.css}"/>
+</th:block>
+
+<th:block th:fragment="viewer-js">
+    <script th:src="@{/js/kpi-viewer.js}"></script>
+</th:block>
+
+</body>
+</html>

@@ -1,42 +1,53 @@
-# Artifact build & backup
-# kpi.war di root SENGAJA ikut ter-track supaya server cukup 'git pull' tanpa
-# perlu JDK/Maven. Konsekuensinya tiap commit WAR menambah ~63 MB permanen ke
-# history git dan tidak bisa dikecilkan tanpa rewrite — jangan commit WAR tiap
-# build, cukup saat rilis. WAR di target/ tetap diabaikan (src/*/.gitignore).
+# ===================================================
+# KPI Portal — berkas yang tidak masuk version control
+# ===================================================
+
+# Maven
+target/
+*.class
+
+# Paket build. Berbeda dengan repo versi WAR sebelumnya, artefak build TIDAK
+# lagi ikut ter-track: aplikasi kini JAR dan tiap salinan biner menambah puluhan
+# MB permanen ke history. Distribusikan lewat Gitea Releases, bukan git.
+*.jar
 *.war
-!/kpi.war
-*.war.bak-*
-app.pid
+*.ear
 
-# Runtime
-logs/
-backups/
-*.log
-
-# Data KPI — dokumen PDF hidup di server (KPI_ROOT), bukan di git
-*.pdf
-kpi/2025/_uploads/
-kpi/2025/uploads.json
-
-# Salinan data dev (dev profile pakai KPI_ROOT ke kpi/2025 di root)
-src/portal-kpi/kpi/
-
-# Sampah OS / editor
-Thumbs.db
-*.psd
-.DS_Store
+# IDE
 .idea/
 .vscode/
 *.iml
+.eclipse/
+.settings/
+.project
+.classpath
+*.ipr
+*.iws
+*.swp
 
-# Sisa sistem PHP lama (sudah digantikan app Spring). includes/users.php memuat
-# bcrypt password hash — jangan pernah masuk history git. File tetap di disk;
-# penghapusan dari server produksi ditangani terpisah.
-kpi/2025/includes/
-kpi/2025/assceo/
-kpi/2025/kpi_data.php
-kpi/2025/kpi_data_backups/
-src/portal-kpi/src/main/resources/static/2025/includes/
-src/portal-kpi/src/main/resources/static/2025/assceo/
-src/portal-kpi/src/main/resources/static/2025/kpi_data.php
-src/portal-kpi/src/main/resources/static/2025/kpi_data_backups/
+# OS & arsip
+.DS_Store
+Thumbs.db
+__MACOSX/
+._*
+
+# Claude Code
+.claude/
+
+# Runtime
+logs/
+*.log
+app.pid
+
+# H2 database pengembangan lokal
+boot/data/
+
+# Konfigurasi berisi rahasia. config/ dibaca Spring Boot dengan presedensi
+# lebih tinggi dari classpath, jadi jadikan tempat menaruh kredensial lokal
+# (lihat README bagian "Konfigurasi & kredensial"). Berkas properties di
+# src/main/resources hanya boleh memuat placeholder ${DB_PASSWORD}.
+/config/
+*-secret.properties
+
+# Data KPI — dokumen PDF hidup di server (KPI_ROOT), bukan di git
+*.pdf

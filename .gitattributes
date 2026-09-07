@@ -1,17 +1,16 @@
 # Normalisasi baris: repo ini di-deploy ke Linux. Tanpa ini, klien Windows
-# tanpa core.autocrlf bisa mengirim CRLF dan start.sh gagal dengan
+# tanpa core.autocrlf bisa mengirim CRLF dan skrip shell gagal dengan
 # "bad interpreter: /bin/bash^M".
 * text=auto eol=lf
 
 # Biner — jangan pernah dikonversi
-*.png binary
-*.jpg binary
-*.gif binary
-*.pdf binary
-*.psd binary
-*.db  binary
-*.ttf binary
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.db    binary
+*.ttf   binary
 *.woff  binary
 *.woff2 binary
-*.war binary
-*.jar binary
+*.bcmap binary

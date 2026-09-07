@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!--
+      Blok pill yang sama dengan grid, dirender tersembunyi. Ini yang menjadi
+      sumber daftar periode untuk tombol navigasi di dalam viewer: kpi-viewer.js
+      membaca .kpi-links dari DOM, jadi halaman ini tidak perlu logika navigasi
+      sendiri sama sekali.
+    -->
+    <div class="kpi-grid d-none" id="kpiDocLinks" th:utext="${linksHtml}"></div>
+
+</div>
+
+<th:block layout:fragment="overlay">
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
+</th:block>
+
+<th:block layout:fragment="scripts-extra">
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
+    <script th:inline="javascript">
+        // Buka langsung dokumen yang diminta URL. Tanpa backdrop dan tanpa
+        // tombol tutup yang menyembunyikan halaman kosong: di halaman ini
+        // viewer MEMANG isinya, jadi menutupnya berarti kembali ke Dashboard.
+        (function () {
+            function initDocViewer() {
+                var id = String(/*[[${doc.docId}]]*/ '0');
+                var root = document.getElementById('kpiViewer');
+                if (!root) return;
+
+                root.dataset.standalone = '';
+
+                var pill = document.querySelector('#kpiDocLinks .kpi-pill[data-doc-id="' + id + '"]');
+                if (!pill) {
+                    var box = document.querySelector('#kpiDocLinks .kpi-links');
+                    if (!box) {
+                        box = document.createElement('div');
+                        box.className = 'kpi-links';
+                        var docLinks = document.getElementById('kpiDocLinks');
+                        if (docLinks) docLinks.appendChild(box);
+                    }
+                    pill = document.createElement('a');
+                    pill.className = 'kpi-pill';
+                    pill.setAttribute('data-kpi-preview', '');
+                    pill.setAttribute('data-doc-id', id);
+                    pill.setAttribute('data-target-name', /*[[${doc.targetName}]]*/ '');
+                    pill.setAttribute('data-period-index', /*[[${doc.periodIndex}]]*/ 0);
+                    pill.setAttribute('data-period', /*[[${periodLabel}]]*/ '');
+                    pill.setAttribute('href', /*[[@{/api/kpi/file(id=${doc.docId})}]]*/ '');
+                    if (box) box.appendChild(pill);
+                }
+
+                KpiViewer.open(pill);
+
+                var close = root.querySelector('[data-viewer="close"]');
+                if (close) {
+                    close.title = 'Kembali ke Dashboard';
+                    close.setAttribute('aria-label', 'Kembali ke Dashboard');
+                    close.innerHTML = '<i class="bi bi-arrow-left"></i>';
+                    close.addEventListener('click', function (e) {
+                        e.stopImmediatePropagation();
+                        location.href = /*[[@{/dashboard}]]*/ '/dashboard';
+                    }, true);
+                }
+            }
+
+            if (document.readyState !== 'loading') {
+                initDocViewer();
+            } else {
+                document.addEventListener('DOMContentLoaded', initDocViewer);
+            }
+        })();
+    </script>
+</th:block>
+</body>
+</html>

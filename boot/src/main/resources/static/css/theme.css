@@ -1,0 +1,437 @@
+/* ============================================
+   KPI Portal — Theme Overrides (turquoise)
+   Dimuat SETELAH app.css milik platform. Hanya menambah —
+   tidak menyentuh aturan tata letak/posisi milik app.css.
+
+   Nama token masih --blue/--navy karena dipakai di puluhan
+   tempat; nilainya kini turquoise. Mengganti namanya berarti
+   diff besar tanpa manfaat.
+
+   #0E7C8C dipilih karena teks putih di atasnya 4,6:1 — lolos
+   WCAG AA untuk teks normal. Warna ini menjadi latar tombol
+   utama, navbar, dan header tabel yang semuanya berteks putih,
+   jadi nuansa yang lebih cerah akan gagal kontras.
+   ============================================ */
+
+:root {
+    --navy: #083b44;
+    --navy-d: #052a31;
+    --blue: #0e7c8c;
+    --blue-d: #0a5f6c;
+    --blue-active: #07444e;
+    --blue-rgb: 14, 124, 140;
+    --blue-subtle-bg: #e1f3f6;
+    --blue-subtle-border: #a9dde6;
+    --blue-text-emphasis: #0a4a54;
+    --yellow: #ffd600;
+
+    /* Warna aksi merusak (hapus/tolak). Didefinisikan di :root, bukan hanya di
+       .kpi-grid, supaya kpi-ui.js bisa membacanya lewat getComputedStyle dan
+       tidak perlu menyalin literalnya ke JavaScript. */
+    --kpi-danger: #c81e2c;
+
+
+    /* Retheme Bootstrap's --bs-primary family (was #0d6efd blue) to the
+       security suite blue. Utilities that read these vars at runtime
+       (bg-primary, text-primary, border-primary, link-primary, alert-primary, ...)
+       pick this up for free; components below hardcode the blue hex at compile
+       time and need their own override rules. */
+    --bs-primary: var(--blue);
+    --bs-primary-rgb: var(--blue-rgb);
+    --bs-primary-text-emphasis: var(--blue-text-emphasis);
+    --bs-primary-bg-subtle: var(--blue-subtle-bg);
+    --bs-primary-border-subtle: var(--blue-subtle-border);
+    --bs-link-color: var(--blue);
+    --bs-link-color-rgb: var(--blue-rgb);
+    --bs-link-hover-color: var(--blue-d);
+
+    /* Modern rounded look — shared radius/shadow scale used below. */
+    --radius-sm: .5rem;
+    --radius: .85rem;
+    --radius-lg: 1.1rem;
+    --shadow-sm: 0 1px 3px rgba(8, 59, 68, .07), 0 1px 2px rgba(8, 59, 68, .05);
+    --shadow-md: 0 6px 20px rgba(8, 59, 68, .09), 0 2px 6px rgba(8, 59, 68, .06);
+    --shadow-lg: 0 12px 32px rgba(8, 59, 68, .14);
+}
+
+/* ---- Base surface: soft page background so cards read as raised panels ---- */
+body {
+    background-color: #f2f8f9;
+}
+
+/* ---- Components that hardcode #0d6efd instead of referencing
+   --bs-primary — need explicit overrides ---- */
+.btn-primary {
+    --bs-btn-bg: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-d);
+    --bs-btn-hover-border-color: var(--blue-d);
+    --bs-btn-active-bg: var(--blue-active);
+    --bs-btn-active-border-color: var(--blue-active);
+    --bs-btn-disabled-bg: var(--blue);
+    --bs-btn-disabled-border-color: var(--blue);
+    --bs-btn-focus-shadow-rgb: var(--blue-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue);
+    --bs-btn-hover-border-color: var(--blue);
+    --bs-btn-active-bg: var(--blue);
+    --bs-btn-active-border-color: var(--blue);
+    --bs-btn-disabled-color: var(--blue);
+    --bs-btn-disabled-border-color: var(--blue);
+    --bs-btn-focus-shadow-rgb: var(--blue-rgb);
+}
+
+.table-primary {
+    --bs-table-bg: var(--blue-subtle-bg);
+    --bs-table-border-color: var(--blue-subtle-border);
+    --bs-table-striped-bg: #d2ebef;
+    --bs-table-active-bg: #c3e4ea;
+    --bs-table-hover-bg: #cae7ec;
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--blue);
+}
+
+.pagination {
+    --bs-pagination-active-bg: var(--blue);
+    --bs-pagination-active-border-color: var(--blue);
+    --bs-pagination-focus-box-shadow: 0 0 0 .25rem rgba(var(--blue-rgb), .25);
+}
+
+.progress-bar {
+    --bs-progress-bar-bg: var(--blue);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--blue);
+}
+
+.accordion-button:not(.collapsed) {
+    --bs-accordion-active-color: var(--blue-text-emphasis);
+    --bs-accordion-active-bg: var(--blue-subtle-bg);
+}
+
+.form-check-input:checked {
+    background-color: var(--blue);
+    border-color: var(--blue);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 .25rem rgba(var(--blue-rgb), .25);
+}
+
+.form-range::-webkit-slider-thumb {
+    background-color: var(--blue);
+}
+
+.form-range::-moz-range-thumb {
+    background-color: var(--blue);
+}
+
+/* ============================================
+   Rounded / modern surface treatment
+   Softer corners + gentle depth across the shared
+   Bootstrap components used by every ses view.
+   ============================================ */
+
+.btn {
+    --bs-btn-border-radius: var(--radius-sm);
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, border-color .12s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+    box-shadow: var(--shadow-md);
+}
+
+.btn-group > .btn,
+.input-group > .btn {
+    transform: none !important;
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+    border-radius: var(--radius-sm);
+}
+
+.input-group > .form-control,
+.input-group > .form-select {
+    border-radius: var(--radius-sm);
+}
+
+.card {
+    border-radius: var(--radius);
+    border: 1px solid rgba(var(--blue-rgb), .08);
+    box-shadow: var(--shadow-sm);
+}
+
+.card.shadow-sm {
+    box-shadow: var(--shadow-md) !important;
+}
+
+.card-header {
+    border-top-left-radius: var(--radius) !important;
+    border-top-right-radius: var(--radius) !important;
+}
+
+/* Tables: round the wrapping card's corners through to the header row so
+   the table-dark head doesn't square off a rounded card. */
+.card > .card-body > .table-responsive:first-child > table,
+.card > .card-body > table:first-child {
+    overflow: hidden;
+}
+
+.table {
+    --bs-table-border-color: rgba(var(--blue-rgb), .12);
+}
+
+.table thead.table-dark th,
+.table > :not(caption) > thead.table-dark > tr > th {
+    background: linear-gradient(180deg, var(--blue) 0%, var(--navy) 100%);
+    border-color: var(--navy);
+}
+
+.table thead th:first-child {
+    border-top-left-radius: var(--radius-sm);
+}
+
+.table thead th:last-child {
+    border-top-right-radius: var(--radius-sm);
+}
+
+.badge {
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    letter-spacing: .2px;
+    padding-inline: .6em;
+}
+
+.alert {
+    border-radius: var(--radius-sm);
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.modal-content {
+    border-radius: var(--radius);
+    border: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+
+.dropdown-menu {
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(var(--blue-rgb), .1);
+    box-shadow: var(--shadow-md);
+}
+
+.pagination .page-link {
+    border-radius: var(--radius-sm);
+    margin-inline: 2px;
+    border: none;
+    color: var(--blue-d);
+}
+
+.pagination .page-item.active .page-link {
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ---- Low-contrast Bootstrap defaults ----
+   .text-warning / .text-info use the raw brand hue (#ffc107 / #0dcaf0) as
+   text color — both fail contrast on a white card background. Swap to
+   Bootstrap's own darker "-text-emphasis" tokens, which exist for exactly
+   this. Same problem on the outline-button idle state (hover is fine —
+   it flips to solid bg + black text). */
+.text-warning {
+    color: var(--bs-warning-text-emphasis) !important;
+}
+
+.text-info {
+    color: var(--bs-info-text-emphasis) !important;
+}
+
+.btn-outline-warning {
+    --bs-btn-color: var(--bs-warning-text-emphasis);
+}
+
+.btn-outline-info {
+    --bs-btn-color: var(--bs-info-text-emphasis);
+}
+
+.nav-tabs {
+    border-bottom-color: rgba(var(--blue-rgb), .15);
+}
+
+.nav-tabs .nav-link {
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    color: var(--blue-d);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--navy);
+    border-color: rgba(var(--blue-rgb), .15) rgba(var(--blue-rgb), .15) #fff;
+}
+
+.nav-pills .nav-link {
+    border-radius: var(--radius-sm);
+}
+
+.list-group-item {
+    border-radius: var(--radius-sm) !important;
+    margin-bottom: .35rem;
+    border: 1px solid rgba(var(--blue-rgb), .1);
+}
+
+.list-group-item.active {
+    background-color: var(--blue);
+    border-color: var(--blue);
+}
+
+/* DataTables chrome inherits Bootstrap form classes; keep it visually consistent. */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    border-radius: var(--radius-sm);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: var(--radius-sm) !important;
+}
+
+/* NAVBAR: solid, matching sidebar's navy */
+.navbar {
+    background: var(--navy) !important;
+}
+
+/* ---- Sidebar: navy gradient instead of platform's flat dark ---- */
+#sidebar-wrapper.bg-dark {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-d) 100%) !important;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ---- Sidebar item hover / focus states ---- */
+#sidebar-wrapper .sidebar-item:hover,
+#sidebar-wrapper .sidebar-item-sub:hover,
+#sidebar-wrapper .sidebar-leaf:hover,
+#sidebar-wrapper .sidebar-item:focus,
+#sidebar-wrapper .sidebar-item-sub:focus,
+#sidebar-wrapper .sidebar-leaf:focus {
+    background: rgba(0, 0, 0, 0.18);
+    color: #fff !important;
+}
+
+/* Accent hook for the "active/current page" indicator. */
+#sidebar-wrapper .sidebar-item.active,
+#sidebar-wrapper .sidebar-leaf.active {
+    background: rgba(0, 0, 0, 0.22);
+    border-left: 3px solid var(--yellow);
+    color: var(--yellow) !important;
+}
+
+/* ---- Typography: Nunito-style bold headings ---- */
+.page-header h4,
+.card-title,
+.navbar .navbar-brand {
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 800;
+}
+
+/* ---- Cards: colored top-border accents (radius set earlier) ---- */
+.card.bt-primary { border-top: 4px solid var(--bs-primary); }
+.card.bt-success { border-top: 4px solid var(--bs-success); }
+.card.bt-info    { border-top: 4px solid var(--bs-info); }
+.card.bt-warning { border-top: 4px solid var(--bs-warning); }
+.card.bt-danger  { border-top: 4px solid var(--bs-danger); }
+
+/* ---- Pill utility: opt-in, not forced on every button ---- */
+.btn-pill {
+    border-radius: 2rem;
+}
+
+/* ============================================
+   Mobile off-canvas sidebar override
+   app.css's sidebar is desktop-only (fixed 240px push-layout,
+   no media query). Below 992px we turn it into a hidden
+   off-canvas panel instead. Reuses platform app.js's existing
+   `body.sidebar-collapsed` toggle class — on desktop that class
+   means "hidden" (app.css), on mobile it's redefined below to
+   mean "shown". Same class, opposite meaning per breakpoint,
+   since app.js (platform, not editable here) can't be branched.
+   ============================================ */
+@media (max-width: 991.98px) {
+    #sidebar-wrapper {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        width: 240px !important;
+        min-width: 0;
+        box-shadow: 4px 0 16px rgba(0, 0, 0, .35);
+    }
+
+    body.sidebar-collapsed #sidebar-wrapper {
+        transform: translateX(0);
+    }
+
+    /* Content never gets pushed on mobile — sidebar always overlays */
+    .navbar.fixed-top,
+    #page-content-wrapper,
+    footer.fixed-bottom {
+        left: 0 !important;
+    }
+
+    .mobile-sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .45);
+        z-index: 1030;
+    }
+
+    body.sidebar-collapsed .mobile-sidebar-backdrop {
+        display: block;
+    }
+
+    /* More breathing room below the fixed navbar — app.css's p-4 (1.5rem)
+       reads too tight on mobile where the navbar sits right above content
+       with no sidebar column to visually separate them. */
+    #page-content-wrapper {
+        padding-top: 2.5rem;
+    }
+}
+
+/* Plaintext read-only fields: mark editable-looking bottom border, kill text
+   cursor + blinking caret so they read unambiguously as non-editable. */
+.form-control-plaintext {
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    cursor: default;
+    caret-color: transparent;
+}
+
+/* Baris keterangan kecil di dalam sel tabel (siapa/kapan). Menggantikan tiga
+   salinan style="font-size:.75rem" yang sebelumnya ditulis inline. */
+.cell-meta {
+    font-size: .75rem;
+    color: var(--bs-secondary-color, #6c757d);
+}

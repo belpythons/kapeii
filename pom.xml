@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.badaklng</groupId>
+    <artifactId>skeleton</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>skeleton :: Parent</name>
+
+    <modules>
+        <module>boot</module>
+    </modules>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Spring Boot BOM drives all Spring/Security/Data/Thymeleaf/Hibernate versions -->
+        <spring.boot.version>2.7.18</spring.boot.version>
+
+        <!-- Platform library version — published to Gitea Packages (PTB_IT/platform) -->
+        <platform.version>1.2.2</platform.version>
+
+        <!-- Only version things NOT covered by the Boot BOM -->
+        <ojdbc.version>19.3.0.0</ojdbc.version>
+        <thymeleaf.layout.version>3.0.0</thymeleaf.layout.version>
+        <lombok.version>1.18.30</lombok.version>
+
+        <!-- Maven plugins -->
+        <maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
+        <maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!--
+                Spring Boot BOM manages all compatible versions of:
+                Spring Framework, Spring Security, Spring Data, Spring LDAP,
+                Hibernate, Thymeleaf, HikariCP, Jackson, Logback, Lombok,
+                javax.servlet-api, etc.
+                Do NOT override versions for anything this BOM covers.
+            -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Platform library — pulled from Gitea Packages (see <repositories> in boot/pom.xml) -->
+            <dependency>
+                <groupId>com.badaklng</groupId>
+                <artifactId>platform</artifactId>
+                <version>${platform.version}</version>
+            </dependency>
+
+            <!-- Oracle JDBC — not covered by Boot BOM -->
+            <dependency>
+                <groupId>com.oracle.database.jdbc</groupId>
+                <artifactId>ojdbc8</artifactId>
+                <version>${ojdbc.version}</version>
+            </dependency>
+
+            <!-- Thymeleaf Layout Dialect — not covered by Boot BOM -->
+            <dependency>
+                <groupId>nz.net.ultraq.thymeleaf</groupId>
+                <artifactId>thymeleaf-layout-dialect</artifactId>
+                <version>${thymeleaf.layout.version}</version>
+            </dependency>
+
+            <!-- Lombok — explicit version for annotation processor path in plugin config -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+                <scope>provided</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven.compiler.plugin.version}</version>
+                    <configuration>
+                        <source>${java.version}</source>
+                        <target>${java.version}</target>
+                        <encoding>UTF-8</encoding>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven.resources.plugin.version}</version>
+                    <configuration>
+                        <encoding>UTF-8</encoding>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring.boot.version}</version>
+                    <configuration>
+                        <!-- skip on parent and platform; boot overrides to false -->
+                        <skip>true</skip>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <!-- ===================== PROFILES ===================== -->
+    <profiles>
+
+        <!-- DEV: Spring Boot with DevTools, embedded server -->
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <spring.profiles.active>elldev</spring.profiles.active>
+                <active.module>boot</active.module>
+            </properties>
+        </profile>
+
+        <!-- PROD-JAR: Spring Boot, no DevTools, embedded server -->
+        <profile>
+            <id>prod-jar</id>
+            <properties>
+                <spring.profiles.active>prod</spring.profiles.active>
+                <active.module>boot</active.module>
+            </properties>
+        </profile>
+
+    </profiles>
+
+</project>
