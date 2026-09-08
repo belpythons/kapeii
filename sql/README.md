@@ -120,6 +120,22 @@ muncul sebagai **grid kosong tanpa error apa pun**.
 Sumber sudah memuat hasilnya — halaman 101–107, menu `'101'`–`'104'`, tabel
 `KPI_PIC_REQUEST_T`/`_D_T`, dan akun demo — jadi semuanya ikut tersalin.
 
+### Menyalin schema + data ke `kpi@ELLPRD` (produksi) — DISIAPKAN, BELUM DIJALANKAN
+
+[`SyncElprd.java`](SyncElprd.java) adalah adaptasi langsung `SyncElldev.java`
+di atas (mekanisme identik), sumbernya tetap `BADAK_UTIL@10.10.1.187:1521/XE`,
+tujuannya `kpi@ellprd.badaklng.com:1521/ELLPRD`. **Belum pernah dijalankan
+maupun diverifikasi**: `ellprd.badaklng.com` tidak terjangkau dari workstation
+development biasa (beda jaringan/perlu VPN produksi), jadi cuma bisa
+dieksekusi oleh yang punya akses ke situ. Berkas generated-nya sengaja diberi
+nama beda (`21_ellprd_schema.sql`, `23_ellprd_fk.sql`,
+`ellprd_views_backup.sql`) supaya tidak menimpa arsip ELLDEV di atas.
+
+Sebelum menjalankan `--yes` sungguhan: konfirmasi dulu bentuk JDBC URL yang
+benar-benar didukung ELLPRD (`application-prod.properties` memakai bentuk SID
+`host:port:SID`, beda dari ELLDEV yang service-name `//host:port/service`) —
+lihat komentar di kepala `SyncElprd.java` untuk detail lengkap.
+
 ---
 
 ## Keadaan awal (hasil `00_precheck.sql`)

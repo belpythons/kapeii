@@ -22,11 +22,16 @@ Semua angka diambil dari `BADAK_UTIL@10.10.1.187:1521/XE` pada
 | Sifat schema | **bersama** — ada juga `MG_*`, `SPARK_*`, `SHEQ_*`, `SEQ_PSV`, `SEQ_TKI` | **khusus KPI** |
 | Tablespace | default XE | `KPI_DATA` (data) + `KPI_LOB` (BLOB) |
 | Dipakai portal 8117 | ya, bersama | tidak |
-| Profil Spring | `local` | `elldev` — **bawaan** |
-| Berkas properti | `application-local.properties` | `application-elldev.properties` |
+| Profil Spring | `local` (sudah dihapus dari project) | `elldev` — **bawaan** |
+| Berkas properti | `application-local.properties` (sudah dihapus) | `application-elldev.properties` |
 
 > **SID vs service name.** URL lama berbentuk `host:port:sid`, URL baru
 > `//host:port/service`. Menyalin bentuk lama apa adanya ke ELLDEV gagal connect.
+
+> **Profil `local` dihapus.** Project ini sekarang hanya punya profil `elldev`
+> dan `prod` — tabel di atas dipertahankan sebagai catatan historis migrasi,
+> bukan sebagai konfigurasi yang masih ada. Database `BADAK_UTIL@XE` itu
+> sendiri tidak dihapus/disentuh, tetap dipakai portal 8117.
 
 > **Catatan alamat.** Alamat yang semula diberikan `10.10.124.48` tidak menjawab
 > di port 1521. Yang benar `10.10.214.48` — digit `124` dan `214` tertukar.

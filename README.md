@@ -63,17 +63,6 @@ mvn spring-boot:run -pl boot \
   -Dspring-boot.run.jvmArguments="-Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false"
 ```
 
-Untuk menempel ke database **produksi** yang sama dengan portal 8117, profilnya
-harus disebut eksplisit — ini disengaja, supaya tidak ada jalan tak sengaja ke
-sana:
-
-```bash
-export DB_USERNAME=BADAK_UTIL
-export DB_PASSWORD=...
-mvn spring-boot:run -pl boot -Dspring-boot.run.profiles=local \
-  -Dspring-boot.run.jvmArguments="-Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false"
-```
-
 Buka `http://localhost:8119/kpi`. Dua akun demo tersedia:
 
 | Akun | Password | Role | Untuk melihat |
@@ -87,11 +76,12 @@ Keduanya `auth_type='LOCAL'`, jadi tetap bisa dipakai walaupun LDAP dinyalakan.
 > Kedua argumen JVM itu wajib: tanpa `oracle.jdbc.timezoneAsRegion=false` driver
 > Oracle gagal me-resolve region timezone Windows. Portal 8117 memakainya juga.
 
-Tanpa Oracle sama sekali — H2 berkas lokal, tidak perlu env var:
-
-```bash
-mvn spring-boot:run -pl boot -Pdev-h2 -Dspring-boot.run.profiles=h2
-```
+Project ini sengaja hanya punya dua profil database — `elldev` (default, dev)
+dan `prod` (produksi, `ellprd.badaklng.com:1521/ELLPRD`). Profil `local`
+(BADAK_UTIL/XE — schema produksi 8117) dan `h2` (berkas lokal tanpa Oracle)
+sudah dihapus dari project ini untuk menyederhanakan; database `BADAK_UTIL@XE`
+itu sendiri tetap ada dan masih dipakai portal 8117, cuma tidak lagi jadi
+opsi konfigurasi di sini.
 
 ---
 
@@ -106,8 +96,6 @@ bawaan. Itu disengaja.
 | Profil | Port / context | Datasource | `ddl-auto` |
 |---|---|---|---|
 | `elldev` | 8119 `/kpi` | Oracle `//10.10.214.48:1521/ELLDEV`, user `kpi` — terpisah dari 8117. **Bawaan** | `none` |
-| `local` | 8119 `/kpi` | Oracle `//10.10.1.187:1521/XE` — **schema PRODUKSI** `BADAK_UTIL`, sama dengan portal 8117 | `none` |
-| `h2` | 8080 `/myapps` | H2 berkas `./data/devdb` | `update` |
 | `prod` | 8443 | Oracle `ellprd.badaklng.com:1521:ELLPRD` | `none` |
 
 Profil Maven `dev` (masih `activeByDefault` di `pom.xml` root) sekarang
@@ -117,18 +105,18 @@ dan `ddl-auto=validate` yang akan menggagalkan boot terhadap schema mana pun
 yang menyimpang dari DDL platform 1.2.2.
 
 Kalau tidak ingin menyetel env var, taruh override di
-**`config/application-local.properties`** di direktori kerja. Spring Boot
-membaca `./config/` dengan presedensi lebih tinggi daripada classpath, dan
-`config/` sudah masuk `.gitignore`:
+**`config/application.properties`** di direktori kerja. Spring Boot membaca
+`./config/` dengan presedensi lebih tinggi daripada classpath, dan `config/`
+sudah masuk `.gitignore`:
 
 ```properties
-spring.datasource.username=BADAK_UTIL
+spring.datasource.username=kpi
 spring.datasource.password=...
 ```
 
 `spring.ldap.username` / `spring.ldap.password` di `application.properties`
 juga placeholder (`${LDAP_USERNAME:}` / `${LDAP_PASSWORD:}`, bawaan kosong).
-Profil `local` dan `elldev` menimpa `spring.ldap.urls` ke direktori asli dan
+Profil `elldev` dan `prod` menimpa `spring.ldap.urls` ke direktori asli dan
 melakukan bind lewat `app.ldap.user-dn-pattern`, jadi keduanya memang tidak
 dipakai di sana.
 
@@ -334,8 +322,8 @@ Workspaces/Java/
 
 ```bash
 cd dev-aggregator
-mvn install -Pdev-h2 -am
-mvn spring-boot:run -pl ../kpi/boot -Pdev-h2
+mvn install -am
+mvn spring-boot:run -pl ../kpi/boot
 ```
 
 Maven jadi melihat `platform` sebagai modul reaktor sebelah (`target/classes`)

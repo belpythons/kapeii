@@ -3,7 +3,6 @@ package com.badaklng.kpi.controller;
 import com.badaklng.kpi.config.KpiProps;
 import com.badaklng.kpi.model.KpiTargetNode;
 import com.badaklng.kpi.repository.KpiDao;
-import com.badaklng.kpi.service.KpiAccessService;
 import com.badaklng.kpi.service.KpiDocCacheService;
 import com.badaklng.kpi.service.KpiGridHtmlRenderer;
 import com.badaklng.kpi.service.KpiTargetTreeService;
@@ -31,7 +30,9 @@ import java.util.Map;
  *       merender ulang di server. Filter lama juga menyembunyikan SEMUA pill
  *       kosong karena pill terisi memakai {@code data-period} sedangkan pill
  *       kosong memakai {@code data-period-label} — bug itu ikut hilang.</li>
- *   <li>Tombol hapus hanya muncul pada target yang jadi tanggung jawab user.</li>
+ *   <li>Dashboard murni tampilan: tombol hapus tidak pernah dirender di sini
+ *       (beda dari 8117 yang menaruhnya langsung di grid). Hapus/upload dokumen
+ *       hanya ada di halaman Upload.</li>
  * </ul>
  */
 @Controller
@@ -45,18 +46,16 @@ public class KpiDashboardController {
     private final KpiTargetTreeService treeService;
     private final KpiDocCacheService docCache;
     private final KpiGridHtmlRenderer renderer;
-    private final KpiAccessService access;
     private final PageAccessGuard guard;
 
     public KpiDashboardController(KpiDao dao, KpiProps props, KpiTargetTreeService treeService,
                                   KpiDocCacheService docCache, KpiGridHtmlRenderer renderer,
-                                  KpiAccessService access, PageAccessGuard guard) {
+                                  PageAccessGuard guard) {
         this.dao = dao;
         this.props = props;
         this.treeService = treeService;
         this.docCache = docCache;
         this.renderer = renderer;
-        this.access = access;
         this.guard = guard;
     }
 
@@ -72,20 +71,12 @@ public class KpiDashboardController {
         Map<String, Map<Integer, Map<String, Object>>> docIndex = indexDocs(year);
         List<String> periods = periodsFor(year);
 
-        // Cache hak tulis per target: satu baris grid dipanggil sekali, dan grid
-        // punya ~44 target x 6 pill. Tanpa cache ini setiap pill jadi satu query.
-        final Map<String, Boolean> writableCache = new HashMap<String, Boolean>();
-        final int y = year;
+        // Dashboard view-only: tombol hapus tidak pernah dirender di sini, apa
+        // pun hak akses user. Endpoint /doc/delete tetap ada untuk halaman
+        // Upload, dan access.canDelete() tetap jadi penjaga di sana.
         String bodyHtml = renderer.renderDivisions(tree, periods, docIndex,
                 req.getContextPath() + "/api/kpi",
-                targetName -> {
-                    Boolean cached = writableCache.get(targetName);
-                    if (cached == null) {
-                        cached = access.canDelete(targetName, y);
-                        writableCache.put(targetName, cached);
-                    }
-                    return cached;
-                });
+                targetName -> false);
 
         model.addAttribute("year", year);
         model.addAttribute("years", years);
