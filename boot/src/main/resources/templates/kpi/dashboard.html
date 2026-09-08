@@ -58,15 +58,6 @@
 
     </div>
 
-    <!-- Tombol sampah dirender KpiGridHtmlRenderer sebagai <button data-doc-id>,
-         jadi form-nya diletakkan sekali di sini dan diisi lewat JS. Tombolnya
-         hanya muncul untuk target yang boleh dihapus user; controller mengulang
-         cek yang sama, jadi ini bukan satu-satunya penjaga. -->
-    <form id="deleteForm" method="post" th:action="@{/doc/delete}" class="d-none">
-        <input type="hidden" name="back" value="dashboard"/>
-        <input type="hidden" name="doc_id" id="delDocId"/>
-    </form>
-
 </div>
 
 <th:block layout:fragment="overlay">

@@ -58,7 +58,7 @@ overlay yang bersarang di dalamnya tampak terpotong walau z-index-nya 1055.
 
 - kpi/fragments/viewer.html: pindah ke layout:fragment="overlay"
 
-Diverifikasi manual di profil local: viewer menutupi navbar dan sidebar
+Diverifikasi manual di profil elldev: viewer menutupi navbar dan sidebar
 pada ketiga wadah (jendela tengah, panel samping, halaman tersendiri).
 ```
 

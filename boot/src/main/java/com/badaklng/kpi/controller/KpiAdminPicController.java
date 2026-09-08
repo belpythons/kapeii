@@ -1,10 +1,9 @@
 package com.badaklng.kpi.controller;
 
-import com.badaklng.kpi.model.KpiLdapPerson;
+import com.badaklng.kpi.model.KpiPicSearchResult;
 import com.badaklng.kpi.model.KpiTarget;
 import com.badaklng.kpi.service.KpiAccessService;
 import com.badaklng.kpi.service.KpiAdminPicService;
-import com.badaklng.kpi.service.KpiLdapPicService;
 import com.badaklng.kpi.service.KpiPicRequestService;
 import com.badaklng.platform.security.PageAccessGuard;
 import com.badaklng.platform.service.system.AppLogService;
@@ -15,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
@@ -23,8 +23,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Halaman admin "PIC Management" — setara {@code pic.html} portal 8117 tanpa
- * fitur switch akun: cari orang di LDAP, lalu tambah/cabut department atau
+ * Halaman admin "PIC Management" — setara {@code pic.html} portal 8117:
+ * cari orang langsung ke data HR ({@code APP_PERSON}, lihat
+ * {@link KpiAdminPicService#search}), lalu tambah/cabut department atau
  * section yang jadi tanggung jawabnya secara langsung (tanpa alur
  * pengajuan-persetujuan milik {@link KpiAdminRequestController}).
  *
@@ -40,17 +41,15 @@ public class KpiAdminPicController {
     static final String FORM_URL = "/admin/pic/form";
 
     private final KpiAdminPicService adminPic;
-    private final KpiLdapPicService ldapPic;
     private final KpiPicRequestService picRequests;
     private final KpiAccessService access;
     private final PageAccessGuard guard;
     private final AppLogService logService;
 
-    public KpiAdminPicController(KpiAdminPicService adminPic, KpiLdapPicService ldapPic,
+    public KpiAdminPicController(KpiAdminPicService adminPic,
                                  KpiPicRequestService picRequests, KpiAccessService access,
                                  PageAccessGuard guard, AppLogService logService) {
         this.adminPic = adminPic;
-        this.ldapPic = ldapPic;
         this.picRequests = picRequests;
         this.access = access;
         this.guard = guard;
@@ -58,15 +57,28 @@ public class KpiAdminPicController {
     }
 
     @GetMapping
-    public String list(@RequestParam(name = "q", required = false) String q, Model model) {
+    public String list(Model model) {
         model.addAttribute("pageTitle", guard.require(LIST_URL));
-        model.addAttribute("query", q == null ? "" : q);
-        model.addAttribute("ldapEnabled", ldapPic.enabled());
-        model.addAttribute("searchResults", q == null || q.trim().isEmpty()
-                ? new ArrayList<KpiLdapPerson>() : ldapPic.search(q));
         model.addAttribute("roster", adminPic.roster());
         model.addAttribute("groups", grouped());
         return "kpi/admin/pic";
+    }
+
+    /**
+     * Pencarian PIC real-time (typeahead), dipanggil AJAX dari {@code pic.html}
+     * — samakan kontrak dengan {@code GET /kpi/api/kpi/user/search} portal
+     * 8117: badge+nama+department+posisi langsung dari data HR.
+     */
+    @GetMapping("/search")
+    @ResponseBody
+    public Map<String, Object> search(@RequestParam("q") String q) {
+        guard.require(LIST_URL);
+        List<KpiPicSearchResult> hits = adminPic.search(q);
+        Map<String, Object> body = new LinkedHashMap<String, Object>();
+        body.put("ok", true);
+        body.put("query", q);
+        body.put("items", hits);
+        return body;
     }
 
     @PostMapping("/assign")
@@ -99,6 +111,29 @@ public class KpiAdminPicController {
             logService.log("REVOKE", "KpiAdminPic",
                     "Mencabut penanggungan " + target + " dari PIC " + username);
             ra.addFlashAttribute("successMsg", "Penanggungan dicabut.");
+        } catch (DataAccessException e) {
+            ra.addFlashAttribute("errorMsg", "Gagal menyimpan ke database. Coba lagi.");
+        }
+        return "redirect:/admin/pic";
+    }
+
+    /**
+     * Cabut beberapa penanggungan sekaligus (bisa lintas PIC berbeda) — satu
+     * checkbox per chip department/section di {@code pic.html}, dikumpulkan
+     * jadi dua array sejajar-indeks sebelum submit.
+     */
+    @PostMapping("/revoke-bulk")
+    public String revokeBulk(@RequestParam("usernames") List<String> usernames,
+                             @RequestParam("targets") List<String> targets,
+                             RedirectAttributes ra) {
+        guard.requireAction(FORM_URL, "SUBMIT");
+        try {
+            adminPic.revokeMany(usernames, targets, access.currentUsername());
+            logService.log("REVOKE", "KpiAdminPic",
+                    "Mencabut " + targets.size() + " penanggungan sekaligus");
+            ra.addFlashAttribute("successMsg", targets.size() + " penanggungan dicabut.");
+        } catch (IllegalArgumentException e) {
+            ra.addFlashAttribute("errorMsg", e.getMessage());
         } catch (DataAccessException e) {
             ra.addFlashAttribute("errorMsg", "Gagal menyimpan ke database. Coba lagi.");
         }

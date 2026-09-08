@@ -165,11 +165,6 @@
                         Anda dapat mengajukan kembali dengan pilihan department atau section yang sesuai.
                     </p>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary btn-sm"
-                            data-bs-dismiss="modal">Nanti saja</button>
-                    <button type="submit" class="btn btn-primary btn-sm">Saya mengerti</button>
-                </div>
             </form>
         </div>
     </div>
@@ -190,16 +185,36 @@
             new bootstrap.Modal(document.getElementById('uploadModal')).show();
         };
 
-        // Pop-up penolakan; menutupnya lewat "Saya mengerti" mem-post
-        // /pic-request/ack sehingga NOTIFIED='Y' dan tidak muncul lagi.
-        //
-        // Dipasang pada DOMContentLoaded, BUKAN dijalankan saat parsing:
-        // memanggil bootstrap.Modal(...).show() di tengah parsing memberi hasil
-        // yang tidak menentu -- kadang modal tidak terbuka sama sekali, kadang
-        // terbuka tapi menyisakan backdrop yatim.
+        // Pop-up penolakan: acknowledge-only, tanpa tombol footer. Menutupnya
+        // dengan cara apa pun -- ikon X atau timer auto-close -- mem-post
+        // /pic-request/ack di latar belakang sehingga NOTIFIED='Y' dan tidak
+        // muncul lagi. Dipasang pada DOMContentLoaded, BUKAN dijalankan saat
+        // parsing: memanggil bootstrap.Modal(...).show() di tengah parsing
+        // memberi hasil yang tidak menentu -- kadang modal tidak terbuka sama
+        // sekali, kadang terbuka tapi menyisakan backdrop yatim.
         document.addEventListener('DOMContentLoaded', function () {
             var el = document.getElementById('rejectionModal');
-            if (el) bootstrap.Modal.getOrCreateInstance(el).show();
+            if (!el) return;
+            var form = el.querySelector('form');
+            var modal = bootstrap.Modal.getOrCreateInstance(el);
+            var acked = false;
+
+            el.addEventListener('hidden.bs.modal', function () {
+                if (acked) return;
+                acked = true;
+                var csrfToken = document.querySelector('meta[name="_csrf"]');
+                var csrfHeader = document.querySelector('meta[name="_csrf_header"]');
+                var headers = {};
+                if (csrfToken && csrfHeader) headers[csrfHeader.content] = csrfToken.content;
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: headers,
+                    body: new URLSearchParams(new FormData(form))
+                });
+            });
+
+            modal.show();
+            setTimeout(function () { modal.hide(); }, 8000);
         });
     </script>
 </th:block>

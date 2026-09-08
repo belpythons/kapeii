@@ -137,37 +137,6 @@
             </build>
         </profile>
 
-        <!-- DEV-H2: File-based H2 instead of Oracle, DevTools enabled.
-             platform comes from the Gitea jar, so its templates/static are
-             read-only here — no hot-reload across repos. -->
-        <profile>
-            <id>dev-h2</id>
-            <dependencies>
-                <dependency>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-devtools</artifactId>
-                    <optional>true</optional>
-                </dependency>
-                <dependency>
-                    <groupId>com.h2database</groupId>
-                    <artifactId>h2</artifactId>
-                    <scope>runtime</scope>
-                </dependency>
-            </dependencies>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.springframework.boot</groupId>
-                        <artifactId>spring-boot-maven-plugin</artifactId>
-                        <configuration>
-                            <excludeDevtools>false</excludeDevtools>
-                            <jvmArguments>-Dspring.profiles.active=elldev,h2</jvmArguments>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
         <!-- PROD-JAR: No DevTools, optimized -->
         <profile>
             <id>prod-jar</id>
