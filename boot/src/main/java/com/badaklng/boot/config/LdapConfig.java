@@ -7,6 +7,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.ldap.core.LdapTemplate;
 import org.springframework.ldap.core.support.LdapContextSource;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Provides LdapTemplate when app.ldap.enabled=true.
  * Set this property to true and configure spring.ldap.* to activate LDAP authentication.
@@ -27,6 +30,16 @@ public class LdapConfig {
     @Value("${spring.ldap.password:}")
     private String ldapPassword;
 
+    /** Batas tunggu koneksi/baca ke server LDAP — tanpa ini, server yang tidak
+     *  terjangkau (mis. jaringan korporat sedang down) menggantung permintaan
+     *  HTTP tanpa batas alih-alih gagal cepat, baik untuk login maupun
+     *  pencarian PIC. */
+    @Value("${app.ldap.connect-timeout-ms:5000}")
+    private String connectTimeoutMs;
+
+    @Value("${app.ldap.read-timeout-ms:5000}")
+    private String readTimeoutMs;
+
     @Bean
     public LdapContextSource ldapContextSource() {
         LdapContextSource ctx = new LdapContextSource();
@@ -34,6 +47,10 @@ public class LdapConfig {
         ctx.setBase(ldapBase);
         ctx.setUserDn(ldapUsername);
         ctx.setPassword(ldapPassword);
+        Map<String, Object> env = new HashMap<>();
+        env.put("com.sun.jndi.ldap.connect.timeout", connectTimeoutMs);
+        env.put("com.sun.jndi.ldap.read.timeout", readTimeoutMs);
+        ctx.setBaseEnvironmentProperties(env);
         return ctx;
     }
 
