@@ -1,5 +1,6 @@
 package com.badaklng.kpi.service;
 
+import com.badaklng.platform.auth.AppUserDetailsService;
 import com.badaklng.platform.entity.system.AppRole;
 import com.badaklng.platform.entity.system.AppUser;
 import com.badaklng.platform.entity.system.AppUserRole;
@@ -10,215 +11,203 @@ import com.badaklng.platform.repository.system.AppUserRoleRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.ldap.core.LdapTemplate;
+import org.springframework.ldap.core.DirContextOperations;
 import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.ldap.authentication.LdapAuthenticator;
 import org.springframework.stereotype.Component;
 
-import javax.naming.directory.Attribute;
-import javax.naming.directory.Attributes;
-import javax.naming.directory.DirContext;
-
 /**
- * Membuatkan baris {@code app_user} saat karyawan login LDAP untuk pertama kali.
- *
- * <p>Tanpa ini alur "request PIC" mustahil dipakai: platform hanya mengenali
- * user yang sudah punya baris di {@code app_user}, sedangkan seluruh premis
- * fitur ini adalah karyawan yang BELUM terdaftar bisa masuk lalu mengajukan
- * penanggungannya sendiri.
- *
- * <p>Cara kerjanya sengaja "provision lalu mengalah": provider ini didaftarkan
- * paling depan, tapi ia TIDAK PERNAH mengembalikan Authentication. Ia hanya
- * memastikan barisnya ada, lalu mengembalikan null sehingga
- * {@code CustomAuthenticationProvider} milik platform yang benar-benar
- * mengautentikasi. Dengan begitu tidak ada logika password/role yang
- * diduplikasi di sini — satu-satunya sumber kebenaran tetap platform.
- *
- * <p>Konsekuensinya bind LDAP terjadi dua kali pada login pertama seorang
- * karyawan. Itu sekali seumur akun, dan harganya jauh lebih murah daripada
- * menyalin ulang alur autentikasi platform.
- *
- * <p>{@code app.ldap.identity-attribute=badgeNumber} berarti
- * {@code app_user.username} berisi NOMOR BADGE, bukan uid LDAP — inilah yang
- * membuat "ID Request = nomor badge" di halaman admin cukup dibaca dari
- * username, tanpa kolom atau tabel tambahan.
+ * Authenticates KPI LDAP users and maps their directory login to the badge
+ * stored in app_user.username. LOCAL users are left to the platform provider.
  */
 @Component
 public class KpiUserProvisioningProvider implements AuthenticationProvider {
 
     private static final Logger log = LoggerFactory.getLogger(KpiUserProvisioningProvider.class);
-
-    /** Role default untuk karyawan biasa; sudah ada di app_role (role_id 3). */
-    private static final String DEFAULT_ROLE = "USER";
+    private static final String GENERIC_ERROR = "Username or password is not valid";
 
     private final AppUserRepository userRepository;
     private final AppRoleRepository roleRepository;
     private final AppUserRoleRepository userRoleRepository;
+    private final AppUserDetailsService userDetailsService;
 
     @Autowired(required = false)
-    private LdapTemplate ldapTemplate;
+    @Qualifier("primaryLdapAuthenticator")
+    private LdapAuthenticator primaryLdapAuthenticator;
 
-    @Value("${app.ldap.user-dn-pattern:cn={0},o=users}")
-    private String userDnPattern;
+    @Autowired(required = false)
+    @Qualifier("secondaryLdapAuthenticator")
+    private LdapAuthenticator secondaryLdapAuthenticator;
+
+    @Value("${app.ldap.enabled:false}")
+    private boolean ldapEnabled;
 
     @Value("${app.ldap.identity-attribute:}")
     private String identityAttribute;
 
-    /** Atribut yang dipakai sebagai nama lengkap, berurutan sampai ada isinya. */
     @Value("${app.ldap.name-attributes:displayName,cn,sn}")
     private String nameAttributes;
 
+    @Value("${app.ldap.auto-provision:false}")
+    private boolean autoProvision;
+
+    @Value("${app.ldap.default-role:USER}")
+    private String defaultRole;
+
     public KpiUserProvisioningProvider(AppUserRepository userRepository,
                                        AppRoleRepository roleRepository,
-                                       AppUserRoleRepository userRoleRepository) {
+                                       AppUserRoleRepository userRoleRepository,
+                                       AppUserDetailsService userDetailsService) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.userRoleRepository = userRoleRepository;
+        this.userDetailsService = userDetailsService;
     }
 
     @Override
-    public Authentication authenticate(Authentication authentication) throws AuthenticationException {
-        // LDAP mati (mis. profil lokal) atau tidak berbasis atribut: tidak ada
-        // yang bisa di-provision, biarkan platform menangani seperti biasa.
-        if (ldapTemplate == null || identityAttribute == null || identityAttribute.trim().isEmpty()) {
+    public Authentication authenticate(Authentication authentication) {
+        if (!ldapEnabled || primaryLdapAuthenticator == null
+                || identityAttribute == null || identityAttribute.trim().isEmpty()) {
             return null;
         }
-        String typed = authentication.getName();
+
+        String typed = authentication.getName() == null ? null : authentication.getName().trim();
         Object credentials = authentication.getCredentials();
-        if (typed == null || typed.isEmpty() || credentials == null) {
+        if (typed == null || typed.isEmpty() || credentials == null
+                || credentials.toString().isEmpty()) {
             return null;
         }
 
-        // Sudah dikenal dengan nama yang diketik -> bukan login pertama.
-        if (userRepository.findByUsername(typed).isPresent()) {
+        AppUser typedUser = userRepository.findByUsername(typed).orElse(null);
+        if (typedUser != null && !"LDAP".equalsIgnoreCase(typedUser.getAuthType())) {
             return null;
         }
-
-        try {
-            provision(typed, credentials.toString());
-        } catch (Exception e) {
-            // Kredensial salah atau LDAP bermasalah bukan urusan provider ini:
-            // platform akan menolaknya sebentar lagi dengan pesan yang benar.
-            log.debug("Auto-provisioning dilewati untuk '{}': {}", typed, e.toString());
+        if (typedUser != null) {
+            log.info("LDAP login must use the directory username, not badge {}", typed);
         }
-        // SELALU mengalah: autentikasi sebenarnya milik platform.
-        return null;
+
+        DirContextOperations ldapUser = authenticateLdap(typed, credentials.toString());
+        String badge = attribute(ldapUser, identityAttribute);
+        if (badge == null) {
+            log.warn("LDAP user '{}' has no {} attribute", typed, identityAttribute);
+            throw new BadCredentialsException(GENERIC_ERROR);
+        }
+
+        AppUser user = ensureUser(badge, firstNonNull(ldapUser, nameAttributes.split(",")), typed);
+        if (!"Y".equals(user.getActiveFlag())) {
+            throw new BadCredentialsException(GENERIC_ERROR);
+        }
+
+        UserDetails details = userDetailsService.loadUserByUsername(user.getUsername());
+        log.info("LDAP user '{}' authenticated as badge {}", typed, badge);
+        return new UsernamePasswordAuthenticationToken(details, null, details.getAuthorities());
     }
 
-    /**
-     * Bind sebagai user, baca badge + nama, lalu pastikan baris app_user DAN
-     * kaitan role-nya ada.
-     *
-     * <p>Sengaja TANPA {@code @Transactional}: method ini dipanggil dari dalam
-     * kelas yang sama, jadi proxy Spring tidak akan pernah membungkusnya —
-     * anotasinya hanya akan jadi janji palsu. Sebagai gantinya kedua langkah
-     * dibuat idempoten dan keduanya SELALU dijalankan, sehingga provisioning
-     * yang gagal separuh (user tercipta, role belum) sembuh sendiri pada login
-     * berikutnya alih-alih meninggalkan akun tanpa menu selamanya.
-     */
-    private void provision(String typed, String password) throws Exception {
-        String userDn = userDnPattern.replace("{0}", typed);
-        String badge;
-        String fullName;
-
-        DirContext ctx = ldapTemplate.getContextSource().getContext(userDn, password);
+    private DirContextOperations authenticateLdap(String username, String password) {
+        UsernamePasswordAuthenticationToken token =
+                new UsernamePasswordAuthenticationToken(username, password);
+        RuntimeException primaryFailure;
         try {
-            String[] wanted = wantedAttributes();
-            Attributes attrs = ctx.getAttributes(userDn, wanted);
-            badge = value(attrs, identityAttribute);
-            if (badge == null) {
-                throw new IllegalStateException(
-                        "Entri LDAP " + userDn + " tidak punya atribut " + identityAttribute);
-            }
-            fullName = firstNonNull(attrs, nameAttributes.split(","));
-        } finally {
+            return primaryLdapAuthenticator.authenticate(token);
+        } catch (RuntimeException e) {
+            primaryFailure = e;
+            log.warn("LDAP o=users failed for '{}': {}", username, rootMessage(e));
+        }
+
+        if (secondaryLdapAuthenticator != null) {
             try {
-                ctx.close();
-            } catch (Exception ignored) {
-                // menutup konteks yang gagal bukan alasan menggagalkan login
+                return secondaryLdapAuthenticator.authenticate(token);
+            } catch (RuntimeException e) {
+                log.warn("LDAP o=jkt failed for '{}': {}", username, rootMessage(e));
+                BadCredentialsException failure = new BadCredentialsException(GENERIC_ERROR, e);
+                failure.addSuppressed(primaryFailure);
+                throw failure;
             }
         }
 
-        // Bisa sudah ada karena login serentak, atau karena percobaan sebelumnya
-        // berhasil membuat user tapi gagal mengaitkan role.
+        throw new BadCredentialsException(GENERIC_ERROR, primaryFailure);
+    }
+
+    private AppUser ensureUser(String badge, String fullName, String typed) {
         AppUser user = userRepository.findByUsername(badge).orElse(null);
         boolean created = false;
+        if (user == null && !autoProvision) {
+            log.warn("LDAP user '{}' resolved to badge {}, but APP_USER is not provisioned",
+                    typed, badge);
+            throw new BadCredentialsException(GENERIC_ERROR);
+        }
+
         if (user == null) {
             user = new AppUser();
             user.setUsername(badge);
             user.setFullName(fullName == null ? badge : fullName);
             user.setAuthType("LDAP");
             user.setActiveFlag("Y");
-            // password sengaja null: akun LDAP tidak boleh punya kata sandi lokal.
             user = userRepository.save(user);
             created = true;
+        } else if (!"LDAP".equalsIgnoreCase(user.getAuthType())) {
+            log.warn("LDAP badge {} collides with a LOCAL account", badge);
+            throw new BadCredentialsException(GENERIC_ERROR);
         }
 
-        // AppRoleRepository tidak punya findByRoleName; daftar role hanya
-        // berisi beberapa baris, jadi menyaringnya di Java lebih murah daripada
-        // menambah query turunan.
         AppRole role = null;
-        for (AppRole r : roleRepository.findByActiveFlag("Y")) {
-            if (DEFAULT_ROLE.equals(r.getRoleName())) {
-                role = r;
+        for (AppRole candidate : roleRepository.findByActiveFlag("Y")) {
+            if (defaultRole.equals(candidate.getRoleName())) {
+                role = candidate;
                 break;
             }
         }
+
         if (role == null) {
-            // Tanpa role, user bisa login tapi tidak melihat menu apa pun —
-            // gejala yang membingungkan, jadi dicatat dengan jelas.
-            log.warn("Role '{}' tidak ada di app_role; {} dibiarkan tanpa role.", DEFAULT_ROLE, badge);
+            log.warn("Role '{}' is missing; badge {} will have no default menu", defaultRole, badge);
         } else if (!userRoleRepository.existsById(new AppUserRoleId(user.getUserId(), role.getRoleId()))) {
             AppUserRole link = new AppUserRole();
             link.setUser(user);
             link.setRole(role);
             userRoleRepository.save(link);
-            log.info("Role {} dikaitkan ke badge {}", DEFAULT_ROLE, badge);
+            log.info("Role {} assigned to badge {}", defaultRole, badge);
         }
+
         if (created) {
-            log.info("Auto-provisioning app_user untuk badge {} (uid LDAP '{}')", badge, typed);
+            log.info("Provisioned app_user badge {} for LDAP username '{}'", badge, typed);
         }
+        return user;
     }
 
-    private String[] wantedAttributes() {
-        String[] names = nameAttributes.split(",");
-        String[] wanted = new String[names.length + 1];
-        wanted[0] = identityAttribute;
-        for (int i = 0; i < names.length; i++) {
-            wanted[i + 1] = names[i].trim();
-        }
-        return wanted;
-    }
-
-    private static String firstNonNull(Attributes attrs, String[] names) {
-        for (String n : names) {
-            String v = value(attrs, n.trim());
-            if (v != null) {
-                return v;
+    private static String firstNonNull(DirContextOperations user, String[] names) {
+        for (String name : names) {
+            String value = attribute(user, name.trim());
+            if (value != null) {
+                return value;
             }
         }
         return null;
     }
 
-    private static String value(Attributes attrs, String name) {
-        if (attrs == null || name == null || name.isEmpty()) {
+    private static String attribute(DirContextOperations user, String name) {
+        if (user == null || name == null || name.isEmpty()) {
             return null;
         }
-        try {
-            Attribute a = attrs.get(name);
-            Object v = a == null ? null : a.get();
-            String s = v == null ? null : v.toString().trim();
-            return s == null || s.isEmpty() ? null : s;
-        } catch (Exception e) {
-            return null;
+        String value = user.getStringAttribute(name);
+        return value == null || value.trim().isEmpty() ? null : value.trim();
+    }
+
+    private static String rootMessage(Throwable error) {
+        Throwable cause = error;
+        while (cause.getCause() != null && cause.getCause() != cause) {
+            cause = cause.getCause();
         }
+        return cause.getClass().getSimpleName() + ": " + cause.getMessage();
     }
 
     @Override
     public boolean supports(Class<?> authentication) {
-        return org.springframework.security.authentication.UsernamePasswordAuthenticationToken.class
-                .isAssignableFrom(authentication);
+        return UsernamePasswordAuthenticationToken.class.isAssignableFrom(authentication);
     }
 }

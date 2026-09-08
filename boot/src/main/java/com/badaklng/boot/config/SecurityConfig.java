@@ -60,9 +60,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        // Didaftarkan lebih dulu, tetapi TIDAK PERNAH mengautentikasi: tugasnya
-        // hanya membuatkan baris app_user saat karyawan login LDAP pertama kali,
-        // lalu mengembalikan null agar provider platform yang memutuskan.
+        // Provider KPI menangani LDAP (termasuk fallback o=users -> o=jkt dan
+        // pemetaan cn -> badgeNumber). Provider platform tetap menangani akun
+        // LOCAL dan menjadi fallback untuk konfigurasi LDAP lama.
         auth.authenticationProvider(kpiUserProvisioningProvider);
         auth.authenticationProvider(customAuthenticationProvider);
     }

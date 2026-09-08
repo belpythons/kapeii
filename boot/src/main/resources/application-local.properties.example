@@ -61,10 +61,15 @@ spring.jpa.open-in-view=false
 # Tanpa blok ini, WAR jatuh ke nilai dummy di application.properties dasar
 # (ldap://localhost:389) dan tidak ada karyawan yang bisa login.
 app.ldap.enabled=true
-spring.ldap.urls=ldap://rldapbtg.badaklng.com:389
-spring.ldap.base=o=users
+spring.ldap.urls=${LDAP_URLS:${LDAP_URL:ldap://rldapbtg.badaklng.com:389,ldap://rldapbtg.badaklng.home:389}}
+# Kosong karena user-dn-pattern sudah berupa DN penuh; lihat profil elldev.
+spring.ldap.base=
 app.ldap.user-dn-pattern=cn={0},o=users
+app.ldap.secondary-user-dn-pattern=cn={0},o=jkt
 app.ldap.identity-attribute=badgeNumber
+app.ldap.auto-provision=true
+# Resolved by APP_ROLE.ROLE_NAME; the numeric role ID is not hardcoded.
+app.ldap.default-role=USER
 # Service bind account untuk search PIC (modul admin PIC Management) — BUKAN
 # untuk login. Kosongkan bila belum ada; pencarian PIC yang gagal bind akan
 # mengembalikan hasil kosong.
