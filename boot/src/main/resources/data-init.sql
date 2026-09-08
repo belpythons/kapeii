@@ -69,6 +69,10 @@ KEY (cat_type, cat_value) VALUES ('JOB_SCHEDULE', 'YEARLY',  'Yearly',       '0 
 -- Bound to MailJob.class via MailJobRegistration (registry override in AppSchedulerService).
 MERGE INTO app_cat (cat_type, cat_value, cat_label, cat_other1, is_active, order_by)
 KEY (cat_type, cat_value) VALUES ('JOB_SCHEDULE', 'MAIL',    'Mail Sender',  '0 * * * * ?',   'Y', 7);
+-- Rollover struktur department/section KPI_TARGET_T ke tahun berjalan.
+-- Bound to KpiYearRolloverJob.class via KpiNativeJobRegistration.
+MERGE INTO app_cat (cat_type, cat_value, cat_label, cat_other1, is_active, order_by)
+KEY (cat_type, cat_value) VALUES ('JOB_SCHEDULE', 'KPI_YEAR_ROLLOVER', 'Rollover Tahun KPI', '0 0 1 * * ?', 'Y', 8);
 -- ------------------------------------------------------------
 -- APP_CAT â€” PAGE_ACTION (drives per-page action grants in app_role_page.action_code)
 -- ------------------------------------------------------------
