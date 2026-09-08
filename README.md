@@ -3,7 +3,8 @@
 Portal dokumen KPI PT Badak NGL. Menggantikan portal lama di
 `http://10.10.1.187:8117/kpi` dan memakai **database yang sama persis**.
 
-Dibangun sebagai aplikasi Spring Boot JAR di atas pustaka
+Dibangun sebagai aplikasi Spring Boot **WAR** (di-deploy ke WebLogic 14.1.1,
+sekaligus tetap bisa dijalankan `java -jar`) di atas pustaka
 `com.badaklng:platform` (auth, menu, role, scheduler, mail queue, error log,
 parameter, katalog, layout dasar). Pustaka itu **ditarik sebagai dependency
 Maven** dari Gitea Packages — bukan disalin ke dalam repo ini. Sumbernya:
@@ -12,7 +13,7 @@ Maven** dari Gitea Packages — bukan disalin ke dalam repo ini. Sumbernya:
 ```
 kpi/
 ├── pom.xml     ← parent POM
-├── boot/       ← modul aplikasi (Spring Boot JAR)
+├── boot/       ← modul aplikasi (Spring Boot WAR)
 └── sql/        ← skrip DDL & seed, dijalankan manual terhadap Oracle
 ```
 
@@ -26,6 +27,7 @@ kpi/
 | Maven | 3.6+ |
 | Oracle JDBC | `ojdbc8` di `~/.m2` — tidak ada di Maven Central |
 | Token Gitea | scope `read:package`, di `~/.m2/settings.xml` dengan id `gitea` |
+| WebLogic | **14.1.1** atau 12.2.1.x — Spring Boot 2.7 butuh Servlet 3.1. WebLogic 12.1.3 (Servlet 3.0) TIDAK bisa |
 
 **Pasang ojdbc8 sekali:**
 
@@ -76,27 +78,54 @@ Keduanya `auth_type='LOCAL'`, jadi tetap bisa dipakai walaupun LDAP dinyalakan.
 > Kedua argumen JVM itu wajib: tanpa `oracle.jdbc.timezoneAsRegion=false` driver
 > Oracle gagal me-resolve region timezone Windows. Portal 8117 memakainya juga.
 
-Project ini sengaja hanya punya dua profil database — `elldev` (default, dev)
-dan `prod` (produksi, `ellprd.badaklng.com:1521/ELLPRD`). Profil `local`
+Project ini sengaja hanya punya dua profil database — `elldev` (default,
+dev) dan `prod` — dan sejak 02b05c4 keduanya menunjuk **ELLDEV yang sama**;
+bedanya cuma port, tingkat log, dan cache Thymeleaf. Profil `local` yang lama
 (BADAK_UTIL/XE — schema produksi 8117) dan `h2` (berkas lokal tanpa Oracle)
-sudah dihapus dari project ini untuk menyederhanakan; database `BADAK_UTIL@XE`
-itu sendiri tetap ada dan masih dipakai portal 8117, cuma tidak lagi jadi
-opsi konfigurasi di sini.
+sudah dihapus untuk menyederhanakan; database `BADAK_UTIL@XE` itu sendiri tetap
+ada dan masih dipakai portal 8117, cuma tidak lagi jadi opsi konfigurasi di
+sini. Nama `local` sekarang dipakai ulang untuk profil kredensial WAR di bawah
+— bukan schema 8117.
 
 ---
 
 ## Konfigurasi & kredensial
 
-**Tidak ada satu pun password database di dalam repo ini.** Seluruh profil
-Oracle membaca `${DB_USERNAME}` dan `${DB_PASSWORD}` dari environment. Kalau
-env var itu tidak ada, aplikasi **gagal boot** dengan
+**Tidak ada satu pun password database di dalam repo ini.** Profil `elldev`
+dan `prod` membaca `${DB_USERNAME}` dan `${DB_PASSWORD}` dari environment.
+Kalau env var itu tidak ada, aplikasi **gagal boot** dengan
 `Could not resolve placeholder 'DB_PASSWORD'` — bukan diam-diam memakai nilai
 bawaan. Itu disengaja.
+
+Untuk artefak WAR yang di-deploy ke WebLogic mekanismenya berbeda, karena
+WebLogic tidak bisa diberi program argument (`--spring.profiles.active=...`)
+maupun properti sistem per-aplikasi, dan env var di sana berlaku untuk seluruh
+domain. Jadi WAR-nya **membawa konfigurasinya sendiri**:
+
+| Berkas | Ter-track git? | Isi |
+|---|---|---|
+| `boot/src/main/resources/application-local.properties.example` | ya | template, password dikosongkan |
+| `boot/src/main/resources/application-local.properties` | **tidak** (.gitignore) | nilai sebenarnya; dikemas Maven ke `WEB-INF/classes/` |
+
+`spring.profiles.include=local` di `application.properties` yang memuatnya.
+Memakai `include` (union), **bukan** `active` (replace): dengan `active`, sebuah
+`SPRING_PROFILES_ACTIVE` di level domain akan menon-aktifkan `local` dan
+membuang kredensialnya. Profil aktif diproses SETELAH profil include, jadi
+`elldev`/`prod` tetap menang atas `local` — alur dev di atas tidak berubah.
+
+Salin templatenya sekali sebelum build pertama:
+
+```bash
+cp boot/src/main/resources/application-local.properties.example \
+   boot/src/main/resources/application-local.properties
+# lalu isi spring.datasource.password
+```
 
 | Profil | Port / context | Datasource | `ddl-auto` |
 |---|---|---|---|
 | `elldev` | 8119 `/kpi` | Oracle `//10.10.214.48:1521/ELLDEV`, user `kpi` — terpisah dari 8117. **Bawaan** | `none` |
-| `prod` | 8443 | Oracle `ellprd.badaklng.com:1521:ELLPRD` | `none` |
+| `prod` | 8443 | Oracle `//10.10.214.48:1521/ELLDEV`, user `kpi` — sama dengan `elldev` | `none` |
+| `local` | 8119 `/kpi` | idem, tapi kredensialnya **literal di dalam WAR**. Ini yang dipakai deployment WebLogic | `none` |
 
 Profil Maven `dev` (masih `activeByDefault` di `pom.xml` root) sekarang
 mengaktifkan profil Spring `elldev`; `application-dev.properties` sudah dihapus.
@@ -104,10 +133,11 @@ Berkas itu menunjuk host dan bentuk URL yang salah, user template `myapps_dev`,
 dan `ddl-auto=validate` yang akan menggagalkan boot terhadap schema mana pun
 yang menyimpang dari DDL platform 1.2.2.
 
-Kalau tidak ingin menyetel env var, taruh override di
-**`config/application.properties`** di direktori kerja. Spring Boot membaca
-`./config/` dengan presedensi lebih tinggi daripada classpath, dan `config/`
-sudah masuk `.gitignore`:
+Kalau tidak ingin menyetel env var — atau tidak ingin password ikut terkemas
+di dalam WAR — taruh override di **`config/application.properties`** di
+direktori kerja (di WebLogic: `DOMAIN_HOME/config/application.properties`).
+Spring Boot membaca `./config/` dengan presedensi lebih tinggi daripada
+classpath, dan `config/` sudah masuk `.gitignore`:
 
 ```properties
 spring.datasource.username=kpi
@@ -268,26 +298,93 @@ putih.
 
 ---
 
-## Build & deploy
+## Build
 
 ```bash
-mvn clean package -Pprod-jar -DskipTests
-java -Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false \
-     -jar boot/target/boot-1.0.0-SNAPSHOT.jar --spring.profiles.active=prod
+mvn clean package -Pprod -DskipTests
+# -> boot/target/kpi.war  (~64 MB)
 ```
 
-Berbeda dengan repo versi WAR sebelumnya, **artefak build tidak lagi ikut
-ter-track di git**. `kpi.war` yang dulu ada di root menambah ~63 MB permanen ke
-history tiap kali di-commit. Distribusikan JAR lewat Gitea Releases.
+`-Pprod` **wajib** untuk artefak yang di-deploy. Profil Maven `dev` masih
+`activeByDefault`, dan `dev` menambahkan `spring-boot-devtools` dengan
+`excludeDevtools=false` — WAR hasil `mvn package` tanpa `-Pprod` membawa
+restart-classloader DevTools ke dalam container. `-Pprod` mematikan profil
+`activeByDefault` itu sehingga DevTools tidak ikut sama sekali.
 
-> **Lubang yang diketahui:** `start.sh`, `stop.sh`, dan `start-persistant.sh`
-> milik deployment WAR lama ikut terhapus, dan penggantinya untuk JAR **belum
-> ditulis**. Untuk saat ini deploy dilakukan manual dengan perintah `java -jar`
-> di atas.
+Artefaknya adalah **executable WAR** — satu berkas, dua cara jalan:
 
-> `kpi.war` 63 MB tetap ada di history git dan hanya bisa dibuang lewat rewrite
-> history — operasi yang memaksa semua klon di-clone ulang. Ukuran clone tidak
-> berkurang hanya karena berkasnya dihapus di commit terbaru.
+```bash
+java -Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false \
+     -jar boot/target/kpi.war   # embedded Tomcat, http://localhost:8119/kpi
+```
+
+Bisa keduanya karena embedded Tomcat dan `ojdbc8` dideklarasikan `provided`,
+sehingga `repackage` menaruhnya di `WEB-INF/lib-provided/` — diabaikan
+WebLogic, tetapi dipakai `java -jar`.
+
+**Artefak build tidak ikut ter-track di git.** `kpi.war` yang dulu ada di root
+menambah ~63 MB permanen ke history tiap kali di-commit. Distribusikan lewat
+Gitea Releases.
+
+> `kpi.war` 63 MB itu tetap ada di history git dan hanya bisa dibuang lewat
+> rewrite history — operasi yang memaksa semua klon di-clone ulang. Ukuran
+> clone tidak berkurang hanya karena berkasnya dihapus di commit terbaru.
+
+---
+
+## Deploy ke WebLogic 14.1.1
+
+WAR-nya membawa kredensialnya sendiri di
+`WEB-INF/classes/application-local.properties`, jadi **tidak perlu** Generic
+Data Source maupun berkas konfigurasi di sisi server. Cukup unggah dan start.
+
+**Periksa dulu artefaknya menunjuk database mana:**
+
+```bash
+unzip -p boot/target/kpi.war WEB-INF/classes/application-local.properties \
+  | grep -E 'datasource.(url|username)'
+```
+
+Lalu WebLogic Console -> **Deployments** -> Install -> pilih `kpi.war` ->
+Install as application -> Finish -> Start -> *Servicing all requests*.
+Aplikasinya ada di `http://<managed-server>:<port>/kpi`.
+
+Yang mengatur perilakunya:
+
+| Berkas / setelan | Efek |
+|---|---|
+| `boot/src/main/webapp/WEB-INF/weblogic.xml` | `<context-root>/kpi</context-root>` — inilah yang menentukan URL, **bukan** `server.servlet.context-path` (properti itu diabaikan WebLogic). Cookie session dinamai `SESSIONID_KPI` supaya tidak bertabrakan dengan aplikasi lain di domain yang sama |
+| `prefer-application-packages` di berkas yang sama | WebLogic membawa salinannya sendiri (lebih tua) untuk Spring, Hibernate, Jackson, javax.persistence, javax.validation, dst. Tanpa blok ini versi container yang menang dan deploy gagal dengan `NoSuchMethodError` / `LinkageError` |
+| `BootApplication extends SpringBootServletInitializer` | titik masuk saat WAR dijalankan container. Diabaikan oleh `java -jar`, yang lewat `main()` |
+| tidak ada `web.xml` | disengaja — bootstrap lewat SPI `ServletContainerInitializer` (Servlet 3.1) |
+| `finalName` = `kpi` | nama aplikasi di konsol WebLogic jadi `kpi`, bukan `boot-1.0.0-SNAPSHOT` |
+
+> **`oracle.jdbc.*` sengaja TIDAK ada di `prefer-application-packages`.**
+> WebLogic memuat ojdbc miliknya di system classloader sebelum aplikasi
+> di-deploy; memaksa salinan aplikasi menghasilkan
+> `LinkageError: loading constraint violation ... oracle/jdbc/internal/OracleBfile`.
+> Driver disuplai container — itu sebabnya `ojdbc8` ber-scope `provided`.
+
+**Yang perlu disetel per server:**
+
+- **`kpi.root`** — direktori dokumen PDF. Bawaan `KpiProps` adalah path Linux
+  `/home/it-project/kpi-portal/kpi/2025` milik layanan Python lama. Kalau
+  WebLogic-nya Windows atau path-nya beda, dokumen tidak terbaca dan unggahan
+  gagal. Setel di `application-local.properties` (baris `#kpi.root=` sudah
+  disiapkan) dan pastikan akun yang menjalankan WebLogic punya izin tulis.
+- **Timezone** — `-Duser.timezone=UTC -Doracle.jdbc.timezoneAsRegion=false`
+  masuk ke `JAVA_OPTIONS` di `DOMAIN_HOME/bin/setDomainEnv.sh` (atau `.cmd`).
+  Tanpa yang kedua, driver Oracle gagal me-resolve region timezone Windows --
+  sama seperti saat menjalankan lokal.
+- **Log** — `logging.file.name=logs/kpi.log` bersifat relatif, jadi berkasnya
+  muncul di bawah `DOMAIN_HOME`. Setel absolut di
+  `application-local.properties` bila ingin di tempat lain.
+
+> Siapa pun yang bisa mengunduh WAR dari konsol WebLogic bisa membaca password
+> di dalamnya, dan merotasi password berarti build + redeploy. Alternatifnya:
+> kosongkan `spring.datasource.password` di `application-local.properties` dan
+> taruh nilainya di `DOMAIN_HOME/config/application.properties` (presedensinya
+> lebih tinggi daripada classpath).
 
 ---
 

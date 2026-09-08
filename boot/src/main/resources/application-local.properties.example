@@ -1,0 +1,98 @@
+# ===================================================
+# Profil `local` — konfigurasi lingkungan yang di-deploy
+#
+# SALIN berkas ini menjadi `application-local.properties` (tanpa `.example`)
+# lalu isi passwordnya. Berkas hasil salinan masuk .gitignore.
+#
+# MENGAPA ADA: WebLogic tidak bisa diberi program argument
+# (`--spring.profiles.active=...`) maupun properti sistem per-aplikasi, dan
+# environment variable di sana berlaku untuk seluruh domain — bukan untuk satu
+# aplikasi. Jadi WAR-nya membawa konfigurasinya sendiri: berkas ini duduk di
+# src/main/resources sehingga Maven mengemasnya ke WEB-INF/classes/, dan
+# `spring.profiles.include=local` di application.properties memuatnya.
+#
+# Cek isi artefak SEBELUM deploy:
+#   unzip -p boot/target/kpi.war WEB-INF/classes/application-local.properties
+#
+# PERHATIAN: siapa pun yang bisa mengunduh WAR dari konsol WebLogic bisa
+# membaca password ini, dan merotasi password berarti build + redeploy ulang.
+# Untuk menghindarinya, kosongkan `spring.datasource.password` di sini dan
+# taruh nilainya di `config/application.properties` pada DOMAIN_HOME WebLogic
+# (Spring Boot membaca ./config relatif terhadap working directory server, dan
+# presedensinya LEBIH TINGGI daripada classpath).
+#
+# Profil ini TIDAK menang atas `elldev`/`prod`: profil aktif diproses setelah
+# profil include. Saat `mvn spring-boot:run` (aktif = elldev), nilai di sini
+# hanya jadi dasar dan elldev menimpanya.
+# ===================================================
+
+# --- Server -----------------------------------------------------------------
+# Keduanya HANYA dipakai saat `java -jar kpi.war`. Di WebLogic, port datang
+# dari konfigurasi Managed Server dan context path dari <context-root> di
+# src/main/webapp/WEB-INF/weblogic.xml (/kpi) — properti ini diabaikan.
+server.port=8119
+server.servlet.context-path=/kpi
+
+# --- Datasource: Oracle ELLDEV ----------------------------------------------
+# ELLDEV memakai SERVICE NAME, sehingga URL-nya berbentuk //host:port/service.
+# Bentuk SID (host:port:SID) TIDAK dipakai di sini.
+spring.datasource.url=jdbc:oracle:thin:@//10.10.214.48:1521/ELLDEV
+spring.datasource.username=kpi
+spring.datasource.password=
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+
+spring.datasource.hikari.pool-name=KpiPool
+spring.datasource.hikari.minimum-idle=2
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.connection-timeout=30000
+spring.datasource.hikari.idle-timeout=600000
+spring.datasource.hikari.max-lifetime=1800000
+
+# --- JPA --------------------------------------------------------------------
+# Tetap none: schema dikelola skrip di sql/, bukan Hibernate.
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.Oracle12cDialect
+spring.jpa.show-sql=false
+spring.jpa.open-in-view=false
+
+# --- Auth / LDAP ------------------------------------------------------------
+# Sama dengan profil elldev: login karyawan bind ke rldapbtg,
+# KpiUserProvisioningProvider meng-auto-provision app_user pada login pertama.
+# Tanpa blok ini, WAR jatuh ke nilai dummy di application.properties dasar
+# (ldap://localhost:389) dan tidak ada karyawan yang bisa login.
+app.ldap.enabled=true
+spring.ldap.urls=ldap://rldapbtg.badaklng.com:389
+spring.ldap.base=o=users
+app.ldap.user-dn-pattern=cn={0},o=users
+app.ldap.identity-attribute=badgeNumber
+# Service bind account untuk search PIC (modul admin PIC Management) — BUKAN
+# untuk login. Kosongkan bila belum ada; pencarian PIC yang gagal bind akan
+# mengembalikan hasil kosong.
+spring.ldap.username=
+spring.ldap.password=
+
+# --- Upload dokumen ---------------------------------------------------------
+spring.servlet.multipart.max-file-size=30MB
+spring.servlet.multipart.max-request-size=32MB
+
+# --- Direktori dokumen KPI --------------------------------------------------
+# WAJIB diisi sesuai server WebLogic. Bawaannya di KpiProps adalah path Linux
+# /home/it-project/kpi-portal/kpi/2025 milik layanan Python lama; kalau
+# WebLogic-nya Windows atau path-nya beda, dokumen tidak akan terbaca dan
+# unggahan gagal. Akun yang menjalankan WebLogic harus punya izin tulis.
+#kpi.root=/home/it-project/kpi-portal/kpi/2025
+#kpi.year=2025
+
+# --- Thymeleaf --------------------------------------------------------------
+spring.thymeleaf.cache=true
+
+# --- DevTools ---------------------------------------------------------------
+spring.devtools.restart.enabled=false
+spring.devtools.livereload.enabled=false
+
+# --- Logging ----------------------------------------------------------------
+# logging.file.name di application.properties bernilai relatif (logs/kpi.log),
+# jadi di WebLogic berkasnya muncul di bawah DOMAIN_HOME. Setel absolut di sini
+# bila ingin di tempat lain.
+logging.level.root=INFO
+logging.level.com.badaklng=INFO

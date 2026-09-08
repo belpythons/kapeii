@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WebLogic deployment descriptor for KPI.
+
+  WebLogic ships its own (older) copies of several libraries Spring Boot 2.7
+  depends on. Without prefer-application-packages the container's versions win
+  and the app fails at startup with NoSuchMethodError / LinkageError. Same
+  mechanism the legacy servis app used (WebRoot/WEB-INF/weblogic.xml), just a
+  much longer list because Boot pulls in more.
+
+  Requires WebLogic 12.2.1.x or 14.1.1 — Spring Boot 2.7 needs Servlet 3.1.
+  WebLogic 12.1.3 is Servlet 3.0 and will NOT work.
+-->
+<weblogic-web-app
+  xmlns="http://xmlns.oracle.com/weblogic/weblogic-web-app"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://xmlns.oracle.com/weblogic/weblogic-web-app http://xmlns.oracle.com/weblogic/weblogic-web-app/1.9/weblogic-web-app.xsd">
+
+  <context-root>/kpi</context-root>
+
+  <container-descriptor>
+    <prefer-application-packages>
+      <!-- Logging -->
+      <package-name>org.slf4j.*</package-name>
+      <package-name>org.apache.commons.logging.*</package-name>
+
+      <!-- Spring -->
+      <package-name>org.springframework.*</package-name>
+
+      <!-- JPA / Hibernate — WebLogic bundles JPA 2.1 + EclipseLink;
+                 Hibernate 5.6 needs JPA 2.2 -->
+      <package-name>javax.persistence.*</package-name>
+      <package-name>org.hibernate.*</package-name>
+      <package-name>javassist.*</package-name>
+      <package-name>antlr.*</package-name>
+      <package-name>org.antlr.*</package-name>
+      <package-name>net.bytebuddy.*</package-name>
+      <package-name>com.fasterxml.classmate.*</package-name>
+
+      <!-- Validation -->
+      <package-name>javax.validation.*</package-name>
+      <package-name>org.hibernate.validator.*</package-name>
+
+      <!-- Jackson -->
+      <package-name>com.fasterxml.jackson.*</package-name>
+
+      <!-- Misc -->
+      <package-name>org.yaml.snakeyaml.*</package-name>
+      <package-name>org.aopalliance.*</package-name>
+      <package-name>org.attoparser.*</package-name>
+      <package-name>org.thymeleaf.*</package-name>
+      <package-name>org.unbescape.*</package-name>
+      <package-name>com.zaxxer.hikari.*</package-name>
+      <!-- NOT oracle.jdbc.* — WebLogic loads its own ojdbc in the system
+                 classloader before the app deploys. Preferring the app copy
+                 causes: LinkageError: loading constraint violation ...
+                 oracle/jdbc/internal/OracleBfile. WebLogic supplies the driver. -->
+    </prefer-application-packages>
+  </container-descriptor>
+
+  <!-- Boot serves its own static resources from the classpath -->
+  <session-descriptor>
+    <cookie-name>SESSIONID_KPI</cookie-name>
+  </session-descriptor>
+</weblogic-web-app>

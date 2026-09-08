@@ -97,10 +97,14 @@ Jangan commit langsung ke `master`.
 
 ## Sebelum commit
 
-- Build bersih: `mvn -q clean package -DskipTests`
+- Build bersih: `mvn -q clean package -DskipTests`. Untuk artefak yang mau
+  di-deploy ke WebLogic pakai `-Pprod` — tanpa itu profil `dev` yang
+  `activeByDefault` ikut mengemas DevTools ke dalam `kpi.war`.
 - Cek logika PIC request:
   `java -ea -cp boot/target/classes com.badaklng.kpi.service.KpiPicRequestSelfCheck`
 - Perubahan skema: jalankan `sql/00_precheck.sql` lebih dulu, lalu
   `sql/90_check_pic_idempotent.sql` sesudahnya (kelima query harus 0 baris).
 - Artefak build (`*.jar`, `*.war`), log, dan `config/` sudah di-`.gitignore` —
-  jangan `git add -f` untuk menerobosnya.
+  jangan `git add -f` untuk menerobosnya. Berlaku juga untuk
+  `boot/src/main/resources/application-local.properties`, yang memuat password
+  DB sebenarnya; yang ter-track hanya berkas `.example`-nya.

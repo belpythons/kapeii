@@ -12,8 +12,15 @@
     </parent>
 
     <artifactId>boot</artifactId>
-    <packaging>jar</packaging>
-    <name>skeleton :: Boot (JAR)</name>
+    <!--
+        WAR, not JAR — the artifact is deployed to WebLogic 14.1.1.
+
+        It stays an EXECUTABLE war: Boot's repackage goal puts embedded Tomcat
+        and ojdbc (both 'provided' scope) into WEB-INF/lib-provided/, which
+        WebLogic ignores but `java -jar` uses. One artifact, both ways to run.
+    -->
+    <packaging>war</packaging>
+    <name>skeleton :: Boot (WAR)</name>
 
     <!--
         Gitea Maven registry hosting the platform library.
@@ -41,6 +48,17 @@
             <artifactId>platform</artifactId>
         </dependency>
 
+        <!-- Embedded Tomcat at 'provided' scope: repackage puts it in
+             WEB-INF/lib-provided, so WebLogic serves the app with its own
+             container while `java -jar` still starts embedded Tomcat.
+             WITHOUT provided: WebLogic deploy fails on duplicate/incompatible
+             servlet classes. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- Spring Boot Starters -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -62,6 +80,17 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-quartz</artifactId>
         </dependency>
+
+        <!-- Bean Validation — Hibernate ORM probes for javax.validation at
+             startup. WebLogic ships Bean Validation 1.1; Hibernate 5.6 wants
+             2.0, so the app carries its own (validation-api 2.0 +
+             hibernate-validator 6.2) and weblogic.xml prefers these over the
+             container's. Without it, deploy fails with
+             ClassNotFoundException javax.validation.Validation -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.thymeleaf.extras</groupId>
             <artifactId>thymeleaf-extras-springsecurity5</artifactId>
@@ -71,11 +100,15 @@
             <artifactId>thymeleaf-layout-dialect</artifactId>
         </dependency>
 
-        <!-- Oracle JDBC -->
+        <!-- Oracle JDBC — 'provided' so it lands in WEB-INF/lib-provided;
+             WebLogic supplies the driver from its own system classloader
+             (see the ojdbc8 comment in the root pom). Do NOT change this back
+             to 'runtime': that puts our copy in WEB-INF/lib and WebLogic
+             deploy then dies with a LinkageError on oracle/jdbc/internal/*. -->
         <dependency>
             <groupId>com.oracle.database.jdbc</groupId>
             <artifactId>ojdbc8</artifactId>
-            <scope>runtime</scope>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Lombok -->
@@ -87,7 +120,21 @@
     </dependencies>
 
     <build>
+        <!-- Fixed name so the deployed WebLogic app is 'kpi', not
+             'boot-1.0.0-SNAPSHOT'. context-root comes from
+             src/main/webapp/WEB-INF/weblogic.xml, not from this. -->
+        <finalName>kpi</finalName>
         <plugins>
+            <!-- No web.xml: SpringBootServletInitializer bootstraps the app
+                 through the Servlet 3.1 ServletContainerInitializer SPI. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>${maven.war.plugin.version}</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -95,6 +142,14 @@
                     <skip>false</skip>
                     <mainClass>com.badaklng.boot.BootApplication</mainClass>
                     <excludeDevtools>false</excludeDevtools>
+                    <!-- Lombok is compile-time only; keep its 2 MB out of the
+                         artifact that gets uploaded to WebLogic. -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
                 </configuration>
                 <executions>
                     <execution>
@@ -137,9 +192,10 @@
             </build>
         </profile>
 
-        <!-- PROD-JAR: No DevTools, optimized -->
+        <!-- PROD: No DevTools — required for the WebLogic WAR. DevTools'
+             restart classloader must never reach the container. -->
         <profile>
-            <id>prod-jar</id>
+            <id>prod</id>
             <build>
                 <plugins>
                     <plugin>
