@@ -590,6 +590,42 @@ VALUES (
         'system',
         CURRENT_TIMESTAMP
     );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        108,
+        'PIC Management',
+        '/admin/pic',
+        'Cari PIC di LDAP, kelola department/section yang jadi tanggung jawabnya',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
+MERGE INTO app_page (
+    page_id,
+    page_name,
+    page_url,
+    page_desc,
+    active_flag,
+    created_by,
+    created_date
+) KEY (page_id)
+VALUES (
+        109,
+        'PIC Management Action',
+        '/admin/pic/form',
+        'Aksi tambah / cabut penanggungan PIC',
+        'Y',
+        'system',
+        CURRENT_TIMESTAMP
+    );
 -- ------------------------------------------------------------
 -- APP_MENU  (3-level tree: Administration > System Adm. > items)
 -- ------------------------------------------------------------
@@ -970,6 +1006,28 @@ VALUES (
         'system',
         CURRENT_TIMESTAMP
     );
+MERGE INTO app_menu (
+    menu_id,
+    menu_name,
+    page_id,
+    menu_icon,
+    menu_order,
+    active_flag,
+    parent_menu_id,
+    created_by,
+    created_date
+) KEY (menu_id)
+VALUES (
+        105,
+        'PIC Management',
+        108,
+        'bi-person-badge',
+        25,
+        'Y',
+        101,
+        'system',
+        CURRENT_TIMESTAMP
+    );
 -- ------------------------------------------------------------
 -- APP_ROLE_PAGE â€” ADMIN and SYSADM get all pages
 -- ------------------------------------------------------------
@@ -1060,6 +1118,10 @@ MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) K
 VALUES (1, 106, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
 MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
 VALUES (1, 107, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 108, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (1, 109, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
 
 MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
 VALUES (2, 101, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
@@ -1075,6 +1137,10 @@ MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) K
 VALUES (2, 106, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
 MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
 VALUES (2, 107, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 108, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
+VALUES (2, 109, 'READ,CREATE,UPDATE,DELETE,ADD,REMOVE,SUBMIT', 'system', CURRENT_TIMESTAMP);
 
 -- KPI page grants for USER (3)
 MERGE INTO app_role_page (role_id, page_id, action_code, added_by, added_date) KEY (role_id, page_id)
@@ -1151,6 +1217,8 @@ MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, 
 VALUES (1, 103, 'system', CURRENT_TIMESTAMP);
 MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
 VALUES (1, 104, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (1, 105, 'system', CURRENT_TIMESTAMP);
 
 MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
 VALUES (2, 101, 'system', CURRENT_TIMESTAMP);
@@ -1160,6 +1228,8 @@ MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, 
 VALUES (2, 103, 'system', CURRENT_TIMESTAMP);
 MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
 VALUES (2, 104, 'system', CURRENT_TIMESTAMP);
+MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)
+VALUES (2, 105, 'system', CURRENT_TIMESTAMP);
 
 -- KPI menu grants for USER (3)
 MERGE INTO app_role_menu (role_id, menu_id, added_by, added_date) KEY (role_id, menu_id)

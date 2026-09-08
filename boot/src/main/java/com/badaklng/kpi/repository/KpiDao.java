@@ -346,6 +346,29 @@ public class KpiDao {
 
 
 
+    /**
+     * Roster PIC aktif untuk satu tahun: satu baris per (username, target).
+     * Dipakai halaman admin PIC Management untuk menampilkan siapa
+     * bertanggung jawab atas department/section apa. [] on error (fail-open —
+     * baca, bukan cek akses), konsisten dengan list_targets/list_docs di atas.
+     */
+    public List<Map<String, Object>> aclRoster(int year) {
+        try {
+            return jdbc.queryForList(
+                    "SELECT u.USERNAME, u.DISPLAY_NAME, a.TARGET_NAME, t.ROW_LEVEL, t.DIVISION "
+                            + "FROM KPI_ACL_USER_T u "
+                            + "JOIN KPI_ACL_TARGET_T a ON a.USERNAME = u.USERNAME "
+                            + "     AND a.KPI_YEAR = ? AND a.ACTIVE = 'Y' "
+                            + "LEFT JOIN KPI_TARGET_T t ON t.KPI_YEAR = a.KPI_YEAR AND t.TARGET_NAME = a.TARGET_NAME "
+                            + "WHERE u.ACTIVE = 'Y' "
+                            + "ORDER BY u.DISPLAY_NAME, u.USERNAME, a.TARGET_NAME",
+                    year);
+        } catch (Exception e) {
+            log.warn("[kpi-db] acl_roster error", e);
+            return new ArrayList<>();
+        }
+    }
+
     /** ensureAclUser(): ensures a user exists in KPI_ACL_USER_T (synced from app_user / LDAP). */
     public void ensureAclUser(String username, String displayName, String authMode) {
         if (username == null || username.trim().isEmpty()) return;

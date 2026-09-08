@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <style>
+        /* Hanya tata letak; warnanya dari token theme.css. */
+        .pic-chip-list { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+        .pic-chip       { display: inline-flex; align-items: center; gap: .35rem;
+                           background: var(--bs-secondary-bg, #eee); border-radius: 1rem;
+                           padding: .15rem .6rem .15rem .75rem; font-size: .8rem; }
+        .pic-chip button { border: none; background: none; padding: 0; line-height: 1;
+                            color: var(--kpi-danger, #c81e2c); }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!-- ── Cari PIC di LDAP ─────────────────────────────────────────────── -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="fw-bold mb-2">Cari PIC di LDAP</h5>
+            <div th:unless="${ldapEnabled}" class="alert alert-warning mb-3">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Pencarian LDAP belum aktif di lingkungan ini (<code>app.ldap.enabled</code>).
+                Badge PIC tetap bisa diisi manual di panel "Tambah Penanggungan" di bawah.
+            </div>
+            <form method="get" th:action="@{/admin/pic}" class="d-flex gap-2 mb-3">
+                <input type="text" name="q" class="form-control form-control-sm w-auto"
+                       th:value="${query}" placeholder="Nama atau nomor badge..." th:disabled="${!ldapEnabled}"/>
+                <button type="submit" class="btn btn-outline-primary btn-sm" th:disabled="${!ldapEnabled}">
+                    <i class="bi bi-search me-1"></i>Cari
+                </button>
+            </form>
+
+            <table class="table table-sm table-hover mb-0" th:if="${!query.isEmpty()}">
+                <thead>
+                <tr><th>Badge</th><th>Nama</th><th class="col-actions">Aksi</th></tr>
+                </thead>
+                <tbody>
+                <tr th:if="${searchResults.isEmpty()}">
+                    <td colspan="3" class="text-center text-muted py-3">Tidak ada hasil untuk "<span th:text="${query}"></span>".</td>
+                </tr>
+                <tr th:each="p : ${searchResults}">
+                    <td th:text="${p.badgeNumber}">132885</td>
+                    <td th:text="${p.fullName}">Nama Lengkap</td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-success"
+                                th:attr="data-badge=${p.badgeNumber},data-name=${p.fullName}"
+                                onclick="kpiPickPic(this)">
+                            <i class="bi bi-check-lg me-1"></i>Pilih
+                        </button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ── Tambah penanggungan ──────────────────────────────────────────── -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="fw-bold mb-1">Tambah Penanggungan</h5>
+            <p class="text-muted mb-3">
+                Pilih PIC dari hasil pencarian di atas (atau isi manual), lalu centang department
+                dan/atau section yang menjadi tanggung jawabnya. Berlaku untuk semua tahun.
+            </p>
+
+            <form method="post" th:action="@{/admin/pic/assign}" id="assignForm">
+                <div class="row g-2 mb-3">
+                    <div class="col-auto">
+                        <label class="form-label small mb-0" for="assignUsername">Badge</label>
+                        <input type="text" class="form-control form-control-sm" id="assignUsername"
+                               name="username" required/>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label small mb-0" for="assignFullName">Nama</label>
+                        <input type="text" class="form-control form-control-sm" id="assignFullName"
+                               name="fullName"/>
+                    </div>
+                </div>
+
+                <div class="scope-group" th:each="group, gStat : ${groups}">
+                    <h6 th:text="${group.division}">DIVISI</h6>
+                    <div class="scope-dept" th:each="dept, dStat : ${group.departments}">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="targets"
+                                   th:id="'a-' + ${gStat.index} + '-' + ${dStat.index}"
+                                   th:value="${dept.name}"/>
+                            <label class="form-check-label"
+                                   th:for="'a-' + ${gStat.index} + '-' + ${dStat.index}"
+                                   th:text="${dept.name}">Department</label>
+                        </div>
+                        <div class="scope-sections" th:if="${!dept.sections.isEmpty()}">
+                            <div class="form-check" th:each="sec, sStat : ${dept.sections}">
+                                <input class="form-check-input" type="checkbox" name="targets"
+                                       th:id="'a-' + ${gStat.index} + '-' + ${dStat.index} + '-' + ${sStat.index}"
+                                       th:value="${sec.targetName}"/>
+                                <label class="form-check-label"
+                                       th:for="'a-' + ${gStat.index} + '-' + ${dStat.index} + '-' + ${sStat.index}"
+                                       th:text="${sec.targetName}">Section</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-lg me-1"></i>Simpan Penanggungan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ── Roster PIC ───────────────────────────────────────────────────── -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">Daftar PIC &amp; Penanggungan</h5>
+            <table id="picRosterTable" class="table table-hover table-sm w-100">
+                <thead class="table-dark">
+                <tr>
+                    <th scope="col">Badge</th>
+                    <th scope="col">Nama</th>
+                    <th scope="col">Department / Section</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${roster.isEmpty()}">
+                    <td colspan="3" class="text-center text-muted py-4">Belum ada PIC terdaftar.</td>
+                </tr>
+                <tr th:each="r : ${roster}">
+                    <td class="fw-semibold" th:text="${r.username}">132885</td>
+                    <td th:text="${r.displayName}">Nama Lengkap</td>
+                    <td>
+                        <ul class="pic-chip-list">
+                            <li class="pic-chip" th:each="a : ${r.assignments}">
+                                <span th:text="${a.targetName}">Unit</span>
+                                <button type="button" title="Cabut"
+                                        th:attr="data-user=${r.username},data-target=${a.targetName}"
+                                        onclick="kpiRevoke(this)">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <form id="revokeForm" method="post" th:action="@{/admin/pic/revoke}" class="d-none">
+        <input type="hidden" name="username" id="revUsername"/>
+        <input type="hidden" name="target" id="revTarget"/>
+    </form>
+
+</div>
+
+<th:block layout:fragment="scripts-extra">
+    <script th:src="@{/js/kpi-ui.js}"></script>
+    <script th:inline="javascript">
+        $(document).ready(function () {
+            $('#picRosterTable').DataTable({
+                pageLength: 25,
+                columnDefs: [{ orderable: false, targets: [2] }]
+            });
+        });
+
+        function kpiPickPic(btn) {
+            document.getElementById('assignUsername').value = btn.dataset.badge;
+            document.getElementById('assignFullName').value = btn.dataset.name;
+            document.getElementById('assignForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function kpiRevoke(btn) {
+            KpiUi.confirm({
+                title: 'Cabut penanggungan?',
+                text: btn.dataset.target + ' — PIC ' + btn.dataset.user,
+                confirmText: 'Cabut',
+                onConfirm: function () {
+                    KpiUi.submitWith('revokeForm', { revUsername: btn.dataset.user, revTarget: btn.dataset.target });
+                }
+            });
+        }
+    </script>
+</th:block>
+</body>
+</html>
