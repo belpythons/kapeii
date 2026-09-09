@@ -69,15 +69,18 @@
     display: none;
 }
 
-/* Sejajar dengan #page-content-wrapper milik platform (app.css):
-   top 60px di bawah navbar, bottom 40px di atas footer. */
+/* top:0, sejajar dengan sidebar (bukan #page-content-wrapper): keduanya
+   sama-sama "sampai atas" dan menutupi masthead+navbar KPI saat panel ini
+   terbuka -- z-index 1033 sengaja lebih tinggi dari .kpi-app-masthead
+   (1032, kpi-grid.css) supaya benar-benar menimpanya, bukan cuma numpuk di
+   bawahnya seperti sebelumnya. bottom tetap 40px, di atas footer. */
 .kpi-viewer.is-drawer .kpi-viewer-panel {
     position: fixed;
-    top: 60px;
+    top: 0;
     right: 0;
     bottom: 40px;
     width: var(--kpi-drawer-w, 46vw);
-    z-index: 1029;
+    z-index: 1033;
     border-left: 1px solid rgba(var(--blue-rgb, 14, 124, 140), .18);
     box-shadow: -6px 0 20px rgba(5, 42, 49, .10);
 }

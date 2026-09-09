@@ -60,7 +60,13 @@ public class KpiDocViewController {
     @GetMapping({"/dashboard/doc/{docId}", "/doc/{docId}"})
     public String view(@PathVariable("docId") String docIdRaw, HttpServletRequest req,
                        Model model, RedirectAttributes ra) {
-        guard.require(KpiDashboardController.LIST_URL);
+        // /dashboard/doc/{id} kini publik juga (lihat SecurityConfig); guard.require()
+        // hanya bermakna untuk sesi yang login -- lihat komentar sama di
+        // KpiDashboardController.dashboard().
+        boolean authenticated = req.getUserPrincipal() != null;
+        if (authenticated) {
+            guard.require(KpiDashboardController.LIST_URL);
+        }
 
         long docId;
         try {
@@ -92,6 +98,7 @@ public class KpiDocViewController {
         model.addAttribute("year", year);
         model.addAttribute("targetName", target);
         model.addAttribute("periodLabel", labelFor(periods, meta));
+        model.addAttribute("authenticated", authenticated);
         // Blok pill yang sama dengan grid, dirender tersembunyi: sumber daftar
         // periode untuk tombol navigasi di dalam viewer.
         model.addAttribute("linksHtml", renderer.renderLinks(

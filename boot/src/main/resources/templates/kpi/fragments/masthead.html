@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Masthead publik ala portal 8117 (banner foto + topbar gradient), dipakai
+  oleh dashboard.html dan doc.html -- dua-duanya standalone (bukan
+  layout:decorate ke layout/base) karena kini bisa dibuka anonymous, dan
+  navbar/sidebar platform tidak dirancang untuk principal anonymous.
+
+  Dipakai lewat:
+      <th:block th:replace="~{kpi/fragments/masthead :: masthead(${authenticated})}"/>
+-->
+<th:block th:fragment="masthead(authenticated)">
+    <div class="kpi-masthead">
+        <img th:src="@{/images/kpi-masthead.png}" alt="PT Badak NGL - Key Performance Indicator"
+             width="2315" height="94"/>
+    </div>
+    <div class="kpi-topbar"></div>
+    <div class="kpi-head-actions">
+        <!-- Anonymous: tombol Login, pengganti "Pengaturan PIC" milik 8117.
+             Sudah login: tautan balik ke Upload, bukan Login lagi. -->
+        <a th:if="${!authenticated}" class="kpi-pic-link" th:href="@{/login}">Login</a>
+        <a th:if="${authenticated}" class="kpi-pic-link" th:href="@{/upload}">Ke Halaman Upload</a>
+    </div>
+</th:block>
+
+</body>
+</html>
