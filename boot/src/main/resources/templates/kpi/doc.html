@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="id"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout/base}">
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle} + ' | ' + ${appName}">Dokumen KPI</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
     <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
     <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
 </head>
-<body>
-<div layout:fragment="content">
+<body class="kpi-public">
 
-    <!--
-      Blok pill yang sama dengan grid, dirender tersembunyi. Ini yang menjadi
-      sumber daftar periode untuk tombol navigasi di dalam viewer: kpi-viewer.js
-      membaca .kpi-links dari DOM, jadi halaman ini tidak perlu logika navigasi
-      sendiri sama sekali.
-    -->
-    <div class="kpi-grid d-none" id="kpiDocLinks" th:utext="${linksHtml}"></div>
+<th:block th:replace="~{kpi/fragments/masthead :: masthead(${authenticated})}"/>
 
-</div>
+<!--
+  Blok pill yang sama dengan grid, dirender tersembunyi. Ini yang menjadi
+  sumber daftar periode untuk tombol navigasi di dalam viewer: kpi-viewer.js
+  membaca .kpi-links dari DOM, jadi halaman ini tidak perlu logika navigasi
+  sendiri sama sekali.
+-->
+<div class="kpi-grid d-none" id="kpiDocLinks" th:utext="${linksHtml}"></div>
 
-<th:block layout:fragment="overlay">
-    <th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
-</th:block>
+<th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
 
-<th:block layout:fragment="scripts-extra">
-    <th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
-    <script th:inline="javascript">
+<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
+<script th:inline="javascript">
         // Buka langsung dokumen yang diminta URL. Tanpa backdrop dan tanpa
         // tombol tutup yang menyembunyikan halaman kosong: di halaman ini
         // viewer MEMANG isinya, jadi menutupnya berarti kembali ke Dashboard.
@@ -79,6 +79,5 @@
             }
         })();
     </script>
-</th:block>
 </body>
 </html>

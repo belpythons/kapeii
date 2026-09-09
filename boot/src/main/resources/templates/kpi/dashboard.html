@@ -2,62 +2,14 @@
 <html lang="id"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout/base}">
+      layout:decorate="~{layout/kpi-base}">
 <head>
     <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
     <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
 </head>
 <body>
 <div layout:fragment="content">
-
-    <div class="kpi-grid">
-
-        <!-- Judul halaman sudah dirender layout/base.html sebagai <h4>.
-             Sebelumnya di sini ada <h1> yang menggandakannya, sehingga urutan
-             heading jadi h4 -> h1 -> h2. -->
-        <div class="kpi-page-head">
-            <p>Rekap dokumen KPI, Petunjuk Teknis, dan realisasi Tri Wulan per unit kerja.</p>
-        </div>
-
-        <!-- Counter di kiri, filter di kanan -- urutan yang sama dengan halaman
-             Upload dan seluruh halaman daftar bawaan platform. -->
-        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-            <div class="text-muted">
-                Total: <strong th:text="${docCount}">0</strong> dokumen tersedia dari
-                <strong th:text="${slotCount}">0</strong> slot
-            </div>
-            <div class="d-flex align-items-center gap-2">
-                <label class="fw-semibold small mb-0" for="kpiYear">Tahun</label>
-                <select id="kpiYear" class="form-select form-select-sm w-auto"
-                        onchange="location.search = '?year=' + this.value">
-                    <option th:each="y : ${years}" th:value="${y}" th:text="${y}"
-                            th:selected="${y == year}">2026</option>
-                </select>
-            </div>
-        </div>
-
-        <!--
-          Grid dirender server-side oleh KpiGridHtmlRenderer dari KPI_TARGET_T +
-          KPI_DOC_T. Sengaja string HTML mentah, bukan fragment Thymeleaf
-          rekursif -- lihat javadoc kelas itu. Setiap nilai dinamis sudah
-          di-HTML-escape di dalam renderer sebelum sampai ke sini.
-        -->
-        <div th:if="${slotCount > 0}" th:utext="${bodyHtml}"></div>
-
-        <!-- Tahun tanpa target sebelumnya merender judul lalu ruang kosong. -->
-        <div th:if="${slotCount == 0}" class="card shadow-sm">
-            <div class="card-body text-center py-5">
-                <div class="display-6 text-secondary mb-3"><i class="bi bi-inbox"></i></div>
-                <h5 class="fw-bold">Belum ada unit kerja untuk tahun ini</h5>
-                <p class="text-muted mb-0">
-                    Tahun <span th:text="${year}">2026</span> belum memiliki daftar
-                    department dan section. Pilih tahun lain pada penyaring di atas.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
+    <th:block th:replace="~{kpi/fragments/dashboard-content :: grid(false)}"/>
 </div>
 
 <th:block layout:fragment="overlay">

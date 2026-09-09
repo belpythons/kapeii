@@ -418,3 +418,128 @@
   font-size:.8rem;
   color:var(--bs-secondary-color, #6c757d);
 }
+
+/* ---------- Masthead publik (dashboard.html, doc.html) ----------
+   Dashboard dan halaman dokumen tunggal kini standalone (bukan numpang di
+   layout/base platform, lihat komentar di dashboard.html) supaya bisa
+   diakses anonymous, jadi keduanya butuh shell sendiri -- bagian ini
+   sebelumnya sengaja DIBUANG saat porting awal dari 8117 karena dulu
+   shell-nya milik platform. Foto banner dipakai ulang apa adanya dari 8117
+   (goheader22_.png -> kpi-masthead.png); topbar-nya di-retint ke token
+   turquoise lokal, bukan merah/biru 8117. */
+.kpi-masthead{
+  box-shadow:0 6px 18px rgba(8,59,68,.14);
+  overflow:hidden; /* potong 1/3 kanan gambar, sama seperti .kpi-app-masthead
+                       setelah login -- lihat komentar di sana untuk alasan
+                       teknik overflow:hidden + lebar 150% ini. */
+  line-height:0;
+}
+.kpi-masthead img{display:block; width:150%; height:auto;}
+.kpi-topbar{
+  height:5px;
+  background:linear-gradient(90deg, var(--navy), var(--blue));
+}
+.kpi-head-actions{
+  display:flex;
+  justify-content:flex-end;
+  padding:10px 22px;
+  background:var(--card, #fff);
+  border-bottom:1px solid var(--line);
+}
+.kpi-pic-link{
+  background:var(--blue);
+  color:#fff;
+  text-decoration:none;
+  padding:8px 16px;
+  border-radius:var(--radius-sm);
+  font-weight:700;
+  font-size:12.5px;
+  white-space:nowrap;
+  transition:background .2s;
+}
+.kpi-pic-link:hover{background:var(--blue-d); color:#fff;}
+
+.kpi-shell{
+  max-width:1400px;
+  margin:0 auto;
+  padding:22px 22px 60px;
+}
+.kpi-main{min-width:0;}
+
+/* ---------- Navbar KPI untuk halaman yang sudah login ----------
+   (layout/kpi-base.html + kpi/fragments/kpi-navbar.html; lihat komentar di
+   kedua berkas itu). Berkas ini hanya di-load lewat <head> halaman KPI, jadi
+   selector ID/global di bawah efektif ter-scope ke halaman itu saja --
+   halaman platform generik (User/Role Management dst.) tidak memuat berkas
+   ini dan tetap pakai layout/navbar bawaan + offset 60px asli app.css.
+
+   Gambar SENGAJA di-crop 1/3 kanan (bagian foto tangki, bukan logo) lewat
+   overflow:hidden + lebar img 150% -- container 100% cuma menampilkan
+   100/150 = 2/3 kiri gambar, sisanya kepotong. Efek sampingnya gambar jadi
+   1.5x lebih tinggi dari tampilan full-width apa adanya (dulunya
+   width:100%;height:auto tanpa crop, sama seperti masthead publik) --
+   itulah "diperbesar". Beda dari object-fit:cover: proporsi crop di sini
+   TETAP 1/3 di semua lebar layar, tidak berubah-ubah menurut rasio viewport.
+
+   Masthead publik (.kpi-masthead, dashboard-public.html/doc.html) dapat
+   crop yang sama (lihat blok tersendiri di bawah untuk itu) tapi TETAP
+   normal-flow, bukan fixed -- halaman itu tidak punya sidebar/shell fixed
+   sama sekali, jadi tidak ada yang perlu didorong turun.
+
+   Masthead di sini SENGAJA cuma selebar kolom konten (left:240px, sama
+   seperti .navbar.fixed-top bawaan app.css), BUKAN selebar viewport penuh
+   -- supaya sidebar tidak ikut didorong turun dan bisa tetap top:0/full
+   height apa adanya dari app.css. body.sidebar-collapsed menggeser masthead
+   ke left:0 mengikuti aturan generik .navbar.fixed-top yang sudah ada.
+
+   Tinggi masthead & bar navbar dua-duanya dinamis (crop gambar beda-beda
+   per lebar layar; bar navbar diperkecil di bawah, bukan 60px baku lagi),
+   jadi offset konten TIDAK di-hardcode px -- dibaca dari --kpi-masthead-h
+   dan --kpi-navbar-h, dua custom property yang diisi skrip di
+   kpi-navbar.html dari tinggi asli kedua elemen. Angka di fallback calc()
+   hanya dipakai sebelum JS sempat jalan. Sidebar TIDAK ikut memakai
+   variable ini lagi -- lihat komentar di dekat #sidebar-wrapper. */
+body.kpi-app-shell .kpi-app-masthead{
+  position:fixed;
+  top:0; left:240px; right:0;
+  z-index:1032; /* di atas #sidebar-wrapper (1031) */
+  overflow:hidden; /* ini yang motong 1/3 kanan gambar */
+  box-shadow:0 2px 8px rgba(8,59,68,.18);
+  line-height:0; /* jangan sampai baseline <img> nambah beberapa px siluman */
+  transition:left .25s ease; /* selaras dengan transisi .navbar.fixed-top */
+}
+body.kpi-app-shell.sidebar-collapsed .kpi-app-masthead{
+  left:0;
+}
+body.kpi-app-shell .kpi-app-masthead img{
+  display:block;
+  width:150%;
+  height:auto;
+}
+
+/* Bar navbar fungsional (toggle + dropdown user), diperkecil dari default
+   Bootstrap (~56-60px) supaya gabungan tinggi [masthead lebih besar] +
+   [bar ini] tidak membengkak berlebihan. left/collapse sudah ditangani
+   app.css lewat selector generik .navbar.fixed-top (kpi-app-navbar tetap
+   punya class itu) -- di sini hanya menambah top + memperkecil ukuran. */
+body.kpi-app-shell .kpi-app-navbar.fixed-top{
+  top:var(--kpi-masthead-h, 90px); /* navy sudah dipaksa theme.css lewat .navbar */
+  min-height:40px;
+  padding-top:.2rem;
+  padding-bottom:.2rem;
+}
+body.kpi-app-shell .kpi-app-navbar .navbar-brand{
+  font-size:.95rem;
+}
+body.kpi-app-shell .kpi-app-navbar img.rounded-circle{
+  width:22px; height:22px;
+}
+
+/* Sidebar TETAP top:0/height:100vh bawaan app.css -- masthead+navbar cuma
+   selebar kolom konten (left:240px di atas), tidak pernah tumpang tindih
+   dengan kolom sidebar (x:0-240px) sama sekali, jadi sidebar tidak perlu
+   didorong turun. Yang didorong turun cuma konten, karena itu satu-satunya
+   yang benar-benar berada di BAWAH masthead+navbar. */
+body.kpi-app-shell #page-content-wrapper{
+  top:calc(var(--kpi-masthead-h, 90px) + var(--kpi-navbar-h, 44px));
+}

@@ -62,7 +62,14 @@ public class KpiDashboardController {
     @GetMapping("/dashboard")
     public String dashboard(@RequestParam(name = "year", required = false) Integer yearParam,
                             HttpServletRequest req, Model model) {
-        model.addAttribute("pageTitle", guard.require(LIST_URL));
+        // Dashboard kini juga diakses publik (anonymous): guard.require() memanggil
+        // SecurityUtils.getCurrentUsername(), yang untuk anonymous mengembalikan
+        // literal "SYSTEM" -- APP_PAGE tidak punya baris untuk username itu, jadi
+        // guard akan melempar AccessDeniedException. Baris hak akses tetap ditegakkan
+        // untuk user yang login; anonymous cukup diberi judul statis.
+        boolean authenticated = req.getUserPrincipal() != null;
+        model.addAttribute("pageTitle", authenticated ? guard.require(LIST_URL) : "Dashboard KPI");
+        model.addAttribute("authenticated", authenticated);
 
         List<Integer> years = availableYears();
         int year = resolveYear(yearParam, years);
@@ -83,7 +90,11 @@ public class KpiDashboardController {
         model.addAttribute("bodyHtml", bodyHtml);
         model.addAttribute("docCount", countDocs(docIndex));
         model.addAttribute("slotCount", countSlots(tree) * periods.size());
-        return "kpi/dashboard";
+        // Sudah login: shell platform (sidebar sesuai role + navbar KPI, lihat
+        // layout/kpi-base). Anonymous: halaman standalone tanpa sidebar sama
+        // sekali. Isi grid-nya sendiri sama persis, lihat
+        // kpi/fragments/dashboard-content.
+        return authenticated ? "kpi/dashboard" : "kpi/dashboard-public";
     }
 
     // ── helper ───────────────────────────────────────────────────────────────
