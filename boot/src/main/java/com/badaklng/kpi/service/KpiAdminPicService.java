@@ -85,51 +85,28 @@ public class KpiAdminPicService {
     private static final int MAX_RESULTS = 20;
 
     /**
-     * Cari orang langsung ke {@code APP_PERSON} (view HR
-     * {@code ellora.tbl_person} yang ikut termigrasi ke ELLDEV) — sumber
-     * yang sama dipakai portal 8117 (respons {@code source:"hr"} di sana).
+     * Cari orang ke {@code APP_PERSON} (view HR {@code ellora.tbl_person} yang
+     * ikut termigrasi ke ELLDEV — sumber yang sama dipakai portal 8117,
+     * respons {@code source:"hr"} di sana), digabung dengan akun yang sudah
+     * ada di {@code app_user} tapi tidak terdata di HR — akun LDAP yang sudah
+     * pernah login (auto-provisioned oleh {@link KpiUserProvisioningProvider})
+     * maupun akun demo ({@code admin}/{@code sysadm}/{@code presdir}/{@code user}).
+     * {@link #assign} menerima username apa pun, jadi keduanya perlu muncul
+     * di suggestion supaya bisa dipilih sebagai PIC.
      *
      * <p>Query angka murni (ketik awalan badge, mis. "1"/"2"/"3") dicocokkan
-     * sebagai PREFIX pada {@code EMPL_ID} — "badge BERAWALAN itu". Query
-     * berisi huruf dicocokkan CONTAINS pada nama maupun badge.
+     * sebagai PREFIX pada badge/username. Query berisi huruf dicocokkan
+     * CONTAINS pada nama maupun badge/username.
      */
     public List<KpiPicSearchResult> search(String query) {
-        List<KpiPicSearchResult> out = new ArrayList<>();
         if (query == null || query.trim().isEmpty()) {
-            return out;
+            return new ArrayList<>();
         }
         String q = query.trim();
         boolean numeric = q.chars().allMatch(Character::isDigit);
 
-        // IS_ACTIVE di APP_PERSON bertipe NUMBER (1=aktif, 0=nonaktif), BUKAN
-        // 'Y'/'N' -- dibandingkan sebagai string kena ORA-01722 (Oracle
-        // mencoba mengubah literal 'Y' jadi angka). EMPL_ID sendiri VARCHAR2,
-        // tidak perlu TO_CHAR.
-        List<Map<String, Object>> rows;
-        try {
-            if (numeric) {
-                rows = jdbc.queryForList(
-                        "SELECT * FROM (SELECT EMPL_ID, EMPL_NAME, DEPT, SECTION, POS_TITLE FROM APP_PERSON "
-                                + " WHERE IS_ACTIVE = 1 AND EMPL_ID LIKE ? ORDER BY EMPL_NAME) "
-                                + "WHERE ROWNUM <= " + MAX_RESULTS,
-                        q + "%");
-            } else {
-                String contains = "%" + q.toUpperCase() + "%";
-                rows = jdbc.queryForList(
-                        "SELECT * FROM (SELECT EMPL_ID, EMPL_NAME, DEPT, SECTION, POS_TITLE FROM APP_PERSON "
-                                + " WHERE IS_ACTIVE = 1 AND (UPPER(EMPL_NAME) LIKE ? OR UPPER(EMPL_ID) LIKE ?) "
-                                + " ORDER BY EMPL_NAME) WHERE ROWNUM <= " + MAX_RESULTS,
-                        contains, contains);
-            }
-        } catch (Exception e) {
-            // Fail-soft: APP_PERSON mungkin belum ada di sebagian lingkungan
-            // (mis. sebelum SyncElldev/SyncElprd dijalankan) -- pencarian
-            // kosong lebih baik daripada 500 error di seluruh halaman.
-            log.warn("[kpi-pic] pencarian APP_PERSON gagal untuk query '{}': {}", query, e.toString());
-            return out;
-        }
-
-        for (Map<String, Object> row : rows) {
+        Map<String, KpiPicSearchResult> merged = new LinkedHashMap<>();
+        for (Map<String, Object> row : searchAppPerson(q, numeric)) {
             String badge = (String) row.get("EMPL_ID");
             String name = (String) row.get("EMPL_NAME");
             KpiPicSearchResult p = new KpiPicSearchResult(badge, name == null ? badge : name);
@@ -137,17 +114,87 @@ public class KpiAdminPicService {
             String section = (String) row.get("SECTION");
             p.setDepartment(section == null || section.trim().isEmpty() ? dept : dept + " / " + section);
             p.setPosition((String) row.get("POS_TITLE"));
+            merged.put(badge.toUpperCase(), p);
+        }
+        for (Map<String, Object> row : searchAppUser(q, numeric)) {
+            String username = (String) row.get("USERNAME");
+            // Sudah terdata di HR (mis. pegawai yang sudah pernah login LDAP) --
+            // data HR lebih lengkap (department/posisi), jangan ditimpa.
+            if (merged.containsKey(username.toUpperCase())) {
+                continue;
+            }
+            String name = (String) row.get("FULL_NAME");
+            KpiPicSearchResult p = new KpiPicSearchResult(username, name == null ? username : name);
+            p.setDepartment("Akun " + row.get("AUTH_TYPE"));
+            merged.put(username.toUpperCase(), p);
+        }
+
+        List<KpiPicSearchResult> out = new ArrayList<>(merged.values());
+        if (out.size() > MAX_RESULTS) {
+            out = out.subList(0, MAX_RESULTS);
+        }
+        for (KpiPicSearchResult p : out) {
             try {
                 Integer count = jdbc.queryForObject(
                         "SELECT COUNT(*) FROM KPI_ACL_TARGET_T WHERE USERNAME = ? AND ACTIVE = 'Y'",
-                        Integer.class, badge);
+                        Integer.class, p.getBadgeNumber());
                 p.setHasKpiAccess(count != null && count > 0);
             } catch (Exception e) {
-                log.warn("[kpi-pic] cek has_kpi_access gagal untuk badge '{}': {}", badge, e.toString());
+                log.warn("[kpi-pic] cek has_kpi_access gagal untuk badge '{}': {}", p.getBadgeNumber(), e.toString());
             }
-            out.add(p);
         }
         return out;
+    }
+
+    // IS_ACTIVE di APP_PERSON bertipe NUMBER (1=aktif, 0=nonaktif), BUKAN
+    // 'Y'/'N' -- dibandingkan sebagai string kena ORA-01722 (Oracle mencoba
+    // mengubah literal 'Y' jadi angka). EMPL_ID sendiri VARCHAR2, tidak perlu
+    // TO_CHAR.
+    private List<Map<String, Object>> searchAppPerson(String q, boolean numeric) {
+        try {
+            if (numeric) {
+                return jdbc.queryForList(
+                        "SELECT * FROM (SELECT EMPL_ID, EMPL_NAME, DEPT, SECTION, POS_TITLE FROM APP_PERSON "
+                                + " WHERE IS_ACTIVE = 1 AND EMPL_ID LIKE ? ORDER BY EMPL_NAME) "
+                                + "WHERE ROWNUM <= " + MAX_RESULTS,
+                        q + "%");
+            }
+            String contains = "%" + q.toUpperCase() + "%";
+            return jdbc.queryForList(
+                    "SELECT * FROM (SELECT EMPL_ID, EMPL_NAME, DEPT, SECTION, POS_TITLE FROM APP_PERSON "
+                            + " WHERE IS_ACTIVE = 1 AND (UPPER(EMPL_NAME) LIKE ? OR UPPER(EMPL_ID) LIKE ?) "
+                            + " ORDER BY EMPL_NAME) WHERE ROWNUM <= " + MAX_RESULTS,
+                    contains, contains);
+        } catch (Exception e) {
+            // Fail-soft: APP_PERSON mungkin belum ada di sebagian lingkungan
+            // (mis. sebelum SyncElldev/SyncElprd dijalankan) -- pencarian
+            // kosong lebih baik daripada 500 error di seluruh halaman.
+            log.warn("[kpi-pic] pencarian APP_PERSON gagal untuk query '{}': {}", q, e.toString());
+            return new ArrayList<>();
+        }
+    }
+
+    private List<Map<String, Object>> searchAppUser(String q, boolean numeric) {
+        try {
+            if (numeric) {
+                return jdbc.queryForList(
+                        "SELECT * FROM (SELECT username AS USERNAME, full_name AS FULL_NAME, "
+                                + " auth_type AS AUTH_TYPE FROM app_user "
+                                + " WHERE active_flag = 'Y' AND username LIKE ? ORDER BY full_name) "
+                                + "WHERE ROWNUM <= " + MAX_RESULTS,
+                        q + "%");
+            }
+            String contains = "%" + q.toUpperCase() + "%";
+            return jdbc.queryForList(
+                    "SELECT * FROM (SELECT username AS USERNAME, full_name AS FULL_NAME, "
+                            + " auth_type AS AUTH_TYPE FROM app_user "
+                            + " WHERE active_flag = 'Y' AND (UPPER(username) LIKE ? OR UPPER(full_name) LIKE ?) "
+                            + " ORDER BY full_name) WHERE ROWNUM <= " + MAX_RESULTS,
+                    contains, contains);
+        } catch (Exception e) {
+            log.warn("[kpi-pic] pencarian app_user gagal untuk query '{}': {}", q, e.toString());
+            return new ArrayList<>();
+        }
     }
 
     /** Mencabut satu penanggungan dari semua tahun (soft-deactivate, bukan DELETE). */

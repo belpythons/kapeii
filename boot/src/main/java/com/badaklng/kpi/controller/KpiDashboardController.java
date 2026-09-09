@@ -59,7 +59,7 @@ public class KpiDashboardController {
         this.guard = guard;
     }
 
-    @GetMapping("/dashboard")
+    @GetMapping({"/dashboard", "/dashboard-public"})
     public String dashboard(@RequestParam(name = "year", required = false) Integer yearParam,
                             HttpServletRequest req, Model model) {
         // Dashboard kini juga diakses publik (anonymous): guard.require() memanggil

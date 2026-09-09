@@ -28,7 +28,7 @@ public class KpiPublicSecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         http
                 .requestMatchers()
-                .antMatchers("/", "/dashboard", "/dashboard/doc/**", "/api/kpi/file")
+                .antMatchers("/", "/dashboard", "/dashboard-public", "/dashboard/doc/**", "/api/kpi/file")
                 .and()
                 // Sama seperti alasan di SecurityConfig: X-Frame-Options default
                 // Spring Security (DENY) memblokir iframe viewer.html milik PDF.js
