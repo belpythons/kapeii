@@ -31,7 +31,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 // yang dipakai portal 8117 dengan alasan yang sama.
                 .headers().frameOptions().sameOrigin().and()
                 .authorizeRequests()
-                .antMatchers("/login", "/403", "/css/**", "/js/**", "/image/**", "/images/**", "/webjars/**", "/vendor/**")
+                .antMatchers("/login", "/403", "/css/**", "/js/**", "/image/**", "/images/**", "/webjars/**",
+                        "/vendor/**")
                 .permitAll()
                 .antMatchers("/admin/**").hasAnyRole("ADMIN", "SYSADM")
                 .anyRequest().authenticated()
@@ -46,7 +47,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .logout()
                 .logoutUrl("/logout")
-                .logoutSuccessUrl("/login?logout=true")
+                .logoutSuccessUrl("/dashboard-public")
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID")
                 .and()
