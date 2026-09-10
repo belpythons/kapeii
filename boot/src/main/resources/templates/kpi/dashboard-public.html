@@ -6,6 +6,7 @@
     <title th:text="${pageTitle} + ' | ' + ${appName}">Dashboard KPI</title>
     <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}"/>
     <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}"/>
+    <link rel="stylesheet" th:href="@{/vendor/datatables/css/dataTables.bootstrap5.min.css}"/>
     <link rel="stylesheet" th:href="@{/css/theme.css}"/>
     <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
     <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
@@ -16,13 +17,40 @@
 
 <div class="kpi-shell">
   <main class="kpi-main">
-    <th:block th:replace="~{kpi/fragments/dashboard-content :: grid(true)}"/>
+    <div class="kpi-page-head">
+        <div>
+            <h1 th:text="${pageTitle}">Dashboard KPI</h1>
+        </div>
+    </div>
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDashboard"
+                    type="button" role="tab">Dashboard</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCapaian"
+                    type="button" role="tab">Capaian</button>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="tabDashboard" role="tabpanel">
+            <th:block th:replace="~{kpi/fragments/dashboard-content :: grid(false)}"/>
+        </div>
+        <div class="tab-pane fade" id="tabCapaian" role="tabpanel">
+            <!-- halaman ini cuma dirender untuk authenticated == false -- lihat
+                 KpiDashboardController.dashboard() -- jadi showAudit selalu false. -->
+            <th:block th:replace="~{kpi/fragments/capaian-content :: capaian(false)}"/>
+        </div>
+    </div>
   </main>
 </div>
 
 <th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
 
 <script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+<script th:src="@{/vendor/datatables/js/jquery.dataTables.min.js}"></script>
+<script th:src="@{/vendor/datatables/js/dataTables.bootstrap5.min.js}"></script>
 <th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
 <script th:src="@{/js/kpi-ui.js}"></script>
 <script th:inline="javascript">
@@ -53,6 +81,16 @@
             if (!row) return;
             e.preventDefault();
             kpiToggleRow(row);
+        });
+
+        // Tab Capaian: DataTables client-side saja (dom:'rtip', data kecil),
+        // pola sama kpi/admin/pic.html / kpi/dashboard.html. order:[] mematikan
+        // sort awal bawaan DataTables (kolom pertama, ascending) -- tanpa ini
+        // urutan section per department dari server
+        // (KpiCapaianService.listForDashboard) diganti begitu saja jadi
+        // alfabetis oleh DataTables.
+        $(document).ready(function () {
+            $('#capaianTable').DataTable({ pageLength: 25, dom: 'rtip', order: [] });
         });
     </script>
 </body>

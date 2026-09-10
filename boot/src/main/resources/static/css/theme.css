@@ -288,6 +288,16 @@ body {
     color: var(--blue-d);
 }
 
+/* Tab landing page (Dashboard/Capaian): hover turquoise (--blue, warna brand
+   yang sama dengan tombol/navbar), bukan putih bawaan Bootstrap yang cuma
+   mengganti warna border. :not(.active) supaya tab yang sedang aktif tidak
+   ikut berubah warna saat kursor lewat di atasnya. */
+.nav-tabs .nav-link:hover:not(.active) {
+    background-color: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
 .nav-tabs .nav-link.active {
     color: var(--navy);
     border-color: rgba(var(--blue-rgb), .15) rgba(var(--blue-rgb), .15) #fff;

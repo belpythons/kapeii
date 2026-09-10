@@ -184,7 +184,14 @@ public class KpiGridHtmlRenderer {
                 .append("data-period-index=\"").append(periodIndex).append("\" ")
                 .append("data-period-label=\"").append(esc(period)).append("\">");
         sb.append("<span class=\"lbl\">").append(esc(period)).append("</span>");
-        sb.append(" <span class=\"up-ic\">&uarr; Upload</span>");
+        // Hint "Upload" cuma untuk yang benar-benar bisa mengunggah -- kalau
+        // tidak, dulu span-nya tetap dirender lalu disembunyikan lewat CSS
+        // visibility:hidden, yang tetap memakan lebar (celah kosong di kanan
+        // tombol). canWrite=false di sini berarti tombolnya disabled juga
+        // (lihat di atas), jadi tidak ada afordansi yang perlu diberi ruang.
+        if (canWrite) {
+            sb.append(" <span class=\"up-ic\">&uarr; Upload</span>");
+        }
         sb.append("</button>");
     }
 

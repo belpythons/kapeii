@@ -111,5 +111,17 @@
         }
     });
 
+    // ── Input persen Capaian ────────────────────────────────────────────────
+    // "85" -> "85%" saat blur; "85%" dibiarkan apa adanya -- tidak pernah
+    // menghasilkan "85%%". Parsing sesungguhnya (strip %, terima koma
+    // desimal, tolak di luar 0-100) tetap di server, lihat
+    // KpiCapaianService.parsePercent -- ini murni kenyamanan mengetik.
+    document.addEventListener('blur', function (e) {
+        if (!e.target.classList || !e.target.classList.contains('kpi-percent-input')) return;
+        var v = e.target.value.trim();
+        if (v === '' || v.endsWith('%')) return;
+        e.target.value = v + '%';
+    }, true);
+
     window.KpiUi = { confirm: confirm, submitWith: submitWith };
 })();

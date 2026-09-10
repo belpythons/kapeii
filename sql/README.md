@@ -29,6 +29,7 @@ lama di `http://10.10.1.187:8117/kpi`.
 | 3 | `03_kpi_pic_request.sql` | DDL, idempoten | ya |
 | 4 | `04_kpi_pages_menu.sql` | DML, idempoten | ya |
 | 5 | `05_demo_user.sql` | DML, idempoten | opsional, akun demo |
+| 14 | `14_kpi_capaian.sql` | DDL+DML, idempoten | ya, modul Capaian KPI |
 | 9 | `90_check_pic_idempotent.sql` | read-only | opsional, verifikasi |
 | 91 | `91_drop_demo_user.sql` | DML | cabut akun demo sebelum produksi |
 
@@ -36,6 +37,9 @@ Semua sudah dijalankan pada **3 September 2026** terhadap `BADAK_UTIL@XE`.
 
 Skrip `01`–`05` **hanya untuk `BADAK_UTIL@XE`**. Untuk `kpi@ELLDEV` yang dipakai
 satu berkas lain, [`SyncElldev.java`](SyncElldev.java) — lihat bagian berikutnya.
+`14_kpi_capaian.sql` dibuat **setelah** sinkronisasi terakhir ke ELLDEV
+(3 September 2026), jadi **belum ikut tersalin** dan harus dijalankan manual
+di kedua sisi (`BADAK_UTIL@XE` dan `kpi@ELLDEV`) sebelum modul Capaian tampil.
 
 ### Menyalin schema + data ke `kpi@ELLDEV`
 
@@ -365,6 +369,39 @@ dikomentari untuk langsung memberi PIC bila memang diperlukan.
 Cabut dengan `91_drop_demo_user.sql` sebelum serah-terima produksi. Skrip itu
 juga menampilkan dokumen yang pernah diunggah akun demo — hapus lewat aplikasi,
 bukan `DELETE` langsung, agar arsip history dan audit tetap konsisten.
+
+---
+
+## 14. `14_kpi_capaian.sql` — modul Capaian KPI
+
+Satu tabel baru + halaman/menu, digabung satu berkas (beda dari pola 03+04
+terpisah) karena keduanya selalu dijalankan bersama untuk fitur ini.
+
+### `KPI_CAPAIAN_T`
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| `KPI_YEAR` / `TARGET_NAME` | `NUMBER(4)` / `VARCHAR2(100 CHAR)` | PK, FK → `KPI_TARGET_T` |
+| `CAPAIAN_TW1/2/3` | `NUMBER(5,2)` | persentase capaian, `CHECK BETWEEN 0 AND 100` |
+| `DIALOG_TW1/2/3_DATE` | `DATE` | tanggal Pelaksanaan Performance Dialogue |
+| `CREATED_BY`/`CREATED_DATE`/`UPDATED_BY`/`UPDATED_DATE` | | audit baris |
+
+Diisi lewat halaman `/capaian` oleh PIC unit kerja tersebut — **tidak ada
+kolom ACL baru**, izinnya `CAN_UPLOAD` di `KPI_ACL_TARGET_T` yang sudah ada
+(sama dengan izin unggah dokumen). Ditampilkan sebagai tab "Capaian" di
+Dashboard (publik & setelah login).
+
+### Halaman & menu (id 110–111, lanjutan dari 101–107)
+
+| id | `page_url` | Nama |
+|---|---|---|
+| 110 | `/capaian` | Capaian KPI |
+| 111 | `/capaian/form` | Capaian KPI Action (URL virtual, kunci izin) |
+
+`USER` mendapat `READ` di `/capaian` dan `SUBMIT` di `/capaian/form` — batas
+per unit kerja tetap ditegakkan `KpiAccessService.canUpload()`, bukan
+`action_code`. Menu `'106'` (`Capaian KPI`, grup `'101'`) diberikan ke ADMIN,
+SYSADM, dan USER.
 
 ---
 

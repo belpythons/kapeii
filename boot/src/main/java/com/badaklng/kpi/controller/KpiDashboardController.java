@@ -3,6 +3,7 @@ package com.badaklng.kpi.controller;
 import com.badaklng.kpi.config.KpiProps;
 import com.badaklng.kpi.model.KpiTargetNode;
 import com.badaklng.kpi.repository.KpiDao;
+import com.badaklng.kpi.service.KpiCapaianService;
 import com.badaklng.kpi.service.KpiDocCacheService;
 import com.badaklng.kpi.service.KpiGridHtmlRenderer;
 import com.badaklng.kpi.service.KpiTargetTreeService;
@@ -46,16 +47,18 @@ public class KpiDashboardController {
     private final KpiTargetTreeService treeService;
     private final KpiDocCacheService docCache;
     private final KpiGridHtmlRenderer renderer;
+    private final KpiCapaianService capaianService;
     private final PageAccessGuard guard;
 
     public KpiDashboardController(KpiDao dao, KpiProps props, KpiTargetTreeService treeService,
                                   KpiDocCacheService docCache, KpiGridHtmlRenderer renderer,
-                                  PageAccessGuard guard) {
+                                  KpiCapaianService capaianService, PageAccessGuard guard) {
         this.dao = dao;
         this.props = props;
         this.treeService = treeService;
         this.docCache = docCache;
         this.renderer = renderer;
+        this.capaianService = capaianService;
         this.guard = guard;
     }
 
@@ -90,6 +93,11 @@ public class KpiDashboardController {
         model.addAttribute("bodyHtml", bodyHtml);
         model.addAttribute("docCount", countDocs(docIndex));
         model.addAttribute("slotCount", countSlots(tree) * periods.size());
+        // Tab "Capaian": rollup PUBLIK seluruh unit kerja aktif (bukan
+        // di-scope ke user), sama seperti grid dokumen di atas juga
+        // menampilkan seluruh unit kerja ke siapa saja yang membuka halaman
+        // ini. Lihat KpiCapaianService.listForDashboard.
+        model.addAttribute("capaianRows", capaianService.listForDashboard(year));
         // Sudah login: shell platform (sidebar sesuai role + navbar KPI, lihat
         // layout/kpi-base). Anonymous: halaman standalone tanpa sidebar sama
         // sekali. Isi grid-nya sendiri sama persis, lihat

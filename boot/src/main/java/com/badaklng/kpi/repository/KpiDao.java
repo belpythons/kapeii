@@ -1,5 +1,6 @@
 package com.badaklng.kpi.repository;
 
+import com.badaklng.kpi.model.KpiCapaian;
 import com.badaklng.kpi.model.KpiDoc;
 import com.badaklng.kpi.model.KpiTarget;
 import org.slf4j.Logger;
@@ -9,6 +10,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.sql.Blob;
+import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
@@ -345,6 +347,82 @@ public class KpiDao {
     }
 
 
+
+    // ── KPI_CAPAIAN ──────────────────────────────────────────────────────────
+
+    /**
+     * list_capaian(): satu baris KPI_CAPAIAN_T per unit kerja untuk satu
+     * tahun. Fail-open ([] kosong) mengikuti gaya listTargets/aclTargets di
+     * atas -- tab Capaian di landing page publik tidak boleh 500 hanya karena
+     * satu query gagal.
+     */
+    public List<KpiCapaian> listCapaian(int year) {
+        try {
+            return jdbc.query("SELECT KPI_YEAR, TARGET_NAME, CAPAIAN_TW1, CAPAIAN_TW2, CAPAIAN_TW3, "
+                            + "DIALOG_TW1_DATE, DIALOG_TW2_DATE, DIALOG_TW3_DATE, "
+                            + "CREATED_BY, CREATED_DATE, UPDATED_BY, UPDATED_DATE "
+                            + "FROM KPI_CAPAIAN_T WHERE KPI_YEAR = ?",
+                    new Object[]{year},
+                    (rs, i) -> {
+                        KpiCapaian c = new KpiCapaian();
+                        c.setKpiYear(rs.getInt("KPI_YEAR"));
+                        c.setTargetName(rs.getString("TARGET_NAME"));
+                        c.setCapaianTw1(rs.getBigDecimal("CAPAIAN_TW1"));
+                        c.setCapaianTw2(rs.getBigDecimal("CAPAIAN_TW2"));
+                        c.setCapaianTw3(rs.getBigDecimal("CAPAIAN_TW3"));
+                        c.setDialogTw1Date(dateOnly(rs.getDate("DIALOG_TW1_DATE")));
+                        c.setDialogTw2Date(dateOnly(rs.getDate("DIALOG_TW2_DATE")));
+                        c.setDialogTw3Date(dateOnly(rs.getDate("DIALOG_TW3_DATE")));
+                        c.setCreatedBy(rs.getString("CREATED_BY"));
+                        c.setCreatedDate(iso(rs.getTimestamp("CREATED_DATE")));
+                        c.setUpdatedBy(rs.getString("UPDATED_BY"));
+                        c.setUpdatedDate(iso(rs.getTimestamp("UPDATED_DATE")));
+                        return c;
+                    });
+        } catch (Exception e) {
+            log.warn("[kpi-db] list_capaian error", e);
+            return new ArrayList<>();
+        }
+    }
+
+    /**
+     * upsert_capaian(): UPDATE dulu, INSERT bila belum ada baris -- pola sama
+     * dengan KpiPicRequestService.grantAllYears, tanpa transaksi/history:
+     * Capaian tidak menyimpan blob atau versi lama, jadi tidak butuh mesin
+     * transaksi KpiDocService. c.updatedBy/createdBy sudah diisi pemanggil
+     * (KpiCapaianService) sebelum masuk sini. Melempar exception ke pemanggil
+     * bila gagal -- kegagalan simpan harus terlihat oleh user, bukan diam-diam
+     * hilang.
+     */
+    public void upsertCapaian(KpiCapaian c) {
+        int updated = jdbc.update(
+                "UPDATE KPI_CAPAIAN_T SET CAPAIAN_TW1 = ?, CAPAIAN_TW2 = ?, CAPAIAN_TW3 = ?, "
+                        + "DIALOG_TW1_DATE = ?, DIALOG_TW2_DATE = ?, DIALOG_TW3_DATE = ?, "
+                        + "UPDATED_BY = ?, UPDATED_DATE = SYSDATE "
+                        + "WHERE KPI_YEAR = ? AND TARGET_NAME = ?",
+                c.getCapaianTw1(), c.getCapaianTw2(), c.getCapaianTw3(),
+                toSqlDate(c.getDialogTw1Date()), toSqlDate(c.getDialogTw2Date()), toSqlDate(c.getDialogTw3Date()),
+                c.getUpdatedBy(), c.getKpiYear(), c.getTargetName());
+        if (updated == 0) {
+            jdbc.update(
+                    "INSERT INTO KPI_CAPAIAN_T (KPI_YEAR, TARGET_NAME, CAPAIAN_TW1, CAPAIAN_TW2, CAPAIAN_TW3, "
+                            + "DIALOG_TW1_DATE, DIALOG_TW2_DATE, DIALOG_TW3_DATE, "
+                            + "CREATED_BY, CREATED_DATE, UPDATED_BY, UPDATED_DATE) "
+                            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE, ?, SYSDATE)",
+                    c.getKpiYear(), c.getTargetName(), c.getCapaianTw1(), c.getCapaianTw2(), c.getCapaianTw3(),
+                    toSqlDate(c.getDialogTw1Date()), toSqlDate(c.getDialogTw2Date()), toSqlDate(c.getDialogTw3Date()),
+                    c.getUpdatedBy(), c.getUpdatedBy());
+        }
+    }
+
+    /** DATE (bukan TIMESTAMP) kolom Capaian -- java.sql.Date.toString() sudah yyyy-MM-dd. */
+    private static String dateOnly(Date d) {
+        return d == null ? null : d.toString();
+    }
+
+    private static Date toSqlDate(String isoDate) {
+        return isoDate == null || isoDate.isEmpty() ? null : Date.valueOf(isoDate);
+    }
 
     /**
      * Roster PIC aktif untuk satu tahun: satu baris per (username, target).
