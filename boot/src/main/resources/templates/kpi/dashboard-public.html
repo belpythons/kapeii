@@ -91,6 +91,15 @@
         // alfabetis oleh DataTables.
         $(document).ready(function () {
             $('#capaianTable').DataTable({ pageLength: 25, dom: 'rtip', order: [] });
+
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('tab') === 'capaian' || window.location.hash === '#tabCapaian') {
+                var tabBtn = document.querySelector('button[data-bs-target="#tabCapaian"]');
+                if (tabBtn) {
+                    var tab = bootstrap.Tab.getOrCreateInstance(tabBtn);
+                    tab.show();
+                }
+            }
         });
     </script>
 </body>
