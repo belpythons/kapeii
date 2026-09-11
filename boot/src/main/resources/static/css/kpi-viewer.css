@@ -300,7 +300,9 @@ body.kpi-viewer-drawer-open #page-content-wrapper {
     display: none;
 }
 
-body.sidebar-collapsed .kpi-viewer.is-standalone .kpi-viewer-panel {
+body.sidebar-collapsed .kpi-viewer.is-standalone .kpi-viewer-panel,
+body.kpi-public .kpi-viewer.is-standalone .kpi-viewer-panel,
+body:not(.kpi-app-shell) .kpi-viewer.is-standalone .kpi-viewer-panel {
     left: 0;
 }
 

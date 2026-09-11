@@ -249,7 +249,7 @@ public class KpiCapaianService {
     /** "DIVISI › Department › Section" -- dipakai DashboardRow (breadcrumb department
      *  di rollup tab Capaian) dan Row (halaman /capaian), sama seperti
      *  KpiUploadController.Row.getPath(). */
-    private static String pathOf(KpiTarget target) {
+    static String pathOf(KpiTarget target) {
         StringBuilder sb = new StringBuilder();
         String last = null;
         for (String part : new String[]{target.getDivision(), target.getParentTarget(), target.getTargetName()}) {

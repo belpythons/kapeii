@@ -108,13 +108,13 @@ Ada dua wadah, MODAL dan DRAWER, tapi hanya satu subtree DOM: kelas
         var narrow = mode() === 'drawer' && el.root.dataset.standalone === undefined;
         frame.src += narrow ? '#zoom=page-width' : '#zoom=auto';
 
-        // Kalau viewer tidak pernah selesai memuat, tanpa ini pengguna hanya
-        // melihat panel kosong tanpa penjelasan dan tanpa jalan keluar.
         clearTimeout(frameTimer);
-        frame.addEventListener('load', function () { clearTimeout(frameTimer); });
+        var clearTimer = function () { clearTimeout(frameTimer); };
+        frame.addEventListener('load', clearTimer);
+        document.addEventListener('webviewerloaded', clearTimer, { once: true });
         frameTimer = setTimeout(function () {
             showFallback(slot);
-        }, FRAME_TIMEOUT_MS);
+        }, 15000);
 
         setBody('');
         el.body.appendChild(frame);
@@ -300,7 +300,54 @@ Ada dua wadah, MODAL dan DRAWER, tapi hanya satu subtree DOM: kelas
         }
     }
 
+    function initElements() {
+        if (el.root) return el.root;
+        el.root = document.getElementById('kpiViewer');
+        if (!el.root) return null;
+
+        pdfBase = el.root.getAttribute('data-pdfjs-base') || '';
+        el.panel = el.root.querySelector('.kpi-viewer-panel');
+        el.body = el.root.querySelector('.kpi-viewer-body');
+        el.title = el.root.querySelector('.kpi-viewer-title');
+        el.subtitle = el.root.querySelector('.kpi-viewer-subtitle');
+        el.dots = el.root.querySelector('.kpi-viewer-dots');
+        el.prev = el.root.querySelector('[data-viewer="prev"]');
+        el.next = el.root.querySelector('[data-viewer="next"]');
+        el.modeBtn = el.root.querySelector('[data-viewer="mode"]');
+        el.download = el.root.querySelector('[data-viewer="download"]');
+        el.grip = el.root.querySelector('.kpi-viewer-grip');
+        el.widthBtn = el.root.querySelector('[data-viewer="width"]');
+        el.standalone = el.root.querySelector('[data-viewer="standalone"]');
+
+        if (el.prev) el.prev.addEventListener('click', function () { goTo(findNeighbour(-1)); });
+        if (el.next) el.next.addEventListener('click', function () { goTo(findNeighbour(1)); });
+        if (el.modeBtn) {
+            el.modeBtn.addEventListener('click', function () {
+                localStorage.setItem(MODE_KEY, mode() === 'drawer' ? 'modal' : 'drawer');
+                applyMode();
+                if (cursor >= 0) load(slots[cursor]);
+            });
+        }
+
+        if (el.widthBtn) {
+            el.widthBtn.addEventListener('click', function () {
+                var next = MODAL_STEPS[(MODAL_STEPS.indexOf(modalWidth()) + 1) % MODAL_STEPS.length];
+                localStorage.setItem(MODAL_KEY, next);
+                applyModalWidth();
+            });
+        }
+        var closeBtn = el.root.querySelector('[data-viewer="close"]');
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        var backdrop = el.root.querySelector('.kpi-viewer-backdrop');
+        if (backdrop) backdrop.addEventListener('click', close);
+
+        initResize();
+        applyMode();
+        return el.root;
+    }
+
     function open(pill) {
+        if (!initElements()) return;
         slots = collectSlots(pill);
         var wanted = parseInt(pill.getAttribute('data-period-index'), 10) || 0;
         cursor = 0;
@@ -314,7 +361,7 @@ Ada dua wadah, MODAL dan DRAWER, tapi hanya satu subtree DOM: kelas
 
     function close() {
         clearTimeout(frameTimer);
-        el.root.hidden = true;
+        if (el.root) el.root.hidden = true;
         document.body.classList.remove('kpi-viewer-drawer-open');
         setBody('');            // lepas iframe sebelum blob-nya dicabut
         releaseObjectUrl();
@@ -325,6 +372,7 @@ Ada dua wadah, MODAL dan DRAWER, tapi hanya satu subtree DOM: kelas
     // ── tarik lebar drawer ──────────────────────────────────────────────────
 
     function initResize() {
+        if (!el.grip) return;
         var dragging = false;
         el.grip.addEventListener('mousedown', function (e) {
             if (mode() !== 'drawer') return;
@@ -352,46 +400,7 @@ Ada dua wadah, MODAL dan DRAWER, tapi hanya satu subtree DOM: kelas
     // ── pasang ──────────────────────────────────────────────────────────────
 
     document.addEventListener('DOMContentLoaded', function () {
-        el.root = document.getElementById('kpiViewer');
-        if (!el.root) return;              // halaman tanpa viewer
-
-        pdfBase = el.root.getAttribute('data-pdfjs-base') || '';
-        el.panel = el.root.querySelector('.kpi-viewer-panel');
-        el.body = el.root.querySelector('.kpi-viewer-body');
-        el.title = el.root.querySelector('.kpi-viewer-title');
-        el.subtitle = el.root.querySelector('.kpi-viewer-subtitle');
-        el.dots = el.root.querySelector('.kpi-viewer-dots');
-        el.prev = el.root.querySelector('[data-viewer="prev"]');
-        el.next = el.root.querySelector('[data-viewer="next"]');
-        el.modeBtn = el.root.querySelector('[data-viewer="mode"]');
-        el.download = el.root.querySelector('[data-viewer="download"]');
-        el.grip = el.root.querySelector('.kpi-viewer-grip');
-        el.widthBtn = el.root.querySelector('[data-viewer="width"]');
-        el.standalone = el.root.querySelector('[data-viewer="standalone"]');
-
-        el.prev.addEventListener('click', function () { goTo(findNeighbour(-1)); });
-        el.next.addEventListener('click', function () { goTo(findNeighbour(1)); });
-        el.modeBtn.addEventListener('click', function () {
-            localStorage.setItem(MODE_KEY, mode() === 'drawer' ? 'modal' : 'drawer');
-            applyMode();
-            // Skala awal berbeda per wadah, jadi dokumen dimuat ulang.
-            if (cursor >= 0) load(slots[cursor]);
-        });
-
-        if (el.widthBtn) {
-            el.widthBtn.addEventListener('click', function () {
-                var next = MODAL_STEPS[(MODAL_STEPS.indexOf(modalWidth()) + 1) % MODAL_STEPS.length];
-                localStorage.setItem(MODAL_KEY, next);
-                applyModalWidth();
-            });
-        }
-        el.root.querySelector('[data-viewer="close"]')
-            .addEventListener('click', close);
-        el.root.querySelector('.kpi-viewer-backdrop')
-            .addEventListener('click', close);
-
-        initResize();
-        applyMode();
+        initElements();
     });
 
     // Delegasi: pill dirender server (grid) maupun template (upload) sama-sama
