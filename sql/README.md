@@ -29,9 +29,16 @@ lama di `http://10.10.1.187:8117/kpi`.
 | 3 | `03_kpi_pic_request.sql` | DDL, idempoten | ya |
 | 4 | `04_kpi_pages_menu.sql` | DML, idempoten | ya |
 | 5 | `05_demo_user.sql` | DML, idempoten | opsional, akun demo |
+| 5 | `05_kpi_admin_pic.sql` | DML, idempoten | ya, modul PIC Management |
+| 6 | `06_kpi_year_rollover_schedule.sql` | DML, idempoten | ya, jadwal rollover tahun |
 | 14 | `14_kpi_capaian.sql` | DDL+DML, idempoten | ya, modul Capaian KPI |
 | 9 | `90_check_pic_idempotent.sql` | read-only | opsional, verifikasi |
 | 91 | `91_drop_demo_user.sql` | DML | cabut akun demo sebelum produksi |
+
+Ke `kpi@ELLDEV` (production), `05_kpi_admin_pic.sql`, `06_kpi_year_rollover_schedule.sql`,
+dan `14_kpi_capaian.sql` belum ikut tersalin lewat `SyncElldev.java` (dibuat setelah sync
+terakhir) — lihat `15_deploy_elldev_gap.sql` di bagian berikutnya untuk menjalankan
+ketiganya sekali jalan.
 
 Semua sudah dijalankan pada **3 September 2026** terhadap `BADAK_UTIL@XE`.
 
@@ -123,6 +130,20 @@ muncul sebagai **grid kosong tanpa error apa pun**.
 
 Sumber sudah memuat hasilnya — halaman 101–107, menu `'101'`–`'104'`, tabel
 `KPI_PIC_REQUEST_T`/`_D_T`, dan akun demo — jadi semuanya ikut tersalin.
+
+### Melengkapi `kpi@ELLDEV` (production) ke keadaan terbaru repo
+
+`05_kpi_admin_pic.sql`, `06_kpi_year_rollover_schedule.sql`, dan `14_kpi_capaian.sql`
+dibuat **setelah** sinkronisasi terakhir (3 Sep 2026), jadi belum ikut tersalin.
+`15_deploy_elldev_gap.sql` menjalankan ketiganya sekali jalan lewat `@@`, tanpa
+menduplikasi isinya:
+
+```bash
+sqlplus kpi@//10.10.214.48:1521/ELLDEV @sql/15_deploy_elldev_gap.sql
+```
+
+Kredensial diisi interaktif di prompt SQL*Plus — **jangan** ditulis ke berkas
+mana pun, termasuk skrip ini sendiri. Aman dijalankan berulang.
 
 ### Menyalin schema + data ke `kpi@ELLPRD` (produksi) — DISIAPKAN, BELUM DIJALANKAN
 
@@ -419,7 +440,7 @@ SYSADM, dan USER.
 | Tabel | Kapan | Dampak ke portal 8117 |
 |---|---|---|
 | `KPI_PIC_REQUEST_T` / `_D_T` | user mengajukan, admin memutuskan | nihil — tabel baru |
-| `KPI_ACL_TARGET_T` | **saat approve**, satu baris per tahun per target | **PIC langsung aktif di 8117 juga** — disengaja |
+| `KPI_ACL_TARGET_T` | **saat approve**, satu baris per tahun per target; juga oleh `SCHEDULER` saat rollover tahun (menyalin baris `ACTIVE='Y'` ke tahun baru) | **PIC langsung aktif di 8117 juga** — disengaja |
 | `KPI_ACL_USER_T` | saat approve, bila belum ada | chip "PIC: …" muncul di 8117 |
 | `KPI_DOC_T`, `APP_FILE`, `KPI_DOC_HISTORY_T` | unggah / hapus dokumen | dokumen langsung tampil/hilang di 8117 |
 | `KPI_AUDIT_LOG_T` | setiap UPLOAD / DOWNLOAD / DELETE, termasuk yang DITOLAK | format sama dengan 8117 |
