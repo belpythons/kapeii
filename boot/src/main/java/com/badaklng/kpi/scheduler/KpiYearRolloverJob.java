@@ -11,12 +11,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import java.time.Year;
 
 /**
- * Menyalin struktur department/section ({@code KPI_TARGET_T}) ke tahun
+ * Menyalin struktur department/section ({@code KPI_TARGET_T}) beserta
+ * penanggungan PIC yang masih aktif ({@code KPI_ACL_TARGET_T}) ke tahun
  * kalender berjalan begitu tahun berganti — dengan susunan sama seperti
- * tahun sebelumnya, tapi sepenuhnya kosong: sengaja TIDAK menyalin
- * {@code KPI_ACL_TARGET_T} (penanggungan PIC) maupun {@code KPI_DOC_T}
- * (dokumen). Penanggungan tahun baru diisi ulang lewat modul admin
- * "PIC Management" ({@link com.badaklng.kpi.service.KpiAdminPicService}).
+ * tahun sebelumnya. Sengaja TIDAK menyalin {@code KPI_DOC_T} (dokumen):
+ * dokumen memang bukti per tahun, bukan sesuatu yang "dilanjutkan". PIC yang
+ * ingin dicabut/diganti di tahun baru tetap bisa diubah lewat modul admin
+ * "PIC Management" ({@link com.badaklng.kpi.service.KpiAdminPicService})
+ * seperti biasa.
  *
  * <p>Cron dijadwalkan harian (lihat {@code sql/06_kpi_year_rollover_schedule.sql}),
  * bukan cuma sekali setahun, supaya kalau server mati tepat pergantian tahun,
@@ -63,5 +65,15 @@ public class KpiYearRolloverJob implements Job {
 
         log.info("KpiYearRolloverJob: menyalin {} baris struktur department/section dari tahun {} ke {}",
                 copied, sourceYear, currentYear);
+
+        int aclCopied = jdbc.update(
+                "INSERT INTO KPI_ACL_TARGET_T (USERNAME, KPI_YEAR, TARGET_NAME, CAN_UPLOAD, CAN_DELETE, "
+                        + "ACTIVE, CREATED_BY, CREATED_DATE) "
+                        + "SELECT USERNAME, ?, TARGET_NAME, CAN_UPLOAD, CAN_DELETE, ACTIVE, 'SCHEDULER', SYSDATE "
+                        + "FROM KPI_ACL_TARGET_T WHERE KPI_YEAR = ? AND ACTIVE = 'Y'",
+                currentYear, sourceYear);
+
+        log.info("KpiYearRolloverJob: menyalin {} penanggungan PIC aktif dari tahun {} ke {}",
+                aclCopied, sourceYear, currentYear);
     }
 }

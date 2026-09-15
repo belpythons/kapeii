@@ -65,3 +65,13 @@ SELECT USERNAME, COUNT(*) AS pending
  WHERE STATUS = 'PENDING'
  GROUP BY USERNAME
 HAVING COUNT(*) > 1;
+
+-- 6. Penanggungan PIC hasil rollover tahun (KpiYearRolloverJob, CREATED_BY
+--    'SCHEDULER') harus selalu punya pasangan target di KPI_TARGET_T pada
+--    tahun yang sama -- FK KPI_ACL_TGT_FK_TARGET menegakkannya, query ini
+--    menangkap keadaan aneh bila FK pernah di-disable. Harus: 0 baris.
+SELECT a.USERNAME, a.KPI_YEAR, a.TARGET_NAME
+  FROM KPI_ACL_TARGET_T a
+ WHERE a.CREATED_BY = 'SCHEDULER'
+   AND NOT EXISTS (SELECT 1 FROM KPI_TARGET_T t
+                    WHERE t.KPI_YEAR = a.KPI_YEAR AND t.TARGET_NAME = a.TARGET_NAME);

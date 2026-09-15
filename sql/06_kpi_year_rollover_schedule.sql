@@ -2,9 +2,10 @@
 -- 06_kpi_year_rollover_schedule.sql — jadwal Quartz untuk KpiYearRolloverJob.
 --
 -- Menyalakan job yang menyalin struktur department/section (KPI_TARGET_T)
--- ke tahun kalender berjalan begitu tahun berganti, dengan susunan sama
--- seperti tahun sebelumnya tapi sepenuhnya kosong (tanpa penanggungan PIC
--- maupun dokumen). Lihat KpiYearRolloverJob dan KpiNativeJobRegistration.
+-- beserta penanggungan PIC yang masih aktif (KPI_ACL_TARGET_T) ke tahun
+-- kalender berjalan begitu tahun berganti, dengan susunan sama seperti
+-- tahun sebelumnya (tanpa dokumen -- itu tetap per tahun). Lihat
+-- KpiYearRolloverJob dan KpiNativeJobRegistration.
 --
 -- Cron harian (01:00), bukan cuma sekali setahun -- kalau server mati tepat
 -- 1 Januari, job tetap menyusul di hari berikutnya; aman karena idempoten
