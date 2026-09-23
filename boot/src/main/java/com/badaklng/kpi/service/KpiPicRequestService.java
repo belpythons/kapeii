@@ -37,10 +37,9 @@ public class KpiPicRequestService {
     // ── user ─────────────────────────────────────────────────────────────────
 
     /**
-     * Department/section yang boleh dipilih di halaman request: hanya level SUB
-     * (department) dan SECTION. Level MAIN adalah direktorat — bukan sesuatu
-     * yang di-PIC-kan per orang. Diambil dari tahun terbaru karena pengajuan
-     * berlaku untuk semua tahun.
+     * Unit kerja (Direktorat/MAIN, Department/SUB, dan SECTION) yang boleh
+     * dipilih di halaman request dan manajemen PIC. Diambil dari tahun terbaru
+     * karena pengajuan dan penanggungan berlaku untuk semua tahun.
      */
     public List<KpiTarget> selectableTargets() {
         List<Integer> years = dao.listYears();
@@ -52,7 +51,7 @@ public class KpiPicRequestService {
             if (!"Y".equals(t.getActive())) {
                 continue;
             }
-            if ("SUB".equals(t.getRowLevel()) || "SECTION".equals(t.getRowLevel())) {
+            if ("MAIN".equals(t.getRowLevel()) || "SUB".equals(t.getRowLevel()) || "SECTION".equals(t.getRowLevel())) {
                 out.add(t);
             }
         }

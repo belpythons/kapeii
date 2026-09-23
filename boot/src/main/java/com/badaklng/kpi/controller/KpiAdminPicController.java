@@ -151,10 +151,26 @@ public class KpiAdminPicController {
         List<KpiTarget> targets = picRequests.selectableTargets();
 
         for (KpiTarget t : targets) {
+            if (!"MAIN".equals(t.getRowLevel())) {
+                continue;
+            }
+            String div = t.getDivision() == null || t.getDivision().trim().isEmpty()
+                    ? t.getTargetName()
+                    : t.getDivision();
+            Group g = byDivision.get(div);
+            if (g == null) {
+                g = new Group(div);
+                byDivision.put(div, g);
+            }
+            g.departments.add(new Department(t));
+        }
+        for (KpiTarget t : targets) {
             if (!"SUB".equals(t.getRowLevel())) {
                 continue;
             }
-            String div = t.getDivision() == null ? "LAINNYA" : t.getDivision();
+            String div = t.getDivision() == null || t.getDivision().trim().isEmpty()
+                    ? (t.getParentTarget() != null ? t.getParentTarget() : "LAINNYA")
+                    : t.getDivision();
             Group g = byDivision.get(div);
             if (g == null) {
                 g = new Group(div);
@@ -178,7 +194,7 @@ public class KpiAdminPicController {
                 if (placed) break;
             }
             if (!placed) {
-                String div = t.getDivision() == null ? "LAINNYA" : t.getDivision();
+                String div = t.getDivision() == null || t.getDivision().trim().isEmpty() ? "LAINNYA" : t.getDivision();
                 Group g = byDivision.get(div);
                 if (g == null) {
                     g = new Group(div);
@@ -186,6 +202,18 @@ public class KpiAdminPicController {
                 }
                 g.departments.add(new Department(t));
             }
+        }
+        for (KpiTarget t : targets) {
+            if ("MAIN".equals(t.getRowLevel()) || "SUB".equals(t.getRowLevel()) || "SECTION".equals(t.getRowLevel())) {
+                continue;
+            }
+            String div = t.getDivision() == null || t.getDivision().trim().isEmpty() ? "LAINNYA" : t.getDivision();
+            Group g = byDivision.get(div);
+            if (g == null) {
+                g = new Group(div);
+                byDivision.put(div, g);
+            }
+            g.departments.add(new Department(t));
         }
         return new ArrayList<Group>(byDivision.values());
     }
