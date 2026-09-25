@@ -34,6 +34,9 @@
             <span th:if="${isAdmin}" class="badge bg-secondary ms-1">akses administrator</span>
         </div>
         <div class="d-flex align-items-center gap-2">
+            <a th:href="@{/pic-request}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-person-plus me-1"></i>Request PIC
+            </a>
             <label class="fw-semibold small mb-0" for="kpiYear">Tahun</label>
             <select id="kpiYear" class="form-select form-select-sm w-auto"
                     onchange="location.search = '?year=' + this.value">
@@ -45,7 +48,7 @@
 
     <!-- ============ Keadaan 1: punya penanggungan ============
          Satu tabel, kolom persis urutan pada "modul capaian kpi.jpeg": Fungsi,
-         lalu Capaian/Pelaksanaan PD berpasangan per TW, ditutup status
+         lalu Capaian/Pelaksanaan PD berpasangan per TW (TW I - IV), ditutup status
          Update Date/Update By (siapa & kapan terakhir mengisi). -->
     <div th:if="${!rows.isEmpty()}" class="kpi-capaian-wrap">
       <div class="table-responsive">
@@ -56,11 +59,14 @@
                 <th colspan="2">TW - I</th>
                 <th colspan="2">TW - II</th>
                 <th colspan="2">TW - III</th>
+                <th colspan="2">TW - IV</th>
                 <th rowspan="2">Update Date</th>
                 <th rowspan="2">Update By</th>
                 <th rowspan="2">Aksi</th>
             </tr>
             <tr>
+                <th>Capaian</th>
+                <th>Pelaksanaan PD</th>
                 <th>Capaian</th>
                 <th>Pelaksanaan PD</th>
                 <th>Capaian</th>
@@ -100,6 +106,15 @@
                 <td>
                     <input type="date" lang="en-US" class="form-control form-control-sm cap-dialog3"
                            th:value="${row.dialogTw3Date}"/>
+                </td>
+                <td>
+                    <input type="text" inputmode="decimal"
+                           class="form-control form-control-sm kpi-percent-input cap-tw4"
+                           th:value="${row.capaianTw4Text}"/>
+                </td>
+                <td>
+                    <input type="date" lang="en-US" class="form-control form-control-sm cap-dialog4"
+                           th:value="${row.dialogTw4Date}"/>
                 </td>
                 <td th:text="${row.updatedDateText}">-</td>
                 <td th:text="${row.updatedByText}">-</td>
@@ -161,9 +176,11 @@
         <input type="hidden" name="capaian_tw1" id="capTw1"/>
         <input type="hidden" name="capaian_tw2" id="capTw2"/>
         <input type="hidden" name="capaian_tw3" id="capTw3"/>
+        <input type="hidden" name="capaian_tw4" id="capTw4"/>
         <input type="hidden" name="dialog_tw1_date" id="capDialog1"/>
         <input type="hidden" name="dialog_tw2_date" id="capDialog2"/>
         <input type="hidden" name="dialog_tw3_date" id="capDialog3"/>
+        <input type="hidden" name="dialog_tw4_date" id="capDialog4"/>
     </form>
 
     <!-- ============ Pop-up penolakan pengajuan ============
@@ -202,14 +219,23 @@
         // dokumen di upload.html/dashboard.html.
         function kpiSaveCapaian(btn) {
             var row = btn.closest('tr');
+            var target = row.getAttribute('data-target');
+            if (target) {
+                sessionStorage.setItem('kpi_last_capaian_target', target);
+                var wrapper = document.getElementById('page-content-wrapper');
+                var scrollY = wrapper && wrapper.scrollTop ? wrapper.scrollTop : window.scrollY;
+                sessionStorage.setItem('kpi_last_capaian_scroll_y', String(scrollY));
+            }
             KpiUi.submitWith('capaianForm', {
-                capTargetName: row.getAttribute('data-target'),
+                capTargetName: target,
                 capTw1: row.querySelector('.cap-tw1').value,
                 capDialog1: row.querySelector('.cap-dialog1').value,
                 capTw2: row.querySelector('.cap-tw2').value,
                 capDialog2: row.querySelector('.cap-dialog2').value,
                 capTw3: row.querySelector('.cap-tw3').value,
-                capDialog3: row.querySelector('.cap-dialog3').value
+                capDialog3: row.querySelector('.cap-dialog3').value,
+                capTw4: row.querySelector('.cap-tw4').value,
+                capDialog4: row.querySelector('.cap-dialog4').value
             });
         }
 
@@ -217,6 +243,44 @@
         // mem-post /pic-request/ack di latar belakang saat modal ditutup
         // (ikon X atau timer) supaya NOTIFIED='Y' dan tidak muncul lagi.
         document.addEventListener('DOMContentLoaded', function () {
+            // Pulihkan posisi scroll setelah simpan Capaian
+            var lastTarget = sessionStorage.getItem('kpi_last_capaian_target');
+            var lastScrollY = sessionStorage.getItem('kpi_last_capaian_scroll_y');
+            if (lastTarget || lastScrollY) {
+                if ('scrollRestoration' in history) {
+                    history.scrollRestoration = 'manual';
+                }
+                function applyScroll() {
+                    var row = lastTarget ? document.querySelector('tr[data-target="' + CSS.escape(lastTarget) + '"]') : null;
+                    if (row) {
+                        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        var wrapper = document.getElementById('page-content-wrapper');
+                        if (wrapper && wrapper.scrollHeight > wrapper.clientHeight) {
+                            var rowRect = row.getBoundingClientRect();
+                            var wrapperRect = wrapper.getBoundingClientRect();
+                            var targetTop = wrapper.scrollTop + (rowRect.top - wrapperRect.top) - (wrapper.clientHeight / 3);
+                            wrapper.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                        }
+                        row.classList.add('table-info');
+                        setTimeout(function () {
+                            row.classList.remove('table-info');
+                        }, 3500);
+                    } else if (lastScrollY) {
+                        var y = parseInt(lastScrollY, 10);
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                        var wrapper = document.getElementById('page-content-wrapper');
+                        if (wrapper) wrapper.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                }
+                applyScroll();
+                setTimeout(applyScroll, 100);
+                setTimeout(applyScroll, 300);
+                setTimeout(function () {
+                    sessionStorage.removeItem('kpi_last_capaian_target');
+                    sessionStorage.removeItem('kpi_last_capaian_scroll_y');
+                }, 1200);
+            }
+
             var el = document.getElementById('rejectionModal');
             if (!el) return;
             var form = el.querySelector('form');

@@ -83,10 +83,17 @@
 
         var wrap = btn.closest('.kpi-pill-wrap');
         var pill = wrap ? wrap.querySelector('.kpi-pill') : null;
+        var targetName = (pill && pill.getAttribute('data-target-name')) || '';
         confirm({
             title: 'Hapus dokumen?',
             text: (pill && pill.getAttribute('title')) || 'dokumen ini',
             onConfirm: function () {
+                if (targetName) {
+                    sessionStorage.setItem('kpi_last_upload_target', targetName);
+                    var wrapper = document.getElementById('page-content-wrapper');
+                    var scrollY = wrapper && wrapper.scrollTop ? wrapper.scrollTop : window.scrollY;
+                    sessionStorage.setItem('kpi_last_scroll_y', String(scrollY));
+                }
                 submitWith('deleteForm', { delDocId: btn.getAttribute('data-doc-id') });
             }
         });
@@ -112,15 +119,18 @@
     });
 
     // ── Input persen Capaian ────────────────────────────────────────────────
-    // "85" -> "85%" saat blur; "85%" dibiarkan apa adanya -- tidak pernah
-    // menghasilkan "85%%". Parsing sesungguhnya (strip %, terima koma
-    // desimal, tolak di luar 0-100) tetap di server, lihat
-    // KpiCapaianService.parsePercent -- ini murni kenyamanan mengetik.
+    // "85" -> "85.00%", "105.5" -> "105.50%" saat blur jika angka valid.
     document.addEventListener('blur', function (e) {
         if (!e.target.classList || !e.target.classList.contains('kpi-percent-input')) return;
-        var v = e.target.value.trim();
-        if (v === '' || v.endsWith('%')) return;
-        e.target.value = v + '%';
+        var raw = e.target.value.trim();
+        if (raw === '') return;
+        var clean = raw.endsWith('%') ? raw.slice(0, -1).trim() : raw;
+        var num = parseFloat(clean.replace(',', '.'));
+        if (!isNaN(num) && num >= 0) {
+            e.target.value = num.toFixed(2) + '%';
+        } else if (!raw.endsWith('%')) {
+            e.target.value = raw + '%';
+        }
     }, true);
 
     window.KpiUi = { confirm: confirm, submitWith: submitWith };

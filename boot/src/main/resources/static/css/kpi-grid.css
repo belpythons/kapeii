@@ -516,3 +516,22 @@ body.kpi-app-shell .kpi-app-navbar img.rounded-circle{
 body.kpi-app-shell #page-content-wrapper{
   top:calc(var(--kpi-masthead-h, 90px) + var(--kpi-navbar-h, 44px));
 }
+
+/* Highlight animasi lembut setelah upload / kembali ke target */
+.kpi-target-highlight {
+  animation: kpiTargetPulse 2.8s ease-out forwards;
+}
+@keyframes kpiTargetPulse {
+  0% {
+    box-shadow: 0 0 0 4px rgba(14, 124, 140, 0.45), 0 4px 12px rgba(14, 124, 140, 0.2);
+    border-color: #0e7c8c;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(14, 124, 140, 0.25), 0 4px 12px rgba(14, 124, 140, 0.15);
+    border-color: #0e7c8c;
+  }
+  100% {
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    border-color: var(--line, #e2e6ef);
+  }
+}
