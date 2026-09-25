@@ -44,16 +44,18 @@
                 <th>Capaian TW-I</th>
                 <th>Capaian TW-II</th>
                 <th>Capaian TW-III</th>
+                <th>Capaian TW-IV</th>
                 <th>Pelaksanaan PD TW-I</th>
                 <th>Pelaksanaan PD TW-II</th>
                 <th>Pelaksanaan PD TW-III</th>
+                <th>Pelaksanaan PD TW-IV</th>
                 <th th:if="${showAudit}">Update Date</th>
                 <th th:if="${showAudit}">Update By</th>
             </tr>
             </thead>
             <tbody>
             <tr th:if="${capaianRows.isEmpty()}">
-                <td th:attr="colspan=${showAudit} ? 9 : 7" class="text-center text-muted py-4">
+                <td th:attr="colspan=${showAudit} ? 11 : 9" class="text-center text-muted py-4">
                     Belum ada unit kerja untuk tahun ini.
                 </td>
             </tr>
@@ -64,9 +66,11 @@
                 <td th:text="${r.capaianTw1Text}">-</td>
                 <td th:text="${r.capaianTw2Text}">-</td>
                 <td th:text="${r.capaianTw3Text}">-</td>
+                <td th:text="${r.capaianTw4Text}">-</td>
                 <td th:text="${r.dialogTw1Text}">-</td>
                 <td th:text="${r.dialogTw2Text}">-</td>
                 <td th:text="${r.dialogTw3Text}">-</td>
+                <td th:text="${r.dialogTw4Text}">-</td>
                 <td th:if="${showAudit}" th:text="${r.updatedDateText}">-</td>
                 <td th:if="${showAudit}" th:text="${r.updatedByText}">-</td>
             </tr>

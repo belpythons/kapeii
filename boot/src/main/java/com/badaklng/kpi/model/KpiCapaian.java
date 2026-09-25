@@ -10,10 +10,12 @@ public class KpiCapaian {
     private BigDecimal capaianTw1;
     private BigDecimal capaianTw2;
     private BigDecimal capaianTw3;
+    private BigDecimal capaianTw4;
     /** yyyy-MM-dd, atau null bila belum diisi. */
     private String dialogTw1Date;
     private String dialogTw2Date;
     private String dialogTw3Date;
+    private String dialogTw4Date;
     private String createdBy;
     private String createdDate;
     private String updatedBy;
@@ -59,6 +61,14 @@ public class KpiCapaian {
         this.capaianTw3 = capaianTw3;
     }
 
+    public BigDecimal getCapaianTw4() {
+        return capaianTw4;
+    }
+
+    public void setCapaianTw4(BigDecimal capaianTw4) {
+        this.capaianTw4 = capaianTw4;
+    }
+
     public String getDialogTw1Date() {
         return dialogTw1Date;
     }
@@ -81,6 +91,14 @@ public class KpiCapaian {
 
     public void setDialogTw3Date(String dialogTw3Date) {
         this.dialogTw3Date = dialogTw3Date;
+    }
+
+    public String getDialogTw4Date() {
+        return dialogTw4Date;
+    }
+
+    public void setDialogTw4Date(String dialogTw4Date) {
+        this.dialogTw4Date = dialogTw4Date;
     }
 
     public String getCreatedBy() {

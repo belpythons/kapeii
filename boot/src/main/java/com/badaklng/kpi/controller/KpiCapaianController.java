@@ -93,9 +93,11 @@ public class KpiCapaianController {
                        @RequestParam(value = "capaian_tw1", required = false) String tw1,
                        @RequestParam(value = "capaian_tw2", required = false) String tw2,
                        @RequestParam(value = "capaian_tw3", required = false) String tw3,
+                       @RequestParam(value = "capaian_tw4", required = false) String tw4,
                        @RequestParam(value = "dialog_tw1_date", required = false) String dialogTw1,
                        @RequestParam(value = "dialog_tw2_date", required = false) String dialogTw2,
                        @RequestParam(value = "dialog_tw3_date", required = false) String dialogTw3,
+                       @RequestParam(value = "dialog_tw4_date", required = false) String dialogTw4,
                        HttpServletRequest req, RedirectAttributes ra) {
         guard.requireAction(FORM_URL, "SUBMIT");
 
@@ -114,7 +116,7 @@ public class KpiCapaianController {
         }
 
         try {
-            capaianService.save(year, target, tw1, tw2, tw3, dialogTw1, dialogTw2, dialogTw3, principal);
+            capaianService.save(year, target, tw1, tw2, tw3, tw4, dialogTw1, dialogTw2, dialogTw3, dialogTw4, principal);
         } catch (IllegalArgumentException e) {
             return fail(ra, year, e.getMessage());
         } catch (Exception e) {

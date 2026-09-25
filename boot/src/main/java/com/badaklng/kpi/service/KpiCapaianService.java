@@ -97,22 +97,24 @@ public class KpiCapaianService {
      *
      * @throws IllegalArgumentException nilai persen atau tanggal tidak valid
      */
-    public void save(int year, String targetName, String rawTw1, String rawTw2, String rawTw3,
-                     String dialogTw1, String dialogTw2, String dialogTw3, String actor) {
+    public void save(int year, String targetName, String rawTw1, String rawTw2, String rawTw3, String rawTw4,
+                     String dialogTw1, String dialogTw2, String dialogTw3, String dialogTw4, String actor) {
         KpiCapaian c = new KpiCapaian();
         c.setKpiYear(year);
         c.setTargetName(targetName);
         c.setCapaianTw1(parsePercent(rawTw1));
         c.setCapaianTw2(parsePercent(rawTw2));
         c.setCapaianTw3(parsePercent(rawTw3));
+        c.setCapaianTw4(parsePercent(rawTw4));
         c.setDialogTw1Date(blankToNull(dialogTw1));
         c.setDialogTw2Date(blankToNull(dialogTw2));
         c.setDialogTw3Date(blankToNull(dialogTw3));
+        c.setDialogTw4Date(blankToNull(dialogTw4));
         c.setUpdatedBy(actor);
         dao.upsertCapaian(c);
     }
 
-    /** "85", "85%", "85,5" dan "85.5%" semuanya valid; kosong -> null. */
+    /** "85", "85%", "85,5", "85.50%", "105.5%" semuanya valid; > 100% diizinkan; negatif ditolak; kosong -> null. */
     static BigDecimal parsePercent(String raw) {
         if (raw == null) {
             return null;
@@ -130,10 +132,13 @@ public class KpiCapaianService {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Nilai capaian bukan angka: " + raw);
         }
-        if (v.compareTo(BigDecimal.ZERO) < 0 || v.compareTo(new BigDecimal(100)) > 0) {
-            throw new IllegalArgumentException("Nilai capaian harus di antara 0 dan 100: " + raw);
+        if (v.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Nilai capaian tidak boleh negatif: " + raw);
         }
-        return v;
+        if (v.compareTo(new BigDecimal("999.99")) > 0) {
+            throw new IllegalArgumentException("Nilai capaian maksimal 999.99%: " + raw);
+        }
+        return v.setScale(2, java.math.RoundingMode.HALF_UP);
     }
 
     private static String blankToNull(String s) {
@@ -157,9 +162,11 @@ public class KpiCapaianService {
         private final String capaianTw1Text;
         private final String capaianTw2Text;
         private final String capaianTw3Text;
+        private final String capaianTw4Text;
         private final String dialogTw1Text;
         private final String dialogTw2Text;
         private final String dialogTw3Text;
+        private final String dialogTw4Text;
         private final String updatedByText;
         private final String updatedDateText;
 
@@ -169,15 +176,17 @@ public class KpiCapaianService {
             this.capaianTw1Text = pct(c == null ? null : c.getCapaianTw1());
             this.capaianTw2Text = pct(c == null ? null : c.getCapaianTw2());
             this.capaianTw3Text = pct(c == null ? null : c.getCapaianTw3());
+            this.capaianTw4Text = pct(c == null ? null : c.getCapaianTw4());
             this.dialogTw1Text = dateOrDash(c == null ? null : c.getDialogTw1Date());
             this.dialogTw2Text = dateOrDash(c == null ? null : c.getDialogTw2Date());
             this.dialogTw3Text = dateOrDash(c == null ? null : c.getDialogTw3Date());
+            this.dialogTw4Text = dateOrDash(c == null ? null : c.getDialogTw4Date());
             this.updatedByText = c == null || c.getUpdatedBy() == null ? "-" : c.getUpdatedBy();
             this.updatedDateText = c == null || c.getUpdatedDate() == null ? "-" : c.getUpdatedDate();
         }
 
         private static String pct(BigDecimal v) {
-            return v == null ? "-" : v.stripTrailingZeros().toPlainString() + "%";
+            return v == null ? "-" : v.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString() + "%";
         }
 
         private static String dateOrDash(String iso) {
@@ -189,9 +198,11 @@ public class KpiCapaianService {
         public String getCapaianTw1Text() { return capaianTw1Text; }
         public String getCapaianTw2Text() { return capaianTw2Text; }
         public String getCapaianTw3Text() { return capaianTw3Text; }
+        public String getCapaianTw4Text() { return capaianTw4Text; }
         public String getDialogTw1Text() { return dialogTw1Text; }
         public String getDialogTw2Text() { return dialogTw2Text; }
         public String getDialogTw3Text() { return dialogTw3Text; }
+        public String getDialogTw4Text() { return dialogTw4Text; }
         public String getUpdatedByText() { return updatedByText; }
         public String getUpdatedDateText() { return updatedDateText; }
     }
@@ -202,9 +213,11 @@ public class KpiCapaianService {
         private final String capaianTw1Text;
         private final String capaianTw2Text;
         private final String capaianTw3Text;
+        private final String capaianTw4Text;
         private final String dialogTw1Date;
         private final String dialogTw2Date;
         private final String dialogTw3Date;
+        private final String dialogTw4Date;
         private final String updatedByText;
         private final String updatedDateText;
 
@@ -213,9 +226,11 @@ public class KpiCapaianService {
             this.capaianTw1Text = inputText(c == null ? null : c.getCapaianTw1());
             this.capaianTw2Text = inputText(c == null ? null : c.getCapaianTw2());
             this.capaianTw3Text = inputText(c == null ? null : c.getCapaianTw3());
+            this.capaianTw4Text = inputText(c == null ? null : c.getCapaianTw4());
             this.dialogTw1Date = c == null ? "" : nullToEmpty(c.getDialogTw1Date());
             this.dialogTw2Date = c == null ? "" : nullToEmpty(c.getDialogTw2Date());
             this.dialogTw3Date = c == null ? "" : nullToEmpty(c.getDialogTw3Date());
+            this.dialogTw4Date = c == null ? "" : nullToEmpty(c.getDialogTw4Date());
             // Status "kapan/oleh siapa terakhir diisi" -- visible di halaman
             // pengelolaan ini juga, bukan cuma di rollup Dashboard.
             this.updatedByText = c == null || c.getUpdatedBy() == null ? "-" : c.getUpdatedBy();
@@ -223,7 +238,7 @@ public class KpiCapaianService {
         }
 
         private static String inputText(BigDecimal v) {
-            return v == null ? "" : v.stripTrailingZeros().toPlainString() + "%";
+            return v == null ? "" : v.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString() + "%";
         }
 
         private static String nullToEmpty(String s) {
@@ -234,9 +249,11 @@ public class KpiCapaianService {
         public String getCapaianTw1Text() { return capaianTw1Text; }
         public String getCapaianTw2Text() { return capaianTw2Text; }
         public String getCapaianTw3Text() { return capaianTw3Text; }
+        public String getCapaianTw4Text() { return capaianTw4Text; }
         public String getDialogTw1Date() { return dialogTw1Date; }
         public String getDialogTw2Date() { return dialogTw2Date; }
         public String getDialogTw3Date() { return dialogTw3Date; }
+        public String getDialogTw4Date() { return dialogTw4Date; }
         public String getUpdatedByText() { return updatedByText; }
         public String getUpdatedDateText() { return updatedDateText; }
 
