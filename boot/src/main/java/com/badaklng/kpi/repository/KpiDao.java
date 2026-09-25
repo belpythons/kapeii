@@ -82,10 +82,14 @@ public class KpiDao {
         return b;
     }
 
-    private static Blob mkBlob(java.sql.Connection c, byte[] data) throws java.sql.SQLException {
-        Blob b = c.createBlob();
-        b.setBytes(1, data);
-        return b;
+    private static Timestamp toTimestamp(Object o) {
+        if (o instanceof Timestamp) {
+            return (Timestamp) o;
+        }
+        if (o instanceof java.util.Date) {
+            return new Timestamp(((java.util.Date) o).getTime());
+        }
+        return null;
     }
 
     private static Number number(Object o) {
@@ -358,8 +362,8 @@ public class KpiDao {
      */
     public List<KpiCapaian> listCapaian(int year) {
         try {
-            return jdbc.query("SELECT KPI_YEAR, TARGET_NAME, CAPAIAN_TW1, CAPAIAN_TW2, CAPAIAN_TW3, "
-                            + "DIALOG_TW1_DATE, DIALOG_TW2_DATE, DIALOG_TW3_DATE, "
+            return jdbc.query("SELECT KPI_YEAR, TARGET_NAME, CAPAIAN_TW1, CAPAIAN_TW2, CAPAIAN_TW3, CAPAIAN_TW4, "
+                            + "DIALOG_TW1_DATE, DIALOG_TW2_DATE, DIALOG_TW3_DATE, DIALOG_TW4_DATE, "
                             + "CREATED_BY, CREATED_DATE, UPDATED_BY, UPDATED_DATE "
                             + "FROM KPI_CAPAIAN_T WHERE KPI_YEAR = ?",
                     new Object[]{year},
@@ -370,9 +374,11 @@ public class KpiDao {
                         c.setCapaianTw1(rs.getBigDecimal("CAPAIAN_TW1"));
                         c.setCapaianTw2(rs.getBigDecimal("CAPAIAN_TW2"));
                         c.setCapaianTw3(rs.getBigDecimal("CAPAIAN_TW3"));
+                        c.setCapaianTw4(rs.getBigDecimal("CAPAIAN_TW4"));
                         c.setDialogTw1Date(dateOnly(rs.getDate("DIALOG_TW1_DATE")));
                         c.setDialogTw2Date(dateOnly(rs.getDate("DIALOG_TW2_DATE")));
                         c.setDialogTw3Date(dateOnly(rs.getDate("DIALOG_TW3_DATE")));
+                        c.setDialogTw4Date(dateOnly(rs.getDate("DIALOG_TW4_DATE")));
                         c.setCreatedBy(rs.getString("CREATED_BY"));
                         c.setCreatedDate(iso(rs.getTimestamp("CREATED_DATE")));
                         c.setUpdatedBy(rs.getString("UPDATED_BY"));
@@ -396,21 +402,25 @@ public class KpiDao {
      */
     public void upsertCapaian(KpiCapaian c) {
         int updated = jdbc.update(
-                "UPDATE KPI_CAPAIAN_T SET CAPAIAN_TW1 = ?, CAPAIAN_TW2 = ?, CAPAIAN_TW3 = ?, "
-                        + "DIALOG_TW1_DATE = ?, DIALOG_TW2_DATE = ?, DIALOG_TW3_DATE = ?, "
+                "UPDATE KPI_CAPAIAN_T SET CAPAIAN_TW1 = ?, CAPAIAN_TW2 = ?, CAPAIAN_TW3 = ?, CAPAIAN_TW4 = ?, "
+                        + "DIALOG_TW1_DATE = ?, DIALOG_TW2_DATE = ?, DIALOG_TW3_DATE = ?, DIALOG_TW4_DATE = ?, "
                         + "UPDATED_BY = ?, UPDATED_DATE = SYSDATE "
                         + "WHERE KPI_YEAR = ? AND TARGET_NAME = ?",
-                c.getCapaianTw1(), c.getCapaianTw2(), c.getCapaianTw3(),
-                toSqlDate(c.getDialogTw1Date()), toSqlDate(c.getDialogTw2Date()), toSqlDate(c.getDialogTw3Date()),
+                c.getCapaianTw1(), c.getCapaianTw2(), c.getCapaianTw3(), c.getCapaianTw4(),
+                toSqlDate(c.getDialogTw1Date()), toSqlDate(c.getDialogTw2Date()),
+                toSqlDate(c.getDialogTw3Date()), toSqlDate(c.getDialogTw4Date()),
                 c.getUpdatedBy(), c.getKpiYear(), c.getTargetName());
         if (updated == 0) {
             jdbc.update(
-                    "INSERT INTO KPI_CAPAIAN_T (KPI_YEAR, TARGET_NAME, CAPAIAN_TW1, CAPAIAN_TW2, CAPAIAN_TW3, "
-                            + "DIALOG_TW1_DATE, DIALOG_TW2_DATE, DIALOG_TW3_DATE, "
+                    "INSERT INTO KPI_CAPAIAN_T (KPI_YEAR, TARGET_NAME, "
+                            + "CAPAIAN_TW1, CAPAIAN_TW2, CAPAIAN_TW3, CAPAIAN_TW4, "
+                            + "DIALOG_TW1_DATE, DIALOG_TW2_DATE, DIALOG_TW3_DATE, DIALOG_TW4_DATE, "
                             + "CREATED_BY, CREATED_DATE, UPDATED_BY, UPDATED_DATE) "
-                            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE, ?, SYSDATE)",
-                    c.getKpiYear(), c.getTargetName(), c.getCapaianTw1(), c.getCapaianTw2(), c.getCapaianTw3(),
-                    toSqlDate(c.getDialogTw1Date()), toSqlDate(c.getDialogTw2Date()), toSqlDate(c.getDialogTw3Date()),
+                            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE, ?, SYSDATE)",
+                    c.getKpiYear(), c.getTargetName(),
+                    c.getCapaianTw1(), c.getCapaianTw2(), c.getCapaianTw3(), c.getCapaianTw4(),
+                    toSqlDate(c.getDialogTw1Date()), toSqlDate(c.getDialogTw2Date()),
+                    toSqlDate(c.getDialogTw3Date()), toSqlDate(c.getDialogTw4Date()),
                     c.getUpdatedBy(), c.getUpdatedBy());
         }
     }
@@ -559,14 +569,14 @@ public class KpiDao {
             ps.setLong(i++, number(old.get("DOC_SIZE")).longValue());
             ps.setString(i++, (String) old.get("DOC_SHA256"));
             if (fb != null) {
-                ps.setBlob(i++, mkBlob(con, fb));
+                ps.setBinaryStream(i++, new java.io.ByteArrayInputStream(fb), fb.length);
             } else {
                 ps.setNull(i++, java.sql.Types.BLOB);
             }
             ps.setString(i++, (String) old.get("SOURCE_PATH"));
             ps.setString(i++, (String) old.get("STATUS"));
             ps.setString(i++, (String) old.get("CREATED_BY"));
-            ps.setTimestamp(i++, (Timestamp) old.get("CREATED_DATE"));
+            ps.setTimestamp(i++, toTimestamp(old.get("CREATED_DATE")));
             ps.setString(i++, (String) old.get("UPDATED_BY"));
             return ps;
         });
@@ -580,15 +590,19 @@ public class KpiDao {
                               byte[] data, long size) {
         jdbc.update(con -> {
             java.sql.PreparedStatement ps = con.prepareStatement(
-                    "INSERT INTO APP_FILE (FILE_ID, REF_ID, FILE_NAME, FILE_TYPE, FILE_DATA, FILE_SIZE) "
-                            + "VALUES (?, ?, ?, ?, ?, ?)");
+                    "INSERT INTO APP_FILE (FILE_ID, REF_ID, FILE_NAME, FILE_TYPE, FILE_DATA, FILE_SIZE, CREATED_BY, CREATED_DATE) "
+                            + "VALUES (?, ?, ?, ?, ?, ?, 'SYSTEM', SYSTIMESTAMP)");
             int i = 1;
             ps.setString(i++, fileId);
             ps.setString(i++, refId);
             ps.setString(i++, fileName);
             ps.setString(i++, contentType);
-            ps.setBlob(i++, mkBlob(con, data));
-            ps.setLong(i, size);
+            if (data != null) {
+                ps.setBinaryStream(i++, new java.io.ByteArrayInputStream(data), data.length);
+            } else {
+                ps.setNull(i++, java.sql.Types.BLOB);
+            }
+            ps.setLong(i++, size);
             return ps;
         });
     }
