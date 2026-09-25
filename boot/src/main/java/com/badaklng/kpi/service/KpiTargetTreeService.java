@@ -50,33 +50,65 @@ public class KpiTargetTreeService {
         // LinkedHashMap: preserves DISPLAY_ORDER iteration order from the DAO,
         // which is also the order children get appended to their parent below.
         Map<String, KpiTargetNode> byName = new LinkedHashMap<>();
+        Map<String, KpiTargetNode> byNorm = new LinkedHashMap<>();
         for (KpiTarget t : flat) {
             if (t.getActive() != null && !"Y".equalsIgnoreCase(t.getActive())) {
                 continue; // soft-deactivated row: never rendered
             }
-            byName.put(t.getTargetName(), new KpiTargetNode(t));
+            KpiTargetNode node = new KpiTargetNode(t);
+            byName.put(t.getTargetName(), node);
+            if (t.getTargetName() != null) {
+                byNorm.put(t.getTargetName().trim().toLowerCase(), node);
+            }
         }
 
         List<KpiTargetNode> roots = new ArrayList<>();
+        List<KpiTargetNode> unattached = new ArrayList<>();
+
         for (KpiTargetNode node : byName.values()) {
             String parent = node.getTarget().getParentTarget();
             String level = node.getTarget().getRowLevel();
+            String targetName = node.getTarget().getTargetName();
+
+            // Self-referencing parent dianggap sebagai root
+            if (parent != null && targetName != null && parent.trim().equalsIgnoreCase(targetName.trim())) {
+                parent = null;
+            }
+
             if (parent == null || parent.trim().isEmpty()) {
-                if ("MAIN".equals(level)) {
+                if ("MAIN".equalsIgnoreCase(level)) {
                     roots.add(node);
                 } else {
-                    log.info("[kpi-tree] year {}: skipping orphaned {} row with no parent_target: {}",
-                            year, level, node.getTarget().getTargetName());
+                    unattached.add(node);
                 }
                 continue;
             }
+
             KpiTargetNode parentNode = byName.get(parent);
             if (parentNode == null) {
-                log.info("[kpi-tree] year {}: skipping row '{}' -- parent_target '{}' "
-                        + "not found (missing or inactive)", year, node.getTarget().getTargetName(), parent);
-                continue;
+                parentNode = byNorm.get(parent.trim().toLowerCase());
             }
-            parentNode.getChildren().add(node);
+
+            if (parentNode != null && parentNode != node) {
+                parentNode.getChildren().add(node);
+            } else {
+                unattached.add(node);
+            }
+        }
+
+        // Tangani node aktif yang belum terikat ke parent (orphaned/unresolvable parent):
+        // 1. Coba kaitkan ke node divisi yang sesuai
+        // 2. Jika tidak ada, jadikan root agar dokumen yang sudah diunggah tetap muncul di Dashboard
+        for (KpiTargetNode node : unattached) {
+            String division = node.getTarget().getDivision();
+            KpiTargetNode divParent = division != null ? byNorm.get(division.trim().toLowerCase()) : null;
+            if (divParent != null && divParent != node) {
+                divParent.getChildren().add(node);
+            } else {
+                log.warn("[kpi-tree] year {}: target '{}' (parent: '{}') diangkat sebagai root agar dokumen tetap muncul",
+                        year, node.getTarget().getTargetName(), node.getTarget().getParentTarget());
+                roots.add(node);
+            }
         }
 
         assignAnchors(roots, new int[]{0});
