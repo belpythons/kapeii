@@ -38,3 +38,7 @@ Judul "Pengembangan Aplikasi KPI Portal Mandiri Berbasis Spring Boot pada PT Bad
 
 ## Keterbatasan diagram
 Diagram lebar diputar 90 derajat pada halaman agar muat; ukuran huruf pada cetakan sekitar 5 pt. Versi resolusi penuh ada di `gambar/` dan `KPI-LENGKAP.drawio`.
+
+## Skrip pengujian
+- `python3 uji_statik.py` : pengujian statik penjaga rute (Subbab 4.2.6).
+- `uji_rollover_h2.sql` : simulasi pergantian tahun; jalankan HANYA pada salinan H2 (bukan berkas asli).

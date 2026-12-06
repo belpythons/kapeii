@@ -34,11 +34,11 @@ Quartz adalah pustaka penjadwal tugas Java. KPI Portal memakai Quartz untuk menj
 
 ### 3.1.8 Pemodelan Sistem
 
-Pemodelan dipakai untuk memahami dan mendokumentasikan sistem sebelum dan sesudah dibangun: *Data Flow Diagram* (DFD) untuk aliran data antara entitas, proses, dan penyimpanan; *use case diagram* untuk interaksi aktor dengan sistem; *Flow of Document* (FOD) untuk perjalanan dokumen antar pihak; diagram status; dan *Entity Relationship Diagram* (ERD) untuk struktur data. Seluruh diagram pada laporan ini dibangkitkan dari satu model program (`docs/laporan-kpi/diagram/gen_diagram_kpi.py`); ERD dibangkitkan langsung dari skrip DDL pada direktori `sql/` sehingga cocok dengan skema nyata. [BUTUH INPUT: sitasi jurnal tentang DFD, use case, dan ERD.]
+DFD dapat dirinci bertahap: level 0 (konteks) memuat satu proses dan entitas luar, level 1 menguraikan proses utama, dan level 2 menguraikan satu proses menjadi langkah-langkahnya. Pada laporan ini DFD level 2 dibuat hanya untuk dua proses yang paling padat aturan. BPMN memakai kolam dan lajur untuk menunjukkan siapa mengerjakan langkah apa, dengan gerbang keputusan dan peristiwa awal serta akhir. Pemodelan dipakai untuk memahami dan mendokumentasikan sistem sebelum dan sesudah dibangun: *Data Flow Diagram* (DFD) untuk aliran data antara entitas, proses, dan penyimpanan; *use case diagram* untuk interaksi aktor dengan sistem; *Business Process Model and Notation* (BPMN) untuk proses bisnis berlajur antar pihak; *Flow of Document* (FOD) untuk perjalanan dokumen antar pihak; diagram status; dan *Entity Relationship Diagram* (ERD) untuk struktur data. Seluruh diagram pada laporan ini dibangkitkan dari satu model program (`docs/laporan-kpi/diagram/gen_diagram_kpi.py`); ERD dibangkitkan langsung dari skrip DDL pada direktori `sql/` sehingga cocok dengan skema nyata. [BUTUH INPUT: sitasi jurnal tentang DFD, use case, dan ERD.]
 
 ### 3.1.9 Pengujian Perangkat Lunak
 
-Pengujian statik memeriksa artefak tanpa menjalankan program; pengujian dinamis menjalankannya. Pengujian dapat berjenjang dari unit, integrasi, sampai sistem. [BUTUH INPUT: sitasi jurnal tentang tingkat pengujian.] Bab IV melaporkan hanya pemeriksaan yang benar-benar dijalankan, dan menyebut apa adanya bahwa tidak ada rangkaian uji otomatis pada repositori.
+Pengujian statik memeriksa artefak (kode, skema, dokumen) tanpa menjalankan program, misalnya telaah kode dan analisis skema; pengujian dinamis menjalankannya dengan masukan tertentu dan membandingkan keluaran dengan harapan. Pengujian dapat berjenjang: pengujian unit memeriksa bagian terkecil seperti satu metode, pengujian integrasi memeriksa kerja sama antarbagian (misalnya *service* dengan basis data), dan pengujian sistem memeriksa aplikasi utuh dari sudut pengguna. Pengujian antarmuka otomatis menjalankan peramban terkendali untuk meniru tindakan pengguna. [BUTUH INPUT: sitasi jurnal tentang jenis dan tingkat pengujian perangkat lunak.] Bab IV melaporkan hanya pemeriksaan yang benar-benar dijalankan, yaitu pengujian statik, pengujian data, analisis skema, dan simulasi SQL; Bab IV menyebut apa adanya bahwa tidak ada rangkaian uji otomatis pada repositori dan tidak ada pengujian dinamis yang dilaporkan.
 
 ## 3.2 Metode Pengumpulan Informasi
 
@@ -49,13 +49,25 @@ Informasi dikumpulkan dengan empat cara.
 3.  **Analisis basis data.** Skema dibaca dari skrip DDL dan dari salinan data H2 pada lingkungan lokal; jumlah baris dan struktur dihitung dengan kueri langsung.
 4.  **Telaah riwayat komit.** Kronologi pekerjaan disusun dari `git log` repositori, termasuk atribusi penulis tiap komit.
 
+Tabel 3.1 memetakan tiap jenis informasi ke sumber dan cara verifikasinya, sehingga pembaca dapat membedakan fakta terukur dari keterangan.
+
+Tabel 3.1. Sumber informasi dan cara verifikasi
+
+| **Informasi** | **Sumber** | **Cara verifikasi** |
+|------------------------------|------------------------------------------|------------------------------------------|
+| Keenam keterbatasan aplikasi lama | Keterangan pengguna dan observasi | Tidak diverifikasi; sebagian dicocokkan dengan Javadoc dan `sql/DATABASE.md` |
+| Struktur kode | Paket `com.badaklng.kpi` | Pembacaan dan penghitungan baris |
+| Skema dan jumlah data | Skrip `sql/` dan salinan H2 | Kueri SQL langsung |
+| Kronologi dan atribusi | `git log` | Perintah `git log` |
+| Aturan hak akses | `KpiAccessService`, `KpiDao.aclCan` | Pembacaan kode dan uji statik |
+
 ## 3.3 Metode Pengembangan
 
 Riwayat komit menunjukkan pola pengembangan **iteratif per fitur**: setiap penambahan (misalnya LDAP, modul administrasi PIC, rollover, dashboard publik, capaian) dikomit sebagai unit kerja tersendiri dan hasilnya diperiksa pada peramban sebelum fitur berikutnya dikerjakan. Perubahan basis data dilakukan lewat skrip SQL bernomor (`sql/00` sampai `sql/17`) yang dapat dijalankan ulang. Penulis tidak mengklaim penerapan model pengembangan formal tertentu (misalnya *waterfall* atau Scrum) karena tidak ada bukti dokumentasi yang menunjukkannya; yang dapat dibuktikan hanyalah pola iteratif tersebut. [BUTUH INPUT: sitasi jurnal tentang pengembangan iteratif atau *prototyping*, hanya bila penulis memilih menyebut metode tersebut.]
 
 ## 3.4 Perkakas
 
-Tabel 3.1. Perkakas yang dipakai pada pekerjaan
+Tabel 3.2. Perkakas yang dipakai pada pekerjaan
 
 | **Perkakas** | **Keterangan** |
 |------------------------------|------------------------------------------------------------|
@@ -66,3 +78,10 @@ Tabel 3.1. Perkakas yang dipakai pada pekerjaan
 | Oracle 19c, H2 | Basis data target dan basis data lokal untuk pengembangan |
 | Git | Pengendali versi |
 | Python, Playwright, pandoc | Pembangkit diagram, ekspor PNG, dan penyusunan dokumen laporan |
+
+## 3.5 Rancangan Pengujian
+
+Subbab ini menyatakan rancangan pengujian yang **dapat** dijalankan ketika aplikasi telah dapat dibangun, sebagai kerangka yang jelas bagi pengujian berikutnya. Isinya adalah rancangan, bukan hasil.
+
+Pengujian statik dan pengujian data sudah dijalankan dan dilaporkan pada Subbab 4.2.6. Pengujian dinamis berjenjang diusulkan sebagai berikut. Pada tingkat unit, `KpiAccessService.canUpload` dan `canDelete` diuji dengan basis data H2 dan kombinasi administrator, PIC pemilik, PIC unit lain, dan pengguna tanpa hak. Pada tingkat integrasi, alur unggah, hapus, pengajuan PIC, dan penyimpanan capaian diuji melalui lapisan *service* dan `KpiDao` terhadap H2. Pada tingkat sistem, skenario antarmuka dijalankan dengan Playwright: masuk sebagai PIC, mengunggah PDF, memeriksa kemunculan dokumen pada pohon, membuka modal dan panel samping, menghapus dokumen, lalu memastikan pengguna tanpa hak ditolak. Playwright sudah tersedia pada lingkungan penyusunan, tetapi belum dipakai pada aplikasi KPI karena aplikasi tidak dapat dijalankan di sana.
+

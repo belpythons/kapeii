@@ -16,7 +16,7 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | ✅ | Bagian isi dan lampiran bernomor latin | decimal, decimal, decimal, decimal, decimal, decimal |
 | ✅ | Halaman judul bab: nomor bawah-tengah; halaman lain kanan-atas | 4/4 section bab |
 | ✅ | Daftar Pustaka bernomor di bawah tengah pada semua halaman |  |
-| ✅ | Lampiran bernomor berawalan 'L' | footer lampiran: 'L9…' |
+| ✅ | Lampiran bernomor berawalan 'L' | footer lampiran: 'L16…' |
 | ✅ | Bagian awal memuat HALAMAN PERSETUJUAN DOSEN PEMBIMBING |  |
 | ✅ | Bagian awal memuat LEMBAR PENGESAHAN |  |
 | ✅ | Bagian awal memuat PERNYATAAN KEASLIAN LAPORAN KERJA PRAKTEK |  |
@@ -33,9 +33,9 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | ✅ | Memuat BAB V PENUTUP |  |
 | ✅ | Memuat DAFTAR PUSTAKA |  |
 | ✅ | Memuat LAMPIRAN |  |
-| ✅ | Gambar dinomori per bab dan berurutan (31 gambar) | [] |
-| ✅ | Tabel dinomori per bab dan berurutan (13 tabel) | [] |
-| ✅ | Modul Program dinomori per bab dan berurutan (4 modul program) | [] |
+| ✅ | Gambar dinomori per bab dan berurutan (34 gambar) | [] |
+| ✅ | Tabel dinomori per bab dan berurutan (21 tabel) | [] |
+| ✅ | Modul Program dinomori per bab dan berurutan (9 modul program) | [] |
 | ✅ | Caption tabel berada di atas tabel | [] |
 | ✅ | Caption gambar berada di bawah gambar | [] |
 | ✅ | Sitasi IEEE dinomori menurut urutan kemunculan pertama | urutan kemunculan: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]… |

@@ -44,3 +44,9 @@ Persona dan identitas, bagian awal (sampul, persetujuan, pengesahan, pernyataan,
 
 ## 5. Rekomendasi urutan
 (1) izinkan host jurnal atau kirim PDF jurnal sendiri; (2) kirim jar `platform` atau tangkapan layar; (3) saya kerjakan butir 4.1–4.7 (BPMN, DFD-2, Bab III/IV diperdalam, uji statik) sekarang.
+
+## Pembaruan setelah butir 4.1-4.7 dikerjakan
+
+Dikerjakan: BPMN dan DFD level 2 (3 diagram baru, total 20 halaman draw.io); Bab III diperluas (Tabel 3.1 sumber informasi, Subbab 3.5 rancangan pengujian, BPMN/DFD-2 pada teori); Bab IV diperdalam (4.1.1/4.1.2, analisis a-f, inventaris komponen, sistem desain, perilaku `KpiFileController`, 4.2.6 dipecah menjadi uji statik, data, simulasi rollover, analisis skema, rekap temuan); lampiran bertambah (Tabel L.3 kolom lengkap, Lampiran 10 daftar 34 komit, 2 modul kode). Hasil build: 100 halaman, 37/37 pemeriksaan, 12 tabel dan 7 modul program pada Bab IV.
+
+Tetap terblokir: pustaka jurnal, tangkapan layar, uji dinamis (aplikasi tidak dapat dibangun). Pengujian statik hanya memeriksa teks; simulasi rollover memakai SQL pada salinan H2, bukan job Quartz. Huruf diagram besar masih kecil saat dicetak (butir opsional 4.8 belum dikerjakan); ERD APP_* bersama (4.9) tidak dibuat karena sudah tercakup pada ERD-4.
