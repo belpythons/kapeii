@@ -181,56 +181,49 @@ def dfd0():
 
 
 def dfd1():
-    p = Page("DFD-1 Sistem", "DFD level 1: proses utama KPI Portal", 1500, 1000)
-    pub = p.box(30, 220, 160, 60, "Publik", "rect", "putih")
-    pic = p.box(30, 380, 160, 60, "Karyawan / PIC", "rect", "putih")
-    adm = p.box(30, 700, 160, 60, "Administrator", "rect", "putih")
-    ld = p.box(1300, 80, 170, 60, "LDAP", "rect", "ungu")
-    hr = p.box(1300, 700, 170, 60, "Data HR", "rect", "ungu")
-    qz = p.box(1300, 900, 170, 60, "Quartz", "rect", "ungu")
-    p1 = p.box(330, 60, 190, 100, "1.0\nAutentikasi dan\notorisasi", "ellipse", "biru")
-    p2 = p.box(330, 200, 190, 100, "2.0\nTampilkan dashboard\ndan dokumen", "ellipse", "biru")
-    p3 = p.box(330, 340, 190, 100, "3.0\nKelola dokumen\n(unggah, hapus)", "ellipse", "biru")
-    p4 = p.box(330, 480, 190, 100, "4.0\nKelola capaian", "ellipse", "biru")
-    p5 = p.box(330, 620, 190, 100, "5.0\nAjukan dan putuskan\nPIC", "ellipse", "biru")
-    p6 = p.box(330, 760, 190, 100, "6.0\nKelola penanggungan\nPIC (admin)", "ellipse", "biru")
-    p7 = p.box(330, 880, 190, 90, "7.0\nRollover tahun", "ellipse", "biru")
-    d1 = p.box(760, 60, 250, 50, "D1  APP_USER, APP_ROLE", "datastore", "putih", rata="left")
-    d2 = p.box(760, 190, 250, 50, "D2  KPI_TARGET_T", "datastore", "putih", rata="left")
-    d3 = p.box(760, 320, 250, 50, "D3  KPI_DOC_T, KPI_DOC_HISTORY_T", "datastore", "putih", rata="left")
-    d7 = p.box(760, 410, 250, 50, "D7  KPI_AUDIT_LOG_T", "datastore", "putih", rata="left")
-    d5 = p.box(760, 500, 250, 50, "D5  KPI_CAPAIAN_T", "datastore", "putih", rata="left")
-    d6 = p.box(760, 620, 250, 50, "D6  KPI_PIC_REQUEST_T/_D_T", "datastore", "putih", rata="left")
-    d4 = p.box(760, 740, 250, 50, "D4  KPI_ACL_TARGET_T, KPI_ACL_USER_T", "datastore", "putih", rata="left")
-    d8 = p.box(760, 850, 250, 50, "D8  KPI_HR_EMPLOYEE_T", "datastore", "putih", rata="left")
-    # entitas -> proses
-    p.edge(pic, p1, "kredensial", sa="r", ta="l", fa=0.1, via=[(250, 386), (250, 110)])
-    p.edge(p1, ld, "bind", sa="r", ta="l", via=None, panah="both")
+    p = Page("DFD-1 Sistem", "DFD level 1: proses utama KPI Portal", 1340, 880)
+    pub = p.box(30, 180, 160, 60, "Publik", "rect", "putih")
+    pic = p.box(30, 315, 160, 60, "Karyawan / PIC", "rect", "putih")
+    adm = p.box(30, 570, 160, 60, "Administrator", "rect", "putih")
+    ld = p.box(1150, 70, 170, 60, "LDAP", "rect", "ungu")
+    hr = p.box(1150, 660, 170, 60, "Data HR", "rect", "ungu")
+    qz = p.box(1150, 800, 170, 60, "Quartz", "rect", "ungu")
+    ys = [100, 210, 320, 430, 540, 650, 760]
+    tk = ["1.0\nAutentikasi dan\notorisasi", "2.0\nTampilkan dashboard\ndan dokumen", "3.0\nKelola dokumen\n(unggah, hapus)",
+          "4.0\nKelola capaian", "5.0\nAjukan dan putuskan\nPIC", "6.0\nKelola penanggungan\nPIC (admin)", "7.0\nRollover tahun"]
+    P = [p.box(330, cy - 44, 190, 88, t, "ellipse", "biru") for cy, t in zip(ys, tk)]
+    p1, p2, p3, p4, p5, p6, p7 = P
+    def st(cy, t):
+        return p.box(700, cy - 22, 250, 44, t, "datastore", "putih", rata="left")
+    d1 = st(70, "D1  APP_USER, APP_ROLE")
+    d2 = st(210, "D2  KPI_TARGET_T")
+    d3 = st(300, "D3  KPI_DOC_T, KPI_DOC_HISTORY_T")
+    d7 = st(370, "D7  KPI_AUDIT_LOG_T")
+    d5 = st(430, "D5  KPI_CAPAIAN_T")
+    d6 = st(540, "D6  KPI_PIC_REQUEST_T/_D_T")
+    d4 = st(640, "D4  KPI_ACL_TARGET_T, KPI_ACL_USER_T")
+    d8 = st(740, "D8  KPI_HR_EMPLOYEE_T")
+    p.edge(pic, p1, "kredensial", sa="r", ta="l", fa=0.1, via=[(250, 321), (250, 100)])
+    p.edge(p1, ld, "bind", sa="r", ta="l", panah="both", via=[(600, 100), (600, 100)]) if False else None
+    p.edge(p1, ld, "bind", sa="t", ta="l", panah="both", via=[(425, 48), (1100, 48), (1100, 100)])
     p.edge(pub, p2, "buka dashboard", sa="r", ta="l")
-    p.edge(pic, p3, "PDF, hapus", sa="r", ta="l", fa=0.4, fb=0.5)
-    p.edge(pic, p4, "capaian TW", sa="r", ta="l", fa=0.8, fb=0.5, via=[(260, 420), (260, 530)])
-    p.edge(pic, p5, "ajuan PIC", sa="b", ta="l", via=[(110, 670)])
-    p.edge(adm, p5, "setujui / tolak", sa="r", ta="l", fa=0.2, fb=0.8, via=[(260, 712), (260, 700)])
-    p.edge(adm, p6, "assign / cabut", sa="r", ta="l", fa=0.7, fb=0.5, via=[(260, 742), (260, 810)])
-    p.edge(qz, p7, "jadwal harian", sa="l", ta="r", fa=0.5, fb=0.5, via=[(1100, 890), (1100, 925)]) if False else None
-    p.edge(qz, p7, "jadwal harian", sa="l", ta="r", via=[(1150, 930), (1150, 925)])
-    p.edge(hr, d8, "data pegawai", sa="l", ta="r", via=[(1100, 730), (1100, 875)]) if False else None
-    p.edge(hr, d8, "snapshot", sa="l", ta="r", via=[(1100, 730), (1100, 875)])
-    # proses <-> store
-    p.edge(p1, d1, "", sa="r", ta="l", fa=0.5, fb=0.5, panah="both")
-    p.edge(d2, p2, "", sa="l", ta="r", panah="end")
-    p.edge(d3, p2, "", sa="l", ta="r", fa=0.3, fb=0.8, via=[(600, 335), (600, 278)])
-    p.edge(p3, d3, "simpan", sa="r", ta="l", fa=0.35, fb=0.5)
-    p.edge(p3, d7, "audit", sa="r", ta="l", fa=0.75, fb=0.5)
-    p.edge(d4, p3, "cek ACL", sa="l", ta="b", via=[(600, 790), (600, 400), (520, 400)]) if False else None
+    p.edge(pic, p3, "PDF, hapus", sa="r", ta="l", fa=0.4)
+    p.edge(pic, p4, "capaian TW", sa="r", ta="l", fa=0.8, via=[(260, 363), (260, 430)])
+    p.edge(pic, p5, "ajuan PIC", sa="b", ta="l", via=[(110, 540)])
+    p.edge(adm, p5, "setujui / tolak", sa="r", ta="l", fa=0.2, via=[(260, 582), (260, 540)])
+    p.edge(adm, p6, "assign / cabut", sa="r", ta="l", fa=0.7, via=[(260, 612), (260, 650)])
+    p.edge(qz, p7, "jadwal harian", sa="l", ta="b", via=None)
+    p.edge(hr, d8, "snapshot", sa="l", ta="r", via=[(1050, 690), (1050, 740)])
+    p.edge(p1, d1, "", sa="r", ta="l", panah="both")
+    p.edge(d2, p2, "", sa="l", ta="r")
+    p.edge(d3, p2, "", sa="l", ta="r", via=[(640, 300), (640, 210)])
+    p.edge(p3, d3, "simpan", sa="r", ta="l")
+    p.edge(p3, d7, "audit", sa="r", ta="l")
     p.edge(p4, d5, "simpan", sa="r", ta="l")
-    p.edge(d5, p2, "rollup capaian", sa="t", ta="r", via=[(885, 270)]) if False else None
     p.edge(p5, d6, "simpan ajuan", sa="r", ta="l")
-    p.edge(p5, d4, "tulis hak (setuju)", sa="r", ta="l", fa=0.85, fb=0.25, via=[(580, 700), (580, 752)]) if False else None
-    p.edge(p6, d4, "tulis hak", sa="r", ta="l", fa=0.4, fb=0.5)
-    p.edge(p6, d8, "cari karyawan", sa="r", ta="l", fa=0.85, fb=0.5, via=[(640, 845), (640, 875)])
-    p.edge(p7, d2, "salin target", sa="t", ta="l", via=None) if False else None
-    p.label(1040, 220, 240, 330,
+    p.edge(p6, d4, "tulis hak", sa="r", ta="l")
+    p.edge(p6, d8, "cari karyawan", sa="r", ta="l", via=[(600, 650), (600, 740)])
+    p.label(990, 220, 330, 300,
             "Aliran tambahan (tidak digambar agar terbaca):\n"
             "- 3.0 dan 4.0 membaca D4 (ACL) sebelum menyimpan\n"
             "- 5.0 menulis D4 saat ajuan disetujui\n"
@@ -241,8 +234,8 @@ def dfd1():
 
 
 def uc():
-    p = Page("UC-0 Ikhtisar", "Use case diagram KPI Portal", 1300, 1060)
-    p.lajur(380, 50, 420, 980, "Sistem KPI Portal", "biru")
+    p = Page("UC-0 Ikhtisar", "Use case diagram KPI Portal", 960, 1010)
+    p.lajur(300, 50, 380, 880, "Sistem KPI Portal", "biru")
     daftar = [
         ("dash", "Lihat dashboard dan katalog dokumen"), ("buka", "Pratinjau dokumen (modal / sidebar)"),
         ("cap", "Lihat rollup capaian"), ("login", "Login (LDAP)"),
@@ -252,20 +245,20 @@ def uc():
         ("roll", "Rollover struktur tahun")]
     c = {}
     for i, (k, t) in enumerate(daftar):
-        c[k] = p.box(450, 100 + i * 70, 280, 56, t, "ellipse", "putih", ukuran=11)
-    pub = p.aktor(120, 100 + 1 * 70, "Publik")
-    kar = p.aktor(120, 100 + 4 * 70, "Karyawan")
-    pic = p.aktor(120, 100 + 7 * 70, "PIC")
-    adm = p.aktor(120, 100 + 10 * 70, "Administrator")
-    ld = p.aktor(1000, 100 + 3 * 70, "LDAP")
-    qz = p.aktor(1000, 100 + 12 * 70, "Quartz")
+        c[k] = p.box(320, 90 + i * 66, 340, 58, t, "ellipse", "putih", ukuran=12)
+    pub = p.aktor(120, 90 + 1 * 66, "Publik")
+    kar = p.aktor(120, 90 + 4 * 66, "Karyawan")
+    pic = p.aktor(120, 90 + 7 * 66, "PIC")
+    adm = p.aktor(120, 90 + 10 * 66, "Administrator")
+    ld = p.aktor(780, 90 + 3 * 66, "LDAP")
+    qz = p.aktor(780, 90 + 12 * 66, "Quartz")
     for a_, ks in ((pub, ["dash", "buka", "cap"]), (kar, ["login", "ajuan", "status"]),
                    (pic, ["up", "del", "isi"]), (adm, ["putus", "kelola", "cari"])):
         for k in ks:
             p.edge(a_, c[k], "", sa="r", ta="l", panah="none")
     p.edge(c["login"], ld, "bind", sa="r", ta="l", panah="none")
     p.edge(c["roll"], qz, "", sa="r", ta="l", panah="none")
-    p.label(20, 880, 340, 120, "Karyawan yang memiliki penanggungan menjadi PIC. Administrator (ROLE_ADMIN/SYSADM) melewati pembatasan per unit kerja. "
+    p.label(700, 400, 240, 330, "Karyawan yang memiliki penanggungan menjadi PIC. Administrator (ROLE_ADMIN/SYSADM) melewati pembatasan per unit kerja. "
             "Publik hanya membaca (GET); PIC dan Administrator juga memiliki use case Karyawan.", 11, rata="left")
     return p
 
@@ -283,22 +276,22 @@ def _lanes(p, judul_list, x0=20, y0=50, h=900, lebar=None, jarak=10):
 
 
 def fod_unggah():
-    p = Page("FOD-1 Unggah Dokumen", "Flow of document: unggah dokumen KPI oleh PIC", 1500, 1000)
-    L = _lanes(p, [("PIC", 330, "kuning"), ("Aplikasi KPI Portal", 700, "biru"), ("Basis data Oracle", 400, "abu")], h=920)
-    s0 = p.box(110, 90, 160, 44, "Mulai", "ellipse", "putih")
-    s1 = p.box(70, 160, 240, 50, "Login, buka halaman Upload File", "round", "putih")
-    s2 = p.box(70, 240, 240, 64, "Pilih tahun, unit kerja, periode, dan berkas PDF; kirim", "round", "putih")
-    a1 = p.box(390, 240, 300, 64, "POST /doc/upload. Identitas diambil dari sesi, bukan dari form", "round", "biru")
-    d1 = p.box(390, 340, 300, 90, "canUpload(unit, tahun)?\nADMIN atau ACL aktif", "diamond", "kuning")
-    a2 = p.box(740, 350, 260, 72, "Audit DENIED / NO_ACL; pesan 'tidak punya akses'", "round", "merah")
-    a3 = p.box(390, 470, 300, 64, "Validasi: slot valid, unit dikenal, berkas PDF (magic bytes), maks 30 MB", "round", "biru")
-    d2 = p.box(390, 570, 300, 80, "Valid?", "diamond", "kuning")
-    a4 = p.box(740, 578, 260, 64, "Pesan galat; tidak ada yang disimpan", "round", "merah")
-    a5 = p.box(390, 690, 300, 64, "upsertDoc: simpan dokumen, arsipkan versi lama bila mengganti", "round", "hijau")
-    b1 = p.box(1090, 680, 320, 84, "KPI_DOC_T (STATUS A)\nKPI_DOC_HISTORY_T (HIST_ACTION U)", "datastore", "putih")
-    a6 = p.box(390, 800, 300, 64, "Audit OK, bersihkan cache dokumen, siapkan notifikasi sukses", "round", "hijau")
-    b2 = p.box(1090, 790, 320, 64, "KPI_AUDIT_LOG_T", "datastore", "putih")
-    s9 = p.box(70, 800, 240, 64, "Terima notifikasi: dokumen diunggah atau diganti", "round", "putih")
+    p = Page("FOD-1 Unggah Dokumen", "Flow of document: unggah dokumen KPI oleh PIC", 1290, 830)
+    _lanes(p, [("PIC", 270, "kuning"), ("Aplikasi KPI Portal", 660, "biru"), ("Basis data Oracle", 300, "abu")], h=760)
+    s0 = p.box(100, 88, 120, 34, "Mulai", "ellipse", "putih")
+    s1 = p.box(40, 124, 230, 52, "Login, buka halaman Upload File", "round", "putih")
+    s2 = p.box(40, 200, 230, 76, "Pilih tahun, unit kerja, periode, dan berkas PDF; kirim", "round", "putih")
+    a1 = p.box(310, 200, 290, 76, "POST /doc/upload. Identitas diambil dari sesi, bukan dari form", "round", "biru")
+    d1 = p.box(310, 300, 290, 90, "canUpload(unit, tahun)?\nADMIN atau ACL aktif", "diamond", "kuning")
+    a2 = p.box(640, 306, 210, 76, "Audit DENIED / NO_ACL; pesan 'tidak punya akses'", "round", "merah")
+    a3 = p.box(310, 414, 290, 80, "Validasi: slot valid, unit dikenal, berkas PDF (magic bytes), maks 30 MB", "round", "biru")
+    d2 = p.box(310, 518, 290, 70, "Valid?", "diamond", "kuning")
+    a4 = p.box(640, 524, 210, 58, "Pesan galat; tidak ada yang disimpan", "round", "merah")
+    a5 = p.box(310, 612, 290, 76, "upsertDoc: simpan dokumen, arsipkan versi lama bila mengganti", "round", "hijau")
+    b1 = p.box(985, 604, 270, 90, "KPI_DOC_T (STATUS A)\nKPI_DOC_HISTORY_T (HIST_ACTION U)", "datastore", "putih")
+    a6 = p.box(310, 712, 290, 76, "Audit OK, bersihkan cache dokumen, siapkan notifikasi sukses", "round", "hijau")
+    b2 = p.box(985, 720, 270, 56, "KPI_AUDIT_LOG_T", "datastore", "putih")
+    s9 = p.box(40, 712, 230, 76, "Terima notifikasi: dokumen diunggah atau diganti", "round", "putih")
     p.edge(s0, s1, "", sa="b", ta="t")
     p.edge(s1, s2, "", sa="b", ta="t")
     p.edge(s2, a1, "", sa="r", ta="l")
@@ -308,14 +301,10 @@ def fod_unggah():
     p.edge(a3, d2, "", sa="b", ta="t")
     p.edge(d2, a4, "tidak", sa="r", ta="l")
     p.edge(d2, a5, "ya", sa="b", ta="t")
-    p.edge(a5, b1, "", sa="r", ta="l", fa=0.5, fb=0.5, via=[(720, 722), (720, 722)]) if False else None
     p.edge(a5, b1, "", sa="r", ta="l", panah="both")
     p.edge(a5, a6, "", sa="b", ta="t")
     p.edge(a6, b2, "", sa="r", ta="l")
     p.edge(a6, s9, "", sa="l", ta="r")
-    p.edge(a2, s9, "", sa="b", ta="r", via=[(870, 470), (870, 900), (330, 900), (330, 850)], putus=True) if False else None
-    p.label(740, 430, 260, 40, "pesan ditampilkan ke PIC", 10, rata="center")
-    p.label(740, 646, 260, 40, "pesan ditampilkan ke PIC", 10, rata="center")
     return p
 
 
@@ -349,24 +338,24 @@ def fod_hapus():
 
 
 def fod_ajuan():
-    p = Page("FOD-3 Request PIC", "Flow of document: Request PIC sampai persetujuan atau penolakan", 1600, 1100)
-    _lanes(p, [("Karyawan", 360, "kuning"), ("Aplikasi KPI Portal", 740, "biru"), ("Administrator", 460, "hijau")], h=1020)
-    k0 = p.box(110, 90, 160, 44, "Mulai", "ellipse", "putih")
-    k1 = p.box(70, 160, 280, 64, "Buka /pic-request (belum memiliki unit kerja)", "round", "putih")
-    k2 = p.box(70, 250, 280, 64, "Centang Direktorat / Department / Section; kirim", "round", "putih")
-    a1 = p.box(420, 250, 340, 70, "submit: daftar tidak kosong, tidak ada ajuan PENDING, unit dikenal", "round", "biru")
-    dv = p.box(420, 350, 340, 80, "Valid?", "diamond", "kuning")
-    ae = p.box(800, 360, 260, 60, "Tolak: pesan galat ke karyawan", "round", "merah")
-    a2 = p.box(420, 470, 340, 70, "Simpan KPI_PIC_REQUEST_T (PENDING) dan KPI_PIC_REQUEST_D_T", "round", "biru")
-    m1 = p.box(1130, 470, 400, 64, "Buka /admin/request: tinjau ajuan PENDING", "round", "putih")
-    md = p.box(1170, 570, 320, 90, "Setujui?", "diamond", "kuning")
-    m2 = p.box(1130, 700, 400, 64, "Boleh mengurangi centang, tidak menambah; klik Setujui", "round", "putih")
-    a3 = p.box(420, 700, 340, 90, "approve: tulis KPI_ACL_TARGET_T pada setiap tahun yang memuat unit; status APPROVED", "round", "hijau")
-    m3 = p.box(1130, 810, 400, 64, "Isi alasan; klik Tolak", "round", "putih")
-    a4 = p.box(420, 840, 340, 80, "reject: status REJECTED, alasan disimpan, NOTIFIED = N", "round", "merah")
-    k3 = p.box(70, 700, 280, 64, "Dapat mengunggah dokumen dan mengisi capaian pada unit yang disetujui", "round", "hijau")
-    k4 = p.box(70, 840, 280, 80, "Login berikutnya: pop-up penolakan beserta alasan; konfirmasi", "round", "merah")
-    a5 = p.box(420, 960, 340, 56, "acknowledge: NOTIFIED = Y", "round", "putih")
+    p = Page("FOD-3 Request PIC", "Flow of document: Request PIC sampai persetujuan atau penolakan", 1310, 840)
+    _lanes(p, [("Karyawan", 280, "kuning"), ("Aplikasi KPI Portal", 580, "biru"), ("Administrator", 390, "hijau")], h=770)
+    k0 = p.box(40, 88, 120, 32, "Mulai", "ellipse", "putih")
+    k1 = p.box(40, 124, 240, 60, "Buka /pic-request (belum memiliki unit kerja)", "round", "putih")
+    k2 = p.box(40, 212, 240, 76, "Centang Direktorat / Department / Section; kirim", "round", "putih")
+    a1 = p.box(330, 212, 330, 70, "submit: daftar tidak kosong, tidak ada ajuan PENDING, unit dikenal", "round", "biru")
+    dv = p.box(330, 312, 250, 76, "Valid?", "diamond", "kuning")
+    ae = p.box(620, 316, 220, 64, "Tolak: pesan galat ke karyawan", "round", "merah")
+    a2 = p.box(330, 416, 330, 70, "Simpan KPI_PIC_REQUEST_T (PENDING) dan KPI_PIC_REQUEST_D_T", "round", "biru")
+    m1 = p.box(910, 416, 350, 70, "Buka /admin/request: tinjau ajuan PENDING", "round", "putih")
+    md = p.box(970, 512, 230, 76, "Setujui?", "diamond", "kuning")
+    m2 = p.box(910, 612, 350, 70, "Boleh mengurangi centang, tidak menambah; klik Setujui", "round", "putih")
+    a3 = p.box(330, 612, 330, 90, "approve: tulis KPI_ACL_TARGET_T pada setiap tahun yang memuat unit; status APPROVED", "round", "hijau")
+    m3 = p.box(910, 726, 350, 50, "Isi alasan; klik Tolak", "round", "putih")
+    a4 = p.box(330, 726, 330, 70, "reject: status REJECTED, alasan disimpan, NOTIFIED = N", "round", "merah")
+    k3 = p.box(40, 612, 240, 90, "Dapat mengunggah dokumen dan mengisi capaian pada unit yang disetujui", "round", "hijau")
+    k4 = p.box(40, 726, 240, 90, "Login berikutnya: pop-up penolakan beserta alasan; konfirmasi", "round", "merah")
+    a5 = p.box(700, 520, 180, 60, "acknowledge: NOTIFIED = Y", "round", "putih")
     p.edge(k0, k1, "", sa="b", ta="t")
     p.edge(k1, k2, "", sa="b", ta="t")
     p.edge(k2, a1, "", sa="r", ta="l")
@@ -376,12 +365,12 @@ def fod_ajuan():
     p.edge(a2, m1, "", sa="r", ta="l")
     p.edge(m1, md, "", sa="b", ta="t")
     p.edge(md, m2, "ya", sa="b", ta="t")
-    p.edge(md, m3, "tidak", sa="r", ta="r", via=[(1560, 615), (1560, 842)])
-    p.edge(m2, a3, "", sa="l", ta="r", fa=0.5, fb=0.5)
-    p.edge(m3, a4, "", sa="l", ta="r", fa=0.5, fb=0.5)
+    p.edge(md, m3, "tidak", sa="r", ta="r", via=[(1275, 550), (1275, 751)])
+    p.edge(m2, a3, "", sa="l", ta="r")
+    p.edge(m3, a4, "", sa="l", ta="r", fb=0.8)
     p.edge(a3, k3, "", sa="l", ta="r")
     p.edge(a4, k4, "", sa="l", ta="r")
-    p.edge(k4, a5, "", sa="b", ta="l", via=[(210, 988)])
+    p.edge(a4, a5, "", sa="r", ta="b", fa=0.2)
     return p
 
 
