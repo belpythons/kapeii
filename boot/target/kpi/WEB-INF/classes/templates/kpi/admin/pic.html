@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/kpi-base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <style>
+        /* Hanya tata letak; warnanya dari token theme.css. */
+        .pic-chip-list { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+        .pic-chip       { display: inline-flex; align-items: center; gap: .35rem;
+                           background: var(--bs-secondary-bg, #eee); border-radius: 1rem;
+                           padding: .15rem .6rem .15rem .75rem; font-size: .8rem; }
+        .pic-chip button { border: none; background: none; padding: 0; line-height: 1;
+                            color: var(--kpi-danger, #c81e2c); }
+        .pic-chip input[type="checkbox"] { margin: 0; cursor: pointer; }
+
+        /* Dropdown hasil pencarian real-time -- posisi relatif terhadap input. */
+        .pic-search-wrap  { position: relative; max-width: 28rem; }
+        .pic-search-results {
+            position: absolute; z-index: 20; top: 100%; left: 0; right: 0;
+            background: var(--bs-body-bg, #fff); border: 1px solid var(--bs-border-color, #dee2e6);
+            border-radius: .375rem; margin-top: .25rem; max-height: 18rem; overflow-y: auto;
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: none;
+        }
+        .pic-search-results.is-open { display: block; }
+        .pic-search-item { display: block; width: 100%; text-align: left; border: none;
+                            background: none; padding: .5rem .75rem; cursor: pointer; }
+        .pic-search-item:hover, .pic-search-item:focus { background: var(--bs-secondary-bg, #f1f1f1); }
+        .pic-search-item .fw-semibold { display: block; }
+        .pic-search-item .cell-meta   { display: block; font-size: .78rem; opacity: .75; }
+        .pic-search-empty { padding: .75rem; text-align: center; opacity: .7; font-size: .85rem; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!-- ── Roster PIC ───────────────────────────────────────────────────── -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h5 class="fw-bold mb-0">Daftar PIC &amp; Penanggungan</h5>
+                <button type="button" id="bulkRevokeBtn" class="btn btn-outline-danger btn-sm" disabled>
+                    <i class="bi bi-x-circle me-1"></i>Cabut Terpilih (<span id="bulkRevokeCount">0</span>)
+                </button>
+            </div>
+            <div class="pic-search-wrap mb-1">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" id="rosterSearchInput" class="form-control"
+                           placeholder="Cari PIC terdaftar, atau ketik nama/badge baru untuk menambah..."
+                           autocomplete="off"/>
+                </div>
+                <div id="rosterSearchResults" class="pic-search-results"></div>
+            </div>
+            <small class="text-muted d-block mb-3">Hasil pencarian juga menampilkan orang yang belum jadi PIC — pilih untuk langsung menambah penanggungan baru.</small>
+            <table id="picRosterTable" class="table table-hover table-sm w-100">
+                <thead class="table-dark">
+                <tr>
+                    <th scope="col">Badge</th>
+                    <th scope="col">Nama</th>
+                    <th scope="col">Department / Section</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${roster.isEmpty()}">
+                    <td colspan="3" class="text-center text-muted py-4">Belum ada PIC terdaftar.</td>
+                </tr>
+                <tr th:each="r : ${roster}">
+                    <td class="fw-semibold" th:text="${r.username}">132885</td>
+                    <td th:text="${r.displayName}">Nama Lengkap</td>
+                    <td>
+                        <ul class="pic-chip-list">
+                            <li class="pic-chip" th:each="a : ${r.assignments}">
+                                <input type="checkbox" class="pic-bulk-check" title="Pilih untuk cabut bareng"
+                                       th:attr="data-user=${r.username},data-target=${a.targetName}"/>
+                                <span th:text="${a.targetName}">Unit</span>
+                                <button type="button" title="Cabut"
+                                        th:attr="data-user=${r.username},data-target=${a.targetName}"
+                                        onclick="kpiRevoke(this)">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ── Tambah penanggungan ──────────────────────────────────────────── -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="fw-bold mb-1">Tambah Penanggungan</h5>
+            <p class="text-muted mb-3">
+                Cari orang yang ingin ditugaskan (nama atau angka awalan badge), pilih dari saran,
+                lalu centang department dan/atau section yang menjadi tanggung jawabnya. Berlaku untuk semua tahun.
+            </p>
+
+            <form method="post" th:action="@{/admin/pic/assign}" id="assignForm">
+                <div class="row g-2 mb-3">
+                    <div class="col-auto">
+                        <label class="form-label small mb-0" for="picPickerInput">Person In Charge</label>
+                        <div class="pic-search-wrap">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control" id="picPickerInput"
+                                       placeholder="Cari nama atau angka awalan badge..."
+                                       autocomplete="off" required/>
+                            </div>
+                            <div id="assignSearchResults" class="pic-search-results"></div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" id="assignUsername" name="username"/>
+                <input type="hidden" id="assignFullName" name="fullName"/>
+
+                <div class="scope-group" th:each="group, gStat : ${groups}">
+                    <h6 th:text="${group.division}">DIVISI</h6>
+                    <div class="scope-dept" th:each="dept, dStat : ${group.departments}">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="targets"
+                                   th:id="'a-' + ${gStat.index} + '-' + ${dStat.index}"
+                                   th:value="${dept.name}"/>
+                            <label class="form-check-label"
+                                   th:for="'a-' + ${gStat.index} + '-' + ${dStat.index}"
+                                   th:text="${dept.name}">Department</label>
+                        </div>
+                        <div class="scope-sections" th:if="${!dept.sections.isEmpty()}">
+                            <div class="form-check" th:each="sec, sStat : ${dept.sections}">
+                                <input class="form-check-input" type="checkbox" name="targets"
+                                       th:id="'a-' + ${gStat.index} + '-' + ${dStat.index} + '-' + ${sStat.index}"
+                                       th:value="${sec.targetName}"/>
+                                <label class="form-check-label"
+                                       th:for="'a-' + ${gStat.index} + '-' + ${dStat.index} + '-' + ${sStat.index}"
+                                       th:text="${sec.targetName}">Section</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-lg me-1"></i>Simpan Penanggungan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <form id="revokeForm" method="post" th:action="@{/admin/pic/revoke}" class="d-none">
+        <input type="hidden" name="username" id="revUsername"/>
+        <input type="hidden" name="target" id="revTarget"/>
+    </form>
+
+    <!-- Diisi dinamis lewat JS sebelum submit: satu pasang hidden input
+         username/target per checkbox tercentang (lihat #bulkRevokeBtn). -->
+    <form id="revokeBulkForm" method="post" th:action="@{/admin/pic/revoke-bulk}" class="d-none"></form>
+
+</div>
+
+<th:block layout:fragment="scripts-extra">
+    <script th:src="@{/js/kpi-ui.js}"></script>
+    <script th:inline="javascript">
+        var picRosterTable;
+        $(document).ready(function () {
+            picRosterTable = $('#picRosterTable').DataTable({
+                pageLength: 25,
+                dom: 'rtip', // 'f' (kotak cari bawaan) & 'l' (show entries) dibuang -- diganti #rosterSearchInput
+                columnDefs: [{ orderable: false, targets: [2] }]
+            });
+        });
+
+        function kpiPickPic(badge, name) {
+            document.getElementById('picPickerInput').value = name + ' (' + badge + ')';
+            document.getElementById('assignUsername').value = badge;
+            document.getElementById('assignFullName').value = name;
+            document.getElementById('assignForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function escapeHtml(s) {
+            return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function renderPicSearchResults(resultsEl, items) {
+            if (!items.length) {
+                resultsEl.innerHTML = '<div class="pic-search-empty">Tidak ada hasil.</div>';
+                resultsEl.classList.add('is-open');
+                return;
+            }
+            resultsEl.innerHTML = items.map(function (p) {
+                var badge = escapeHtml(p.badgeNumber), name = escapeHtml(p.fullName);
+                var meta = [p.position, p.department].filter(Boolean).map(escapeHtml).join(' — ');
+                var accessBadge = p.hasKpiAccess
+                    ? ' <span class="badge bg-success-subtle text-success-emphasis">sudah PIC</span>' : '';
+                return '<button type="button" class="pic-search-item" data-badge="' + badge + '" data-name="' + name + '">'
+                    + '<span class="fw-semibold">' + name + ' <span class="text-muted">(' + badge + ')</span>' + accessBadge + '</span>'
+                    + (meta ? '<span class="cell-meta">' + meta + '</span>' : '')
+                    + '</button>';
+            }).join('');
+            resultsEl.classList.add('is-open');
+        }
+
+        // ── Pencarian PIC bersugesti, dipakai dua tempat: kolom Person In
+        // Charge di form Tambah Penanggungan, dan kolom cari di atas tabel
+        // roster (lihat pemasangannya di bawah). Data dari APP_PERSON (view
+        // HR), sama seperti portal 8117 -- lihat KpiAdminPicService.search().
+        // Hasil muncul di bawah input tanpa reload halaman, mulai dari 1
+        // karakter -- query angka murni (mis. ketik "1") dicocokkan sebagai
+        // PREFIX badge, bukan "mengandung digit itu di mana pun".
+        var picSearchUrl = /*[[@{/admin/pic/search}]]*/ '/admin/pic/search';
+
+        function setupPicSuggest(inputEl, resultsEl, onPick) {
+            var timer = null;
+
+            function close() {
+                resultsEl.classList.remove('is-open');
+                resultsEl.innerHTML = '';
+            }
+
+            inputEl.addEventListener('input', function () {
+                var q = inputEl.value.trim();
+                clearTimeout(timer);
+                if (q.length < 1) {
+                    close();
+                    return;
+                }
+                timer = setTimeout(function () {
+                    fetch(picSearchUrl + '?q=' + encodeURIComponent(q))
+                        .then(function (r) { return r.json(); })
+                        .then(function (body) { renderPicSearchResults(resultsEl, body.items || []); })
+                        .catch(close);
+                }, 300);
+            });
+
+            resultsEl.addEventListener('click', function (e) {
+                var item = e.target.closest('.pic-search-item');
+                if (!item) return;
+                close();
+                onPick(item.dataset.badge, item.dataset.name);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!inputEl.closest('.pic-search-wrap').contains(e.target)) close();
+            });
+        }
+
+        // Kolom cari di atas roster: menyaring baris yang SUDAH terdaftar
+        // (lewat DataTables) SEKALIGUS menampilkan saran PIC baru yang belum
+        // ada di tabel -- pilih satu saran melempar ke form Tambah
+        // Penanggungan di bawah (kpiPickPic yang sudah ada).
+        var rosterSearchInput = document.getElementById('rosterSearchInput');
+        rosterSearchInput.addEventListener('input', function () {
+            picRosterTable.search(rosterSearchInput.value).draw();
+        });
+        setupPicSuggest(rosterSearchInput, document.getElementById('rosterSearchResults'), kpiPickPic);
+
+        // Satu-satunya kolom di form Tambah Penanggungan: pilih saran mengisi
+        // hidden username/fullName + menampilkan "Nama (Badge)" di kolom itu
+        // sendiri, tanpa scroll (form sudah di situ). Kalau user mengetik
+        // ulang setelah sempat memilih, kosongkan hidden fields supaya tidak
+        // submit badge yang sudah tidak sesuai dengan teks yang terlihat.
+        var picPickerInput = document.getElementById('picPickerInput');
+        setupPicSuggest(picPickerInput, document.getElementById('assignSearchResults'),
+            function (badge, name) {
+                picPickerInput.value = name + ' (' + badge + ')';
+                document.getElementById('assignUsername').value = badge;
+                document.getElementById('assignFullName').value = name;
+            });
+        picPickerInput.addEventListener('input', function () {
+            document.getElementById('assignUsername').value = '';
+            document.getElementById('assignFullName').value = '';
+        });
+
+        function kpiRevoke(btn) {
+            KpiUi.confirm({
+                title: 'Cabut penanggungan?',
+                text: btn.dataset.target + ' — PIC ' + btn.dataset.user,
+                confirmText: 'Cabut',
+                onConfirm: function () {
+                    KpiUi.submitWith('revokeForm', { revUsername: btn.dataset.user, revTarget: btn.dataset.target });
+                }
+            });
+        }
+
+        // ── Cabut beberapa penanggungan sekaligus ───────────────────────────
+        // Satu checkbox per chip department/section, boleh lintas PIC yang
+        // berbeda-beda -- lihat "Keputusan user" di plan untuk granularitasnya.
+        var bulkRevokeBtn = document.getElementById('bulkRevokeBtn');
+        var bulkRevokeCount = document.getElementById('bulkRevokeCount');
+
+        function selectedBulkChecks() {
+            return Array.prototype.slice.call(document.querySelectorAll('.pic-bulk-check:checked'));
+        }
+
+        document.getElementById('picRosterTable').addEventListener('change', function (e) {
+            if (!e.target.classList.contains('pic-bulk-check')) return;
+            var n = selectedBulkChecks().length;
+            bulkRevokeCount.textContent = n;
+            bulkRevokeBtn.disabled = n === 0;
+        });
+
+        bulkRevokeBtn.addEventListener('click', function () {
+            var checks = selectedBulkChecks();
+            if (!checks.length) return;
+            KpiUi.confirm({
+                title: 'Cabut ' + checks.length + ' penanggungan terpilih?',
+                text: 'Tindakan ini mencabut semua yang dicentang sekaligus, lintas PIC.',
+                confirmText: 'Cabut Semua',
+                onConfirm: function () {
+                    var form = document.getElementById('revokeBulkForm');
+                    // Cuma buang pasangan lama, JANGAN innerHTML = '' -- itu ikut
+                    // menghapus hidden input token CSRF yang disisipkan Thymeleaf
+                    // ke form ini saat render (satu-satunya isi form semula).
+                    form.querySelectorAll('.bulk-dynamic').forEach(function (el) { el.remove(); });
+                    checks.forEach(function (chk) {
+                        form.appendChild(hiddenInput('usernames', chk.dataset.user));
+                        form.appendChild(hiddenInput('targets', chk.dataset.target));
+                    });
+                    form.submit();
+                }
+            });
+        });
+
+        function hiddenInput(name, value) {
+            var el = document.createElement('input');
+            el.type = 'hidden';
+            el.className = 'bulk-dynamic';
+            el.name = name;
+            el.value = value;
+            return el;
+        }
+    </script>
+</th:block>
+</body>
+</html>

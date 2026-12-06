@@ -13,7 +13,7 @@
 
     <artifactId>boot</artifactId>
     <!--
-        WAR, not JAR — the artifact is deployed to WebLogic 14.1.1.
+        WAR, not JAR — the artifact is deployed to a Jakarta EE 9+ WebLogic runtime.
 
         It stays an EXECUTABLE war: Boot's repackage goal puts embedded Tomcat
         and ojdbc (both 'provided' scope) into WEB-INF/lib-provided/, which
@@ -81,19 +81,15 @@
             <artifactId>spring-boot-starter-quartz</artifactId>
         </dependency>
 
-        <!-- Bean Validation — Hibernate ORM probes for javax.validation at
-             startup. WebLogic ships Bean Validation 1.1; Hibernate 5.6 wants
-             2.0, so the app carries its own (validation-api 2.0 +
-             hibernate-validator 6.2) and weblogic.xml prefers these over the
-             container's. Without it, deploy fails with
-             ClassNotFoundException javax.validation.Validation -->
+        <!-- Bean Validation is provided by Spring Boot's Jakarta-compatible
+             validation starter and the Jakarta EE runtime. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
         <dependency>
             <groupId>org.thymeleaf.extras</groupId>
-            <artifactId>thymeleaf-extras-springsecurity5</artifactId>
+            <artifactId>thymeleaf-extras-springsecurity6</artifactId>
         </dependency>
         <dependency>
             <groupId>nz.net.ultraq.thymeleaf</groupId>
@@ -130,7 +126,7 @@
         <finalName>kpi</finalName>
         <plugins>
             <!-- No web.xml: SpringBootServletInitializer bootstraps the app
-                 through the Servlet 3.1 ServletContainerInitializer SPI. -->
+                 through the Servlet 5.0+ ServletContainerInitializer SPI. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
@@ -208,6 +204,30 @@
                         <configuration>
                             <excludeDevtools>true</excludeDevtools>
                             <jvmArguments>-Dspring.profiles.active=prod</jvmArguments>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- H2: Local offline database (MODE=Oracle), no Docker/Oracle required at runtime -->
+        <profile>
+            <id>h2</id>
+            <dependencies>
+                <dependency>
+                    <groupId>com.h2database</groupId>
+                    <artifactId>h2</artifactId>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-maven-plugin</artifactId>
+                        <configuration>
+                            <workingDirectory>${project.parent.basedir}</workingDirectory>
+                            <excludeDevtools>true</excludeDevtools>
+                            <jvmArguments>-Dspring.profiles.active=h2 -Duser.timezone=UTC</jvmArguments>
                         </configuration>
                     </plugin>
                 </plugins>

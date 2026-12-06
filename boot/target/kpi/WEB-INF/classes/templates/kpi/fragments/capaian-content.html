@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Rollup PUBLIK tab "Capaian": SELURUH unit kerja aktif tahun berjalan (sama
+  populasinya dengan tab Dashboard), bukan di-scope ke user yang login --
+  pengisiannya sendiri (dibatasi ACL per unit kerja) ada di halaman
+  /capaian, lihat KpiCapaianController/KpiCapaianService.
+
+  Dipakai bersama oleh dashboard.html (showAudit=true, kolom Update Date/By
+  ikut) dan dashboard-public.html (showAudit=false) -- model attribute
+  "capaianRows" datang dari KpiDashboardController.dashboard(), List dari
+  KpiCapaianService.listForDashboard(year).
+
+  DataTables (dom:'rtip', tanpa server-side processing -- data kecil, lihat
+  kpi/admin/pic.html untuk pola yang sama) diaktifkan lewat init script di
+  MASING-MASING pemanggil (dashboard.html / dashboard-public.html), bukan di
+  sini: script yang taruh di fragment ini akan jalan sebelum jQuery/DataTables
+  vendor script (dimuat di akhir <body>) selesai dimuat.
+-->
+<div th:fragment="capaian(showAudit)">
+    <!-- Counter di kiri, filter di kanan -- urutan yang sama dengan halaman
+         Dashboard dan seluruh halaman daftar bawaan platform. -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="text-muted">
+            Total: <strong th:text="${capaianRows.size()}">0</strong> unit kerja
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <label class="fw-semibold small mb-0" for="kpiCapaianYear">Tahun</label>
+            <select id="kpiCapaianYear" class="form-select form-select-sm w-auto"
+                    onchange="location.search = '?year=' + this.value + '&amp;tab=capaian'">
+                <option th:each="y : ${years}" th:value="${y}" th:text="${y}"
+                        th:selected="${y == year}">2026</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table id="capaianTable" class="table table-hover table-sm w-100">
+            <thead class="table-dark">
+            <tr>
+                <th>Fungsi</th>
+                <th>Capaian TW-I</th>
+                <th>Capaian TW-II</th>
+                <th>Capaian TW-III</th>
+                <th>Capaian TW-IV</th>
+                <th>Pelaksanaan PD TW-I</th>
+                <th>Pelaksanaan PD TW-II</th>
+                <th>Pelaksanaan PD TW-III</th>
+                <th>Pelaksanaan PD TW-IV</th>
+                <th th:if="${showAudit}">Update Date</th>
+                <th th:if="${showAudit}">Update By</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${capaianRows.isEmpty()}">
+                <td th:attr="colspan=${showAudit} ? 11 : 9" class="text-center text-muted py-4">
+                    Belum ada unit kerja untuk tahun ini.
+                </td>
+            </tr>
+            <tr th:each="r : ${capaianRows}">
+                <td>
+                    <div th:text="${r.targetName}">Fungsi</div>
+                </td>
+                <td th:text="${r.capaianTw1Text}">-</td>
+                <td th:text="${r.capaianTw2Text}">-</td>
+                <td th:text="${r.capaianTw3Text}">-</td>
+                <td th:text="${r.capaianTw4Text}">-</td>
+                <td th:text="${r.dialogTw1Text}">-</td>
+                <td th:text="${r.dialogTw2Text}">-</td>
+                <td th:text="${r.dialogTw3Text}">-</td>
+                <td th:text="${r.dialogTw4Text}">-</td>
+                <td th:if="${showAudit}" th:text="${r.updatedDateText}">-</td>
+                <td th:if="${showAudit}" th:text="${r.updatedByText}">-</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

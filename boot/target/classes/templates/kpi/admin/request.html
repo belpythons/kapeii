@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/kpi-base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <style>
+        /* Hanya tata letak; warnanya dari token theme.css. */
+        .pic-list             { margin: 0; padding: 0; list-style: none; min-width: 16rem; }
+        .pic-list .form-check { margin-bottom: .1rem; }
+        .pic-list .is-section { padding-left: 1.2rem; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="text-muted small">
+            Total: <span th:text="${requests.size()}">0</span> pengajuan
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <label class="fw-semibold small mb-0" for="statusFilter">Status</label>
+            <select id="statusFilter" class="form-select form-select-sm w-auto"
+                    onchange="location.search = this.value ? '?status=' + this.value : ''">
+                <option value="" th:selected="${status == ''}">Semua</option>
+                <option value="PENDING"  th:selected="${status == 'PENDING'}">Menunggu</option>
+                <option value="APPROVED" th:selected="${status == 'APPROVED'}">Disetujui</option>
+                <option value="REJECTED" th:selected="${status == 'REJECTED'}">Ditolak</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table id="picRequestTable" class="table table-hover table-sm w-100">
+                <thead class="table-dark">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">ID Request</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">User</th>
+                    <th scope="col">PIC (Department / Section)</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="col-actions">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${requests.isEmpty()}">
+                    <td colspan="7" class="text-center text-muted py-4">Belum ada pengajuan.</td>
+                </tr>
+
+                <tr th:each="r, stat : ${requests}">
+                    <td th:text="${stat.count}">1</td>
+                    <!-- ID Request = nomor badge karyawan (app_user.username) -->
+                    <td class="fw-semibold" th:text="${r.username}">132885</td>
+
+                    <!-- PENDING -> created_date; sudah diputuskan -> updated_date -->
+                    <td>
+                        <span th:text="${#dates.format(r.displayDate, 'dd MMM yyyy HH:mm')}">-</span>
+                        <div class="cell-meta"
+                             th:text="(${r.pending} ? 'diajukan oleh ' : 'diproses oleh ') + ${r.displayActor}">-</div>
+                    </td>
+
+                    <td th:text="${r.fullName != null} ? ${r.fullName} : ${r.username}">Nama Lengkap</td>
+
+                    <!-- Admin boleh meng-uncheck sebelum menyetujui. Nama field
+                         dibuat unik per baris supaya beberapa form di satu
+                         halaman tidak saling mencampur centangnya. -->
+                    <td>
+                        <ul class="pic-list">
+                            <li th:each="line, lStat : ${r.lines}"
+                                th:classappend="${line.section} ? 'is-section' : ''">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           th:form="'approve-' + ${r.reqId}" name="targets"
+                                           th:id="'pic-' + ${r.reqId} + '-' + ${lStat.index}"
+                                           th:value="${line.targetName}"
+                                           th:checked="${line.selected}"
+                                           th:disabled="${!r.pending}"/>
+                                    <label class="form-check-label"
+                                           th:for="'pic-' + ${r.reqId} + '-' + ${lStat.index}">
+                                        <span th:text="${line.targetName}">Unit</span>
+                                        <span class="cell-meta"
+                                              th:if="${line.division != null}"
+                                              th:text="' — ' + ${line.division}"></span>
+                                    </label>
+                                </div>
+                            </li>
+                        </ul>
+                    </td>
+
+                    <td>
+                        <span th:if="${r.pending}"  class="badge bg-warning text-dark">Menunggu</span>
+                        <span th:if="${r.approved}" class="badge bg-success">Disetujui</span>
+                        <span th:if="${r.rejected}" class="badge bg-danger"
+                              th:title="${r.rejectReason}">Ditolak</span>
+                        <div class="cell-meta"
+                             th:if="${r.rejected}" th:text="${r.rejectReason}">alasan</div>
+                    </td>
+
+                    <td class="col-actions">
+                        <div class="btn-group btn-group-sm" th:if="${r.pending}">
+                            <button type="submit" class="btn btn-outline-success"
+                                    th:form="'approve-' + ${r.reqId}">
+                                <i class="bi bi-check-lg me-1"></i>Approve
+                            </button>
+                            <button type="button" class="btn btn-outline-danger"
+                                    th:attr="data-req-id=${r.reqId},data-user=${r.username}"
+                                    onclick="kpiReject(this)">
+                                <i class="bi bi-x-lg me-1"></i>Tolak
+                            </button>
+                        </div>
+                        <span th:unless="${r.pending}" class="text-muted small" aria-hidden="true">—</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <!-- Form approve diletakkan di luar tabel: <form> tidak boleh jadi
+                 anak langsung <tr>. Checkbox & tombol di atas menunjuk ke sini
+                 lewat atribut form="...". -->
+            <th:block th:each="r : ${requests}">
+                <form th:if="${r.pending}" th:id="'approve-' + ${r.reqId}"
+                      method="post" th:action="@{/admin/request/approve}" class="d-none">
+                    <input type="hidden" name="reqId" th:value="${r.reqId}"/>
+                </form>
+            </th:block>
+        </div>
+    </div>
+
+    <!-- Form tolak (tersembunyi, dipakai semua baris) -->
+    <form id="rejectForm" method="post" th:action="@{/admin/request/reject}" class="d-none">
+        <input type="hidden" name="reqId"  id="rejReqId"/>
+        <input type="hidden" name="reason" id="rejReason"/>
+    </form>
+
+</div>
+
+<th:block layout:fragment="scripts-extra">
+    <script th:src="@{/js/kpi-ui.js}"></script>
+    <script th:inline="javascript">
+        // Setiap tabel daftar bawaan platform memakai DataTables; tabel ini
+        // sebelumnya tidak, jadi tanpa sort, pencarian, paging, maupun perilaku
+        // responsif yang dimiliki halaman lain.
+        $(document).ready(function () {
+            $('#picRequestTable').DataTable({
+                pageLength: 25,
+                order: [],                      // urutan dari server: PENDING dulu
+                columnDefs: [{ orderable: false, targets: [4, 6] }]
+            });
+        });
+
+        function kpiReject(btn) {
+            Swal.fire({
+                title: 'Tolak pengajuan?',
+                input: 'textarea',
+                inputLabel: 'Alasan penolakan (wajib) — akan muncul di akun ' + btn.dataset.user,
+                inputPlaceholder: 'Contoh: section yang dipilih sudah ada PIC-nya.',
+                inputValidator: function (v) {
+                    return (!v || !v.trim()) ? 'Alasan wajib diisi.' : undefined;
+                },
+                showCancelButton: true,
+                confirmButtonText: 'Tolak',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: getComputedStyle(document.documentElement)
+                    .getPropertyValue('--kpi-danger').trim()
+            }).then(function (r) {
+                if (!r.isConfirmed) return;
+                KpiUi.submitWith('rejectForm', { rejReqId: btn.dataset.reqId, rejReason: r.value });
+            });
+        }
+    </script>
+</th:block>
+</body>
+</html>

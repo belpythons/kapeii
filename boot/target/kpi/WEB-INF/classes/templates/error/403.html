@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Halaman error BERDIRI SENDIRI: sengaja TIDAK memakai layout:decorate.
+
+  Versi bawaan platform mendekorasi layout/base, dan layout/navbar di dalamnya
+  membaca ${appParams['APP_PHOTO_URL']}. Atribut itu disediakan
+  GlobalModelAttributes lewat @ModelAttribute, yang TIDAK dijalankan Spring
+  untuk view yang dikembalikan @ExceptionHandler. Akibatnya setiap 403 yang sah
+  gagal dirender dan berubah menjadi 500 berhalaman rusak -- persis kebalikan
+  dari yang harus dilakukan halaman error.
+
+  Berdiri sendiri juga berarti halaman ini tidak bisa gagal karena keadaan
+  aplikasi yang sedang bermasalah. Ia hanya butuh Bootstrap dan theme.css.
+-->
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Akses Ditolak</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height:100vh">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card shadow-sm text-center">
+                <div class="card-body p-5">
+                    <i class="bi bi-shield-lock-fill text-danger" style="font-size:3.5rem"></i>
+                    <h1 class="display-5 fw-bold text-danger mt-3">403</h1>
+                    <h5 class="mb-3">Anda tidak punya akses ke halaman ini</h5>
+                    <p class="text-muted small mb-4">Akun Anda belum diberi hak untuk halaman tersebut.<br/>Hubungi administrator bila memang membutuhkannya.</p>
+                    <a th:href="@{/}" class="btn btn-primary">
+                        <i class="bi bi-house-fill me-1"></i>Kembali ke beranda
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

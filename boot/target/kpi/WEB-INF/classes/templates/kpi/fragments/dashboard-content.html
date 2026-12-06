@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Isi grid Dashboard, dipakai bersama oleh dua shell berbeda:
+  kpi/dashboard.html (sudah login, dengan sidebar+navbar KPI) dan
+  kpi/dashboard-public.html (anonymous, standalone). Keduanya menaruh
+  atribut model yang sama (pageTitle, docCount, slotCount, years, year,
+  bodyHtml) lewat KpiDashboardController -- lihat javadoc di sana.
+-->
+<!--
+  showTitle=true untuk shell yang tidak punya judul halaman sendiri
+  (dashboard-public.html, standalone). showTitle=false saat sudah ada <h4>
+  judul dari layout/kpi-base -- dulunya dashboard.html juga begini sebelum
+  jadi standalone (lihat riwayat: "Sebelumnya di sini ada <h1> yang
+  menggandakannya, sehingga urutan heading jadi h4 -> h1 -> h2").
+-->
+<div th:fragment="grid(showTitle)" class="kpi-grid">
+
+    <div class="kpi-page-head">
+        <div>
+            <h1 th:if="${showTitle}" th:text="${pageTitle}">Dashboard KPI</h1>
+            <p>Rekap dokumen KPI, Petunjuk Teknis, dan realisasi Tri Wulan per unit kerja.</p>
+        </div>
+    </div>
+
+    <!-- Counter di kiri, filter di kanan -- urutan yang sama dengan halaman
+         Upload dan seluruh halaman daftar bawaan platform. -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="text-muted">
+            Total: <strong th:text="${docCount}">0</strong> dokumen tersedia dari
+            <strong th:text="${slotCount}">0</strong> slot
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <label class="fw-semibold small mb-0" for="kpiYear">Tahun</label>
+            <select id="kpiYear" class="form-select form-select-sm w-auto"
+                    onchange="location.search = '?year=' + this.value">
+                <option th:each="y : ${years}" th:value="${y}" th:text="${y}"
+                        th:selected="${y == year}">2026</option>
+            </select>
+        </div>
+    </div>
+
+    <!--
+      Grid dirender server-side oleh KpiGridHtmlRenderer dari KPI_TARGET_T +
+      KPI_DOC_T. Sengaja string HTML mentah, bukan fragment Thymeleaf
+      rekursif -- lihat javadoc kelas itu. Setiap nilai dinamis sudah
+      di-HTML-escape di dalam renderer sebelum sampai ke sini.
+    -->
+    <div th:if="${slotCount > 0}" th:utext="${bodyHtml}"></div>
+
+    <!-- Tahun tanpa target sebelumnya merender judul lalu ruang kosong. -->
+    <div th:if="${slotCount == 0}" class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <div class="display-6 text-secondary mb-3"><i class="bi bi-inbox"></i></div>
+            <h5 class="fw-bold">Belum ada unit kerja untuk tahun ini</h5>
+            <p class="text-muted mb-0">
+                Tahun <span th:text="${year}">2026</span> belum memiliki daftar
+                department dan section. Pilih tahun lain pada penyaring di atas.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

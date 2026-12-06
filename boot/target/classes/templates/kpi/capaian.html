@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/kpi-base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <style>
+        /* mm/dd/yyyy konsisten di semua browser: format tampilan input
+           type=date mengikuti locale elemen, bukan atribut format -- lang
+           di-paksa en-US hanya pada input ini (lihat th:lang di bawah).
+           Header dua baris (rowspan/colspan): rata tengah horizontal &amp;
+           vertikal supaya sel rowspan (Fungsi/Update Date/By/Aksi) tidak
+           menggantung di atas. Rounded HANYA sudut kiri-atas (Fungsi) dan
+           kanan-atas (Aksi) -- radius dipasang di wrapper + overflow:hidden,
+           bukan per sel <th>, karena border-collapse membuat radius per sel
+           tidak pernah terlihat menyatu di sudut tabel. */
+        .kpi-capaian-wrap {
+            border-radius: var(--radius) var(--radius) 0 0;
+            overflow: hidden;
+        }
+        .kpi-capaian-table thead th {
+            text-align: center;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="text-muted">
+            Total: <strong th:text="${rows.size()}">0</strong> unit kerja menjadi tanggung jawab Anda
+            <span th:if="${isAdmin}" class="badge bg-secondary ms-1">akses administrator</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a th:href="@{/pic-request}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-person-plus me-1"></i>Request PIC
+            </a>
+            <label class="fw-semibold small mb-0" for="kpiYear">Tahun</label>
+            <select id="kpiYear" class="form-select form-select-sm w-auto"
+                    onchange="location.search = '?year=' + this.value">
+                <option th:each="y : ${years}" th:value="${y}" th:text="${y}"
+                        th:selected="${y == year}">2026</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- ============ Keadaan 1: punya penanggungan ============
+         Satu tabel, kolom persis urutan pada "modul capaian kpi.jpeg": Fungsi,
+         lalu Capaian/Pelaksanaan PD berpasangan per TW (TW I - IV), ditutup status
+         Update Date/Update By (siapa & kapan terakhir mengisi). -->
+    <div th:if="${!rows.isEmpty()}" class="kpi-capaian-wrap">
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle kpi-capaian-table">
+            <thead class="table-dark">
+            <tr>
+                <th rowspan="2">Fungsi</th>
+                <th colspan="2">TW - I</th>
+                <th colspan="2">TW - II</th>
+                <th colspan="2">TW - III</th>
+                <th colspan="2">TW - IV</th>
+                <th rowspan="2">Update Date</th>
+                <th rowspan="2">Update By</th>
+                <th rowspan="2">Aksi</th>
+            </tr>
+            <tr>
+                <th>Capaian</th>
+                <th>Pelaksanaan PD</th>
+                <th>Capaian</th>
+                <th>Pelaksanaan PD</th>
+                <th>Capaian</th>
+                <th>Pelaksanaan PD</th>
+                <th>Capaian</th>
+                <th>Pelaksanaan PD</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${rows}" th:attr="data-target=${row.targetName}">
+                <td>
+                    <div class="fw-semibold" th:text="${row.targetName}">Unit kerja</div>
+                </td>
+                <td>
+                    <input type="text" inputmode="decimal"
+                           class="form-control form-control-sm kpi-percent-input cap-tw1"
+                           th:value="${row.capaianTw1Text}"/>
+                </td>
+                <td>
+                    <input type="date" lang="en-US" class="form-control form-control-sm cap-dialog1"
+                           th:value="${row.dialogTw1Date}"/>
+                </td>
+                <td>
+                    <input type="text" inputmode="decimal"
+                           class="form-control form-control-sm kpi-percent-input cap-tw2"
+                           th:value="${row.capaianTw2Text}"/>
+                </td>
+                <td>
+                    <input type="date" lang="en-US" class="form-control form-control-sm cap-dialog2"
+                           th:value="${row.dialogTw2Date}"/>
+                </td>
+                <td>
+                    <input type="text" inputmode="decimal"
+                           class="form-control form-control-sm kpi-percent-input cap-tw3"
+                           th:value="${row.capaianTw3Text}"/>
+                </td>
+                <td>
+                    <input type="date" lang="en-US" class="form-control form-control-sm cap-dialog3"
+                           th:value="${row.dialogTw3Date}"/>
+                </td>
+                <td>
+                    <input type="text" inputmode="decimal"
+                           class="form-control form-control-sm kpi-percent-input cap-tw4"
+                           th:value="${row.capaianTw4Text}"/>
+                </td>
+                <td>
+                    <input type="date" lang="en-US" class="form-control form-control-sm cap-dialog4"
+                           th:value="${row.dialogTw4Date}"/>
+                </td>
+                <td th:text="${row.updatedDateText}">-</td>
+                <td th:text="${row.updatedByText}">-</td>
+                <td>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="kpiSaveCapaian(this)">
+                        Simpan
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ Keadaan 3: pengajuan menunggu ============ -->
+    <div th:if="${rows.isEmpty() and pending != null}" class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <div class="display-6 text-warning mb-3"><i class="bi bi-hourglass-split"></i></div>
+            <h5 class="fw-bold">Pengajuan Anda sedang menunggu persetujuan</h5>
+            <p class="text-muted mb-3">
+                Administrator akan meninjau department dan section yang Anda ajukan.
+                Anda akan diberi tahu setelah diputuskan.
+            </p>
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item badge bg-secondary-subtle text-secondary-emphasis m-1"
+                    th:each="line : ${pending.lines}" th:text="${line.targetName}">Unit</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============ Keadaan 2: belum punya penanggungan ============ -->
+    <div th:if="${rows.isEmpty() and pending == null}" class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <div class="display-6 text-secondary mb-3"><i class="bi bi-person-badge"></i></div>
+            <h5 class="fw-bold">Anda belum memiliki penanggungan</h5>
+            <p class="text-muted mb-4">
+                Akun Anda belum terdaftar sebagai penanggung jawab pada departemen
+                atau section mana pun, sehingga belum ada Capaian yang bisa dilaporkan.
+                Silakan ajukan penanggungan Anda terlebih dahulu.
+            </p>
+            <a th:href="@{/pic-request}" class="btn btn-primary btn-pill">
+                <i class="bi bi-plus-lg me-1"></i>Request Person In Charge
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<th:block layout:fragment="overlay">
+    <!-- ============ Form simpan (tersembunyi, dipakai tombol Simpan tiap baris) ============
+         Satu form dibagi semua baris, persis pola #deleteForm milik upload.html:
+         JS menyalin nilai baris yang diklik ke sini lalu submit -- <form> tidak
+         bisa membungkus satu <tr> saja tanpa mengeluarkan sel-sel lain dari
+         cakupannya, jadi input yang terlihat di tabel di atas TIDAK berada di
+         dalam <form> mana pun. -->
+    <form id="capaianForm" method="post" th:action="@{/capaian/save}" class="d-none">
+        <input type="hidden" name="year" th:value="${year}"/>
+        <input type="hidden" name="target_name" id="capTargetName"/>
+        <input type="hidden" name="capaian_tw1" id="capTw1"/>
+        <input type="hidden" name="capaian_tw2" id="capTw2"/>
+        <input type="hidden" name="capaian_tw3" id="capTw3"/>
+        <input type="hidden" name="capaian_tw4" id="capTw4"/>
+        <input type="hidden" name="dialog_tw1_date" id="capDialog1"/>
+        <input type="hidden" name="dialog_tw2_date" id="capDialog2"/>
+        <input type="hidden" name="dialog_tw3_date" id="capDialog3"/>
+        <input type="hidden" name="dialog_tw4_date" id="capDialog4"/>
+    </form>
+
+    <!-- ============ Pop-up penolakan pengajuan ============
+         Satu alur "Request PIC" dipakai bersama halaman Upload -- reuse
+         KpiPicRequestService/endpoint /pic-request/ack apa adanya, jangan
+         diduplikasi. Lihat upload.html untuk blok identik. -->
+    <div th:if="${rejection != null}" class="modal fade" id="rejectionModal" tabindex="-1"
+         data-bs-backdrop="static" aria-labelledby="rejectionModalTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" method="post" th:action="@{/pic-request/ack}">
+                <input type="hidden" name="reqId" th:value="${rejection.reqId}"/>
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger" id="rejectionModalTitle">
+                        <i class="bi bi-x-circle-fill me-2"></i>Pengajuan PIC Ditolak
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Pengajuan penanggungan Anda ditolak administrator dengan alasan:</p>
+                    <div class="alert alert-danger mb-3" th:text="${rejection.rejectReason}">Alasan</div>
+                    <p class="text-muted small mb-0">
+                        Anda dapat mengajukan kembali dengan pilihan department atau section yang sesuai.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</th:block>
+
+<th:block layout:fragment="scripts-extra">
+    <script th:src="@{/js/kpi-ui.js}"></script>
+    <script th:inline="javascript">
+        // Tombol Simpan per baris: baris tabel BUKAN <form> (lihat komentar di
+        // #capaianForm), jadi nilainya disalin ke form tersembunyi lalu
+        // disubmit lewat KpiUi.submitWith -- pola sama dengan tombol hapus
+        // dokumen di upload.html/dashboard.html.
+        function kpiSaveCapaian(btn) {
+            var row = btn.closest('tr');
+            var target = row.getAttribute('data-target');
+            if (target) {
+                sessionStorage.setItem('kpi_last_capaian_target', target);
+                var wrapper = document.getElementById('page-content-wrapper');
+                var scrollY = wrapper && wrapper.scrollTop ? wrapper.scrollTop : window.scrollY;
+                sessionStorage.setItem('kpi_last_capaian_scroll_y', String(scrollY));
+            }
+            KpiUi.submitWith('capaianForm', {
+                capTargetName: target,
+                capTw1: row.querySelector('.cap-tw1').value,
+                capDialog1: row.querySelector('.cap-dialog1').value,
+                capTw2: row.querySelector('.cap-tw2').value,
+                capDialog2: row.querySelector('.cap-dialog2').value,
+                capTw3: row.querySelector('.cap-tw3').value,
+                capDialog3: row.querySelector('.cap-dialog3').value,
+                capTw4: row.querySelector('.cap-tw4').value,
+                capDialog4: row.querySelector('.cap-dialog4').value
+            });
+        }
+
+        // Sama seperti pop-up penolakan di upload.html: acknowledge-only,
+        // mem-post /pic-request/ack di latar belakang saat modal ditutup
+        // (ikon X atau timer) supaya NOTIFIED='Y' dan tidak muncul lagi.
+        document.addEventListener('DOMContentLoaded', function () {
+            // Pulihkan posisi scroll setelah simpan Capaian
+            var lastTarget = sessionStorage.getItem('kpi_last_capaian_target');
+            var lastScrollY = sessionStorage.getItem('kpi_last_capaian_scroll_y');
+            if (lastTarget || lastScrollY) {
+                if ('scrollRestoration' in history) {
+                    history.scrollRestoration = 'manual';
+                }
+                function applyScroll() {
+                    var row = lastTarget ? document.querySelector('tr[data-target="' + CSS.escape(lastTarget) + '"]') : null;
+                    if (row) {
+                        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        var wrapper = document.getElementById('page-content-wrapper');
+                        if (wrapper && wrapper.scrollHeight > wrapper.clientHeight) {
+                            var rowRect = row.getBoundingClientRect();
+                            var wrapperRect = wrapper.getBoundingClientRect();
+                            var targetTop = wrapper.scrollTop + (rowRect.top - wrapperRect.top) - (wrapper.clientHeight / 3);
+                            wrapper.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                        }
+                        row.classList.add('table-info');
+                        setTimeout(function () {
+                            row.classList.remove('table-info');
+                        }, 3500);
+                    } else if (lastScrollY) {
+                        var y = parseInt(lastScrollY, 10);
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                        var wrapper = document.getElementById('page-content-wrapper');
+                        if (wrapper) wrapper.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                }
+                applyScroll();
+                setTimeout(applyScroll, 100);
+                setTimeout(applyScroll, 300);
+                setTimeout(function () {
+                    sessionStorage.removeItem('kpi_last_capaian_target');
+                    sessionStorage.removeItem('kpi_last_capaian_scroll_y');
+                }, 1200);
+            }
+
+            var el = document.getElementById('rejectionModal');
+            if (!el) return;
+            var form = el.querySelector('form');
+            var modal = bootstrap.Modal.getOrCreateInstance(el);
+            var acked = false;
+
+            el.addEventListener('hidden.bs.modal', function () {
+                if (acked) return;
+                acked = true;
+                var csrfToken = document.querySelector('meta[name="_csrf"]');
+                var csrfHeader = document.querySelector('meta[name="_csrf_header"]');
+                var headers = {};
+                if (csrfToken && csrfHeader) headers[csrfHeader.content] = csrfToken.content;
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: headers,
+                    body: new URLSearchParams(new FormData(form))
+                });
+            });
+
+            modal.show();
+            setTimeout(function () { modal.hide(); }, 8000);
+        });
+    </script>
+</th:block>
+</body>
+</html>

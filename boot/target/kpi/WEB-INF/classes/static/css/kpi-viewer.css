@@ -1,0 +1,313 @@
+/* =========================================================
+   KpiViewer — satu subtree DOM, dua tata letak.
+   .is-modal  : jendela di tengah + backdrop, lebar bisa diatur
+   .is-drawer : panel kanan, grid menyempit (bukan tertutup)
+
+   PENTING: markup viewer HARUS dirender lewat
+   layout:fragment="overlay" di base.html, yaitu di level body.
+   Bila bersarang di dalam #page-content-wrapper (yang
+   ber-overflow:auto), panelnya terpotong di batas
+   left:240px / top:60px dan tampak tertutup navbar & sidebar
+   walaupun z-index-nya sudah 1055.
+
+   Warnanya mengambil token theme.css supaya seragam dengan
+   sisa aplikasi; tidak ada palet sendiri.
+   ========================================================= */
+
+.kpi-viewer[hidden] {
+    display: none;
+}
+
+.kpi-viewer-panel {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* ---------- Mode modal ---------- */
+
+.kpi-viewer.is-modal .kpi-viewer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 42, 49, .55);
+    z-index: 1054;
+}
+
+/* Lebar dari variabel supaya bisa digilir 70/90/100% oleh kpi-viewer.js
+   dan diingat di localStorage. Tinggi mengikuti lebar agar proporsinya wajar. */
+.kpi-viewer.is-modal .kpi-viewer-panel {
+    position: fixed;
+    top: calc((100vh - var(--kpi-modal-h, 92vh)) / 2);
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--kpi-modal-w, 90vw);
+    height: var(--kpi-modal-h, 92vh);
+    z-index: 1055;
+    border-radius: var(--radius, .85rem);
+    box-shadow: var(--shadow-lg, 0 12px 32px rgba(5, 42, 49, .14));
+}
+
+/* Lebar 100%: memenuhi viewport, tanpa sudut membulat maupun bayangan --
+   tapi tetap overlay di dalam halaman, bukan fullscreen browser, jadi tab
+   dan bilah alamat tetap terlihat. */
+.kpi-viewer.is-modal.is-full .kpi-viewer-panel {
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.kpi-viewer.is-modal .kpi-viewer-grip {
+    display: none;
+}
+
+/* ---------- Mode drawer ---------- */
+
+.kpi-viewer.is-drawer .kpi-viewer-backdrop {
+    display: none;
+}
+
+/* top:0, sejajar dengan sidebar (bukan #page-content-wrapper): keduanya
+   sama-sama "sampai atas" dan menutupi masthead+navbar KPI saat panel ini
+   terbuka -- z-index 1033 sengaja lebih tinggi dari .kpi-app-masthead
+   (1032, kpi-grid.css) supaya benar-benar menimpanya, bukan cuma numpuk di
+   bawahnya seperti sebelumnya. bottom tetap 40px, di atas footer. */
+.kpi-viewer.is-drawer .kpi-viewer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 40px;
+    width: var(--kpi-drawer-w, 46vw);
+    z-index: 1033;
+    border-left: 1px solid rgba(var(--blue-rgb, 14, 124, 140), .18);
+    box-shadow: -6px 0 20px rgba(5, 42, 49, .10);
+}
+
+/* Grid menyempit, tidak tertutup — inilah gunanya mode drawer. */
+body.kpi-viewer-drawer-open #page-content-wrapper {
+    right: var(--kpi-drawer-w, 46vw);
+}
+
+.kpi-viewer-grip {
+    position: absolute;
+    top: 0;
+    left: -3px;
+    width: 7px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 1;
+}
+
+.kpi-viewer-grip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 3px;
+    height: 40px;
+    margin-top: -20px;
+    border-radius: 2px;
+    background: rgba(var(--blue-rgb, 14, 124, 140), .35);
+}
+
+.kpi-viewer-grip:hover::after {
+    background: var(--blue, #0e7c8c);
+}
+
+/* Saat menarik, iframe menelan mousemove sehingga lebarnya berhenti
+   mengikuti kursor begitu pointer melintasinya. */
+.kpi-viewer.is-resizing .kpi-viewer-frame {
+    pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+
+.kpi-viewer-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .75rem;
+    border-bottom: 1px solid rgba(var(--blue-rgb, 14, 124, 140), .14);
+    background: linear-gradient(180deg, #f6fbfc 0%, var(--blue-subtle-bg) 100%);
+    flex-wrap: wrap;
+}
+
+.kpi-viewer-meta {
+    min-width: 0;
+    flex: 1 1 12rem;
+}
+
+.kpi-viewer-title {
+    font-weight: 700;
+    font-size: .92rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kpi-viewer-subtitle {
+    font-size: .78rem;
+    color: #6c757d;
+}
+
+.kpi-viewer-actions {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-left: auto;
+}
+
+/* ---------- Navigasi periode ---------- */
+
+.kpi-viewer-nav {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    min-width: 0;
+    flex: 1 1 100%;
+    order: 3;
+}
+
+@media (min-width: 992px) {
+    .kpi-viewer-nav {
+        flex: 0 1 auto;
+        order: 0;
+    }
+}
+
+.kpi-viewer-dots {
+    display: flex;
+    gap: .2rem;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.kpi-viewer-dot {
+    border: 1px solid rgba(var(--blue-rgb, 14, 124, 140), .22);
+    background: #fff;
+    color: var(--blue-d, #0a5f6c);
+    border-radius: 999px;
+    padding: .1rem .6rem;
+    font-size: .72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .12s, color .12s;
+}
+
+.kpi-viewer-dot:hover:not(:disabled) {
+    background: var(--blue-subtle-bg, #e1f3f6);
+}
+
+.kpi-viewer-dot.is-active {
+    background: var(--blue, #0e7c8c);
+    border-color: var(--blue, #0e7c8c);
+    color: #fff;
+}
+
+/* Periode tanpa dokumen tetap ditampilkan: "belum ada" adalah informasi,
+   menyembunyikannya justru membuat urutan periode sulit dibaca. */
+.kpi-viewer-dot.is-empty {
+    /* opacity:.4 sebelumnya membuat kontrasnya jauh di bawah 4,5:1.
+       Warna redup yang eksplisit tetap terbaca. */
+    color: #6c757d;
+    border-color: #d7dde0;
+    text-decoration: line-through;
+    cursor: default;
+}
+
+/* ---------- Badan ---------- */
+
+.kpi-viewer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #f2f8f9;
+    position: relative;
+}
+
+.kpi-viewer-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.kpi-viewer-msg {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 767.98px) {
+    .kpi-viewer.is-drawer .kpi-viewer-panel,
+    .kpi-viewer.is-modal .kpi-viewer-panel {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100vh;
+        transform: none;
+        border-radius: 0;
+    }
+
+    /* Drawer selebar layar penuh tidak menyisakan ruang untuk grid. */
+    body.kpi-viewer-drawer-open #page-content-wrapper {
+        right: 0;
+    }
+
+    .kpi-viewer-grip {
+        display: none;
+    }
+}
+
+/* ---------- Halaman dokumen tersendiri ----------
+   Di /dashboard/doc/{id} viewer BUKAN overlay: ia adalah isi halaman itu.
+   Jadi tanpa backdrop, tanpa sudut mengambang, dan menempati area konten
+   (kanan sidebar, bawah navbar) supaya navigasi aplikasi tetap terlihat.
+   Aturan ini menang atas .is-modal / .is-drawer karena lebih spesifik
+   (dua kelas pada elemen akar + satu keturunan). */
+.kpi-viewer.is-standalone .kpi-viewer-backdrop {
+    display: none;
+}
+
+/* Persis kotak #page-content-wrapper milik platform (app.css): 60px di bawah
+   navbar, 40px di atas footer, 240px dari kiri. Tidak ada angka ajaib baru --
+   halaman ini memang menggantikan isi area konten. */
+.kpi-viewer.is-standalone .kpi-viewer-panel {
+    position: fixed;
+    top: 60px;
+    left: 240px;
+    right: 0;
+    bottom: 40px;
+    width: auto;
+    height: auto;
+    transform: none;
+    border-radius: 0;
+    border-left: 1px solid rgba(var(--blue-rgb, 14, 124, 140), .12);
+    box-shadow: none;
+}
+
+.kpi-viewer.is-standalone .kpi-viewer-grip {
+    display: none;
+}
+
+body.sidebar-collapsed .kpi-viewer.is-standalone .kpi-viewer-panel,
+body.kpi-public .kpi-viewer.is-standalone .kpi-viewer-panel,
+body:not(.kpi-app-shell) .kpi-viewer.is-standalone .kpi-viewer-panel {
+    left: 0;
+}
+
+@media (max-width: 991.98px) {
+    .kpi-viewer.is-standalone .kpi-viewer-panel {
+        left: 0;
+    }
+}

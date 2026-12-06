@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/kpi-base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div th:if="${pending != null}" role="alert"
+         class="alert alert-warning animate__animated animate__fadeIn">
+        <i class="bi bi-hourglass-split me-2"></i>
+        Anda sudah memiliki pengajuan yang menunggu persetujuan. Tunggu keputusan
+        administrator sebelum mengajukan lagi.
+    </div>
+
+    <form method="post" th:action="@{/pic-request}" id="picForm">
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5 class="fw-bold mb-1">Pilih penanggungan Anda</h5>
+                <p class="text-muted mb-0">
+                    Centang department dan/atau section yang menjadi tanggung jawab Anda.
+                    Mencentang sebuah department <strong>tidak</strong> otomatis mencakup
+                    section di bawahnya — dokumen department dan dokumen section adalah
+                    slot yang terpisah, jadi keduanya penanggungan yang berbeda.
+                </p>
+            </div>
+        </div>
+
+        <div class="scope-group" th:each="group, gStat : ${groups}">
+            <h6 th:text="${group.division}">DIVISI</h6>
+            <div class="scope-dept" th:each="dept, dStat : ${group.departments}">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="targets"
+                           th:id="'t-' + ${gStat.index} + '-' + ${dStat.index}"
+                           th:value="${dept.name}"
+                           th:disabled="${pending != null}"/>
+                    <label class="form-check-label"
+                           th:for="'t-' + ${gStat.index} + '-' + ${dStat.index}"
+                           th:text="${dept.name}">Department</label>
+                    <div class="scope-hint">Dokumen KPI tingkat department</div>
+                </div>
+                <div class="scope-sections" th:if="${!dept.sections.isEmpty()}">
+                    <div class="form-check" th:each="sec, sStat : ${dept.sections}">
+                        <input class="form-check-input" type="checkbox" name="targets"
+                               th:id="'t-' + ${gStat.index} + '-' + ${dStat.index} + '-' + ${sStat.index}"
+                               th:value="${sec.targetName}"
+                               th:disabled="${pending != null}"/>
+                        <label class="form-check-label"
+                               th:for="'t-' + ${gStat.index} + '-' + ${dStat.index} + '-' + ${sStat.index}"
+                               th:text="${sec.targetName}">Section</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${groups.isEmpty()}" class="card shadow-sm mb-3">
+            <div class="card-body text-center py-5">
+                <div class="display-6 text-secondary mb-3"><i class="bi bi-inbox"></i></div>
+                <h5 class="fw-bold">Belum ada unit kerja yang bisa dipilih</h5>
+                <p class="text-muted mb-0">Hubungi administrator untuk melengkapi daftar
+                    department dan section.</p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a th:href="@{/upload}" class="btn btn-outline-secondary btn-sm">Batal</a>
+            <button type="button" class="btn btn-primary btn-sm" id="submitBtn"
+                    th:disabled="${pending != null}">
+                <i class="bi bi-send me-1"></i>Submit
+            </button>
+        </div>
+    </form>
+
+</div>
+
+<th:block layout:fragment="scripts-extra">
+    <script th:inline="javascript">
+        // Konfirmasi wajib: pilihan berlaku lintas tahun, bukan hanya tahun ini.
+        document.getElementById('submitBtn').addEventListener('click', function () {
+            var picked = Array.prototype.slice
+                .call(document.querySelectorAll('input[name="targets"]:checked'))
+                .map(function (c) { return c.value; });
+
+            if (picked.length === 0) {
+                Swal.fire({icon: 'warning', title: 'Belum ada pilihan',
+                           text: 'Centang minimal satu department atau section.'});
+                return;
+            }
+
+            Swal.fire({
+                icon: 'info',
+                title: 'Berlaku untuk semua tahun',
+                html: '<p class="mb-2">Pemilihan departemen dan section ini akan berlaku pada '
+                    + '<strong>semua tahun</strong>, tidak hanya tahun ini.</p>'
+                    + '<ul class="text-start small">'
+                    + picked.map(function (p) {
+                          var d = document.createElement('div');
+                          d.textContent = p;              // escape: nama unit mengandung & dan ,
+                          return '<li>' + d.innerHTML + '</li>';
+                      }).join('')
+                    + '</ul>',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, ajukan',
+                cancelButtonText: 'Periksa lagi'
+            }).then(function (r) {
+                if (r.isConfirmed) document.getElementById('picForm').submit();
+            });
+        });
+    </script>
+</th:block>
+</body>
+</html>

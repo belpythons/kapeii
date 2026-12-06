@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/kpi-base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!-- Counter di kiri, filter di kanan -- urutan yang sama dengan seluruh
+         halaman daftar bawaan platform (mis. admin/user/list.html). -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="text-muted">
+            Total: <strong th:text="${rows.size()}">0</strong> unit kerja menjadi tanggung jawab Anda
+            <span th:if="${isAdmin}" class="badge bg-secondary ms-1">akses administrator</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a th:href="@{/pic-request}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-person-plus me-1"></i>Request PIC
+            </a>
+            <label class="fw-semibold small mb-0" for="kpiYear">Tahun</label>
+            <select id="kpiYear" class="form-select form-select-sm w-auto"
+                    onchange="location.search = '?year=' + this.value">
+                <option th:each="y : ${years}" th:value="${y}" th:text="${y}"
+                        th:selected="${y == year}">2026</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- ============ Keadaan 1: punya penanggungan ============ -->
+    <div th:if="${!rows.isEmpty()}" class="kpi-grid">
+        <div th:each="row : ${rows}" class="card shadow-sm mb-3 kpi-target-card"
+             th:attr="data-target-name=${row.targetName}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                    <div>
+                        <div class="fw-bold" th:text="${row.targetName}">Section</div>
+                        <div class="text-muted small" th:text="${row.path}">Divisi › Department › Section</div>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary-emphasis align-self-center">
+                        <span th:text="${row.filledCount}">0</span> / <span th:text="${row.slots.size()}">6</span> dokumen
+                    </span>
+                </div>
+
+                <!-- Markup pill berasal dari KpiGridHtmlRenderer, penghasil yang
+                     sama dengan Dashboard. Sebelumnya digambar ulang di sini dan
+                     sudah menyimpang: tanpa ikon dokumen, dan tombol hapusnya
+                     tanda kali alih-alih tempat sampah. -->
+                <div th:utext="${row.linksHtml}"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Keadaan 3: pengajuan menunggu ============ -->
+    <div th:if="${rows.isEmpty() and pending != null}" class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <div class="display-6 text-warning mb-3"><i class="bi bi-hourglass-split"></i></div>
+            <h5 class="fw-bold">Pengajuan Anda sedang menunggu persetujuan</h5>
+            <p class="text-muted mb-3">
+                Administrator akan meninjau department dan section yang Anda ajukan.
+                Anda akan diberi tahu di halaman ini setelah diputuskan.
+            </p>
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item badge bg-secondary-subtle text-secondary-emphasis m-1"
+                    th:each="line : ${pending.lines}" th:text="${line.targetName}">Unit</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============ Keadaan 2: belum punya penanggungan ============ -->
+    <div th:if="${rows.isEmpty() and pending == null}" class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <div class="display-6 text-secondary mb-3"><i class="bi bi-person-badge"></i></div>
+            <h5 class="fw-bold">Anda belum memiliki penanggungan</h5>
+            <p class="text-muted mb-4">
+                Akun Anda belum terdaftar sebagai penanggung jawab pada departemen
+                atau section mana pun, sehingga belum ada dokumen yang bisa diunggah.
+                Silakan ajukan penanggungan Anda terlebih dahulu.
+            </p>
+            <a th:href="@{/pic-request}" class="btn btn-primary btn-pill">
+                <i class="bi bi-plus-lg me-1"></i>Request Person In Charge
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!--
+  Modal WAJIB berada di slot overlay (level body), bukan di dalam
+  layout:fragment="content".
+
+  #page-content-wrapper ber-position:fixed, yang MEMBENTUK stacking context.
+  Akibatnya z-index:1055 milik .modal terkurung di dalam konteks itu,
+  sedangkan .modal-backdrop yang dipasang Bootstrap sebagai anak <body>
+  ber-z-index:1050 di konteks akar -- sehingga backdrop menimpa SELURUH
+  wrapper berikut modalnya. Terbukti lewat elementsFromPoint di atas tombol:
+  modal-backdrop > BUTTON > modal-footer > FORM > modal.
+
+  Gejalanya: layar gelap, dialog terlihat tapi tidak bisa diklik, dan karena
+  backdrop-nya static tidak ada cara keluar -- halaman terkunci total.
+-->
+<th:block layout:fragment="overlay">
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
+
+    <!-- ============ Modal unggah ============ -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" method="post" enctype="multipart/form-data"
+                  th:action="@{/doc/upload}">
+                <input type="hidden" name="back" value="upload"/>
+                <input type="hidden" name="year" th:value="${year}"/>
+                <input type="hidden" name="target_name" id="upTarget"/>
+                <input type="hidden" name="period_index" id="upPeriod"/>
+                <div class="modal-header">
+                    <h5 class="modal-title">Unggah Dokumen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">
+                        <span class="text-muted small d-block">Unit kerja</span>
+                        <span class="fw-semibold" id="upTargetLabel">—</span>
+                    </p>
+                    <p class="mb-3">
+                        <span class="text-muted small d-block">Periode</span>
+                        <span class="fw-semibold" id="upPeriodLabel">—</span>
+                    </p>
+                    <label class="form-label small fw-semibold" for="pdfFile">Berkas PDF</label>
+                    <input class="form-control" type="file" id="pdfFile" name="pdf_file"
+                           accept="application/pdf" required/>
+                    <div class="form-text">Hanya PDF, maksimal 30 MB. Mengunggah ke slot yang sudah
+                        terisi akan menggantikan dokumen lama (versi lama tetap diarsipkan).</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Unggah</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ Form hapus (tersembunyi, dipakai semua tombol sampah) ============ -->
+    <form id="deleteForm" method="post" th:action="@{/doc/delete}" class="d-none">
+        <input type="hidden" name="back" value="upload"/>
+        <input type="hidden" name="doc_id" id="delDocId"/>
+    </form>
+
+    <!-- ============ Pop-up penolakan pengajuan ============ -->
+    <div th:if="${rejection != null}" class="modal fade" id="rejectionModal" tabindex="-1"
+         data-bs-backdrop="static" aria-labelledby="rejectionModalTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" method="post" th:action="@{/pic-request/ack}">
+                <input type="hidden" name="reqId" th:value="${rejection.reqId}"/>
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger" id="rejectionModalTitle">
+                        <i class="bi bi-x-circle-fill me-2"></i>Pengajuan PIC Ditolak
+                    </h5>
+                    <!-- Jalan keluar wajib ada: tanpa ini satu POST yang gagal
+                         mengunci pengguna di halaman ini selamanya. -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Pengajuan penanggungan Anda ditolak administrator dengan alasan:</p>
+                    <div class="alert alert-danger mb-3" th:text="${rejection.rejectReason}">Alasan</div>
+                    <p class="text-muted small mb-0">
+                        Anda dapat mengajukan kembali dengan pilihan department atau section yang sesuai.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</th:block>
+
+<th:block layout:fragment="scripts-extra">
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
+    <script th:src="@{/js/kpi-ui.js}"></script>
+    <script th:inline="javascript">
+        // Dipanggil kpi-ui.js lewat listener terdelegasi pada slot kosong.
+        // Global karena markup pill kini dirender di server tanpa onclick.
+        window.kpiOpenUpload = function (btn) {
+            var target = btn.dataset.targetName || '';
+            document.getElementById('upTarget').value = target;
+            document.getElementById('upPeriod').value = btn.dataset.periodIndex;
+            document.getElementById('upTargetLabel').textContent = target;
+            document.getElementById('upPeriodLabel').textContent = btn.dataset.periodLabel;
+            document.getElementById('pdfFile').value = '';
+
+            // Rekam target segera saat tombol dibuka
+            if (target) {
+                sessionStorage.setItem('kpi_last_upload_target', target);
+                var wrapper = document.getElementById('page-content-wrapper');
+                var scrollY = wrapper && wrapper.scrollTop ? wrapper.scrollTop : window.scrollY;
+                sessionStorage.setItem('kpi_last_scroll_y', String(scrollY));
+            }
+
+            new bootstrap.Modal(document.getElementById('uploadModal')).show();
+        };
+
+        function restoreLastScrollPosition() {
+            var lastTarget = sessionStorage.getItem('kpi_last_upload_target');
+            var lastScrollY = sessionStorage.getItem('kpi_last_scroll_y');
+            if (!lastTarget && !lastScrollY) return;
+
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+
+            function applyScroll() {
+                var card = null;
+                if (lastTarget) {
+                    var cards = document.querySelectorAll('.kpi-target-card');
+                    for (var i = 0; i < cards.length; i++) {
+                        if (cards[i].getAttribute('data-target-name') === lastTarget) {
+                            card = cards[i];
+                            break;
+                        }
+                    }
+                }
+
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    var wrapper = document.getElementById('page-content-wrapper');
+                    if (wrapper && wrapper.scrollHeight > wrapper.clientHeight) {
+                        var cardRect = card.getBoundingClientRect();
+                        var wrapperRect = wrapper.getBoundingClientRect();
+                        var targetTop = wrapper.scrollTop + (cardRect.top - wrapperRect.top) - (wrapper.clientHeight / 3);
+                        wrapper.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                    }
+                    card.classList.add('kpi-target-highlight');
+                    setTimeout(function () {
+                        card.classList.remove('kpi-target-highlight');
+                    }, 4000);
+                } else if (lastScrollY) {
+                    var y = parseInt(lastScrollY, 10);
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                    var wrapper = document.getElementById('page-content-wrapper');
+                    if (wrapper) wrapper.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }
+
+            // Jalankan segera dan ulangi setelah render tuntas
+            applyScroll();
+            setTimeout(applyScroll, 100);
+            setTimeout(applyScroll, 300);
+
+            // Bersihkan storage setelah pemulihan selesai
+            setTimeout(function () {
+                sessionStorage.removeItem('kpi_last_upload_target');
+                sessionStorage.removeItem('kpi_last_scroll_y');
+            }, 1200);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Pasang submit listener pada form upload
+            var uploadModalEl = document.getElementById('uploadModal');
+            if (uploadModalEl) {
+                var form = uploadModalEl.querySelector('form');
+                if (form) {
+                    form.addEventListener('submit', function () {
+                        var target = document.getElementById('upTarget').value;
+                        if (target) {
+                            sessionStorage.setItem('kpi_last_upload_target', target);
+                            var wrapper = document.getElementById('page-content-wrapper');
+                            var scrollY = wrapper && wrapper.scrollTop ? wrapper.scrollTop : window.scrollY;
+                            sessionStorage.setItem('kpi_last_scroll_y', String(scrollY));
+                        }
+                    });
+                }
+            }
+
+            // Pulihkan posisi scroll
+            restoreLastScrollPosition();
+
+            // Pop-up penolakan: acknowledge-only, tanpa tombol footer
+            var rejEl = document.getElementById('rejectionModal');
+            if (!rejEl) return;
+            var rejForm = rejEl.querySelector('form');
+            var rejModal = bootstrap.Modal.getOrCreateInstance(rejEl);
+            var acked = false;
+
+            rejEl.addEventListener('hidden.bs.modal', function () {
+                if (acked) return;
+                acked = true;
+                var csrfToken = document.querySelector('meta[name="_csrf"]');
+                var csrfHeader = document.querySelector('meta[name="_csrf_header"]');
+                var headers = {};
+                if (csrfToken && csrfHeader) headers[csrfHeader.content] = csrfToken.content;
+                fetch(rejForm.action, {
+                    method: 'POST',
+                    headers: headers,
+                    body: new URLSearchParams(new FormData(rejForm))
+                });
+            });
+
+            rejModal.show();
+            setTimeout(function () { rejModal.hide(); }, 8000);
+        });
+    </script>
+</th:block>
+</body>
+</html>

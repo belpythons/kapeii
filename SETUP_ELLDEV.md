@@ -32,7 +32,7 @@ Dokumen ini berisi panduan lengkap langkah demi langkah untuk menjalankan aplika
 
 Pastikan perkakas berikut telah terpasang di komputer:
 
-1. **Java JDK**: Versi 8 atau lebih baru (OpenJDK / Temurin / Oracle JDK).
+1. **Java JDK**: Versi 25 (LTS; OpenJDK / Temurin / Oracle JDK).
    ```powershell
    java -version
    ```

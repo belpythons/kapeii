@@ -1,0 +1,24 @@
+services:
+  kpi-oracle-converter:
+    image: ${KPI_ORACLE_IMAGE:-gvenzl/oracle-xe:11}
+    container_name: kpi-oracle-converter
+    shm_size: 1g
+    ports:
+      - "${KPI_CONVERTER_PORT:-15211}:1521"
+    environment:
+      ORACLE_PASSWORD: ${KPI_ORACLE_SYS_PASSWORD:-oracle}
+      NLS_LANG: .AL32UTF8
+    volumes:
+      - kpi-oracle-converter-data:/u01/app/oracle/oradata
+      - ${KPI_DUMP_DIR:-../../belva/KPI/portal-kpi-local/local/db-backup}:/dump:ro
+      - ./oracle-init:/db-init:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 10s
+      retries: 40
+      start_period: 30s
+
+volumes:
+  kpi-oracle-converter-data:
+    name: kpi-oracle-converter-data

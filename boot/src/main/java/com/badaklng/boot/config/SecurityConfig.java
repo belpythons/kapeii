@@ -1,70 +1,59 @@
 package com.badaklng.boot.config;
 
-import com.badaklng.platform.auth.AppUserDetailsService;
 import com.badaklng.platform.auth.CustomAuthenticationProvider;
 import com.badaklng.kpi.service.KpiUserProvisioningProvider;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.core.annotation.Order;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableGlobalMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor
-public class SecurityConfig extends WebSecurityConfigurerAdapter {
+public class SecurityConfig {
 
-    private final AppUserDetailsService userDetailsService;
     private final CustomAuthenticationProvider customAuthenticationProvider;
     private final KpiUserProvisioningProvider kpiUserProvisioningProvider;
 
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
-        http
-                // Spring Security default-nya X-Frame-Options: DENY, yang memblokir
-                // iframe viewer.html milik PDF.js SEKALIPUN sama origin -- pratinjau
-                // dokumen gagal tampil tanpa pesan apa pun selain error di console.
-                // SAMEORIGIN tetap menutup clickjacking dari situs lain, dan inilah
-                // yang dipakai portal 8117 dengan alasan yang sama.
-                .headers().frameOptions().sameOrigin().and()
-                .authorizeRequests()
-                .antMatchers("/login", "/403", "/css/**", "/js/**", "/image/**", "/images/**", "/webjars/**",
-                        "/vendor/**")
-                .permitAll()
-                .antMatchers("/admin/**").hasAnyRole("ADMIN", "SYSADM")
-                .anyRequest().authenticated()
-                .and()
-                .formLogin()
-                .loginPage("/login")
-                .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/upload", true)
-                .failureUrl("/login?error=true")
-                .usernameParameter("username")
-                .passwordParameter("password")
-                .and()
-                .logout()
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/dashboard-public")
-                .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID")
-                .and()
-                .exceptionHandling()
-                .accessDeniedPage("/403")
-                .and()
-                .sessionManagement()
-                .maximumSessions(1)
-                .expiredUrl("/login?expired=true");
-    }
-
-    @Override
-    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+    @Bean
+    @Order(2)
+    SecurityFilterChain applicationSecurityFilterChain(HttpSecurity http) throws Exception {
         // Provider KPI menangani LDAP (termasuk fallback o=users -> o=jkt dan
         // pemetaan cn -> badgeNumber). Provider platform tetap menangani akun
         // LOCAL dan menjadi fallback untuk konfigurasi LDAP lama.
-        auth.authenticationProvider(kpiUserProvisioningProvider);
-        auth.authenticationProvider(customAuthenticationProvider);
+        http.authenticationProvider(kpiUserProvisioningProvider)
+                .authenticationProvider(customAuthenticationProvider)
+                // SAMEORIGIN tetap membatasi penyematan lintas situs sambil
+                // mengizinkan PDF.js membuka viewer di iframe satu origin.
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/login", "/403", "/css/**", "/js/**", "/image/**", "/images/**",
+                                "/webjars/**", "/vendor/**")
+                        .permitAll()
+                        .requestMatchers("/admin/**").hasAnyRole("ADMIN", "SYSADM")
+                        .anyRequest().authenticated())
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .defaultSuccessUrl("/upload", true)
+                        .failureUrl("/login?error=true")
+                        .usernameParameter("username")
+                        .passwordParameter("password"))
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/dashboard-public")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID"))
+                .exceptionHandling(exceptions -> exceptions.accessDeniedPage("/403"))
+                .sessionManagement(session -> session
+                        .maximumSessions(1)
+                        .expiredUrl("/login?expired=true"));
+
+        return http.build();
     }
 }

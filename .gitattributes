@@ -2,7 +2,6 @@
 # tanpa core.autocrlf bisa mengirim CRLF dan skrip shell gagal dengan
 # "bad interpreter: /bin/bash^M".
 * text=auto eol=lf
-
 # Biner — jangan pernah dikonversi
 *.png   binary
 *.jpg   binary
@@ -14,3 +13,5 @@
 *.woff  binary
 *.woff2 binary
 *.bcmap binary
+*.mv.db.clean filter=lfs diff=lfs merge=lfs -text
+*.war filter=lfs diff=lfs merge=lfs -text

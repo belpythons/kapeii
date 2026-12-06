@@ -3,8 +3,9 @@
 Portal dokumen KPI PT Badak NGL. Menggantikan portal lama di
 `http://10.10.1.187:8117/kpi` dan memakai **database yang sama persis**.
 
-Dibangun sebagai aplikasi Spring Boot **WAR** (di-deploy ke WebLogic 14.1.1,
-sekaligus tetap bisa dijalankan `java -jar`) di atas pustaka
+Dibangun sebagai aplikasi Spring Boot **WAR** (dijalankan dengan embedded Tomcat
+atau dideploy ke container Jakarta yang kompatibel, sekaligus bisa dijalankan
+`java -jar`) di atas pustaka
 `com.badaklng:platform` (auth, menu, role, scheduler, mail queue, error log,
 parameter, katalog, layout dasar). Pustaka itu **ditarik sebagai dependency
 Maven** dari Gitea Packages — bukan disalin ke dalam repo ini. Sumbernya:
@@ -23,11 +24,14 @@ kpi/
 
 | Perkakas | Versi |
 |---|---|
-| Java | 8+ |
+| Java | 25 (LTS) |
 | Maven | 3.6+ |
 | Oracle JDBC | `ojdbc8` di `~/.m2` — tidak ada di Maven Central |
 | Token Gitea | scope `read:package`, di `~/.m2/settings.xml` dengan id `gitea` |
-| WebLogic | **14.1.1** atau 12.2.1.x — Spring Boot 2.7 butuh Servlet 3.1. WebLogic 12.1.3 (Servlet 3.0) TIDAK bisa |
+| Spring Boot | 3.5.16 — mendukung Java 17–25 |
+| `com.badaklng:platform` | 2.0.0 — Jakarta/Spring Boot 3 generation |
+| Jakarta container | Servlet 5.0+ dan runtime yang vendor-certified untuk JDK 25 |
+| WebLogic 14.1.1 | **Tidak kompatibel** — Servlet 4 / `javax.*`; deploy perlu runtime Jakarta baru yang Oracle certify untuk JDK 25 |
 
 **Pasang ojdbc8 sekali:**
 
@@ -332,11 +336,20 @@ Gitea Releases.
 
 ---
 
-## Deploy ke WebLogic 14.1.1
+## WebLogic deployment compatibility
 
-WAR-nya membawa kredensialnya sendiri di
+Spring Boot 3 uses Jakarta APIs and requires a Servlet 5.0+ container. The
+previous WebLogic 14.1.1 target uses the older `javax.*` / Servlet 4 generation
+and cannot deploy this application. The repository descriptor is updated for
+Jakarta package preferences, but a deployable WebLogic version certified for
+JDK 25 must be selected and validated by the platform owner before production
+deployment. This runtime certification/deployment was not available during the
+Java upgrade verification.
+
+WAR tetap dapat dijalankan dengan embedded Tomcat atau `java -jar`. Jika kelak
+dideploy ke WebLogic Jakarta yang kompatibel, konfigurasi WAR berada di
 `WEB-INF/classes/application-local.properties`, jadi **tidak perlu** Generic
-Data Source maupun berkas konfigurasi di sisi server. Cukup unggah dan start.
+Data Source maupun berkas konfigurasi di sisi server.
 
 **Periksa dulu artefaknya menunjuk database mana:**
 
@@ -354,9 +367,9 @@ Yang mengatur perilakunya:
 | Berkas / setelan | Efek |
 |---|---|
 | `boot/src/main/webapp/WEB-INF/weblogic.xml` | `<context-root>/kpi</context-root>` — inilah yang menentukan URL, **bukan** `server.servlet.context-path` (properti itu diabaikan WebLogic). Cookie session dinamai `SESSIONID_KPI` supaya tidak bertabrakan dengan aplikasi lain di domain yang sama |
-| `prefer-application-packages` di berkas yang sama | WebLogic membawa salinannya sendiri (lebih tua) untuk Spring, Hibernate, Jackson, javax.persistence, javax.validation, dst. Tanpa blok ini versi container yang menang dan deploy gagal dengan `NoSuchMethodError` / `LinkageError` |
+| `prefer-application-packages` di berkas yang sama | Mengutamakan Spring, Hibernate, Jackson, Jakarta Persistence, dan Jakarta Validation milik aplikasi daripada salinan server yang berbeda versi |
 | `BootApplication extends SpringBootServletInitializer` | titik masuk saat WAR dijalankan container. Diabaikan oleh `java -jar`, yang lewat `main()` |
-| tidak ada `web.xml` | disengaja — bootstrap lewat SPI `ServletContainerInitializer` (Servlet 3.1) |
+| tidak ada `web.xml` | disengaja — bootstrap lewat SPI `ServletContainerInitializer` (Servlet 5.0+) |
 | `finalName` = `kpi` | nama aplikasi di konsol WebLogic jadi `kpi`, bukan `boot-1.0.0-SNAPSHOT` |
 
 > **`oracle.jdbc.*` sengaja TIDAK ada di `prefer-application-packages`.**

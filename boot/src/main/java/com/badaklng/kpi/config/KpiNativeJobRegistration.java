@@ -4,7 +4,7 @@ import com.badaklng.kpi.scheduler.KpiYearRolloverJob;
 import com.badaklng.platform.scheduler.AppSchedulerService;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 /**
  * Registrasi job Quartz native milik modul KPI, mengikuti pola ekstensi

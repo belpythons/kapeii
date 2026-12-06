@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/kpi-base}">
+<head>
+    <link rel="stylesheet" th:href="@{/css/kpi-grid.css}"/>
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer-css}"/>
+</head>
+<body>
+<div layout:fragment="content">
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDashboard"
+                    type="button" role="tab">Dashboard</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCapaian"
+                    type="button" role="tab">Capaian</button>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="tabDashboard" role="tabpanel">
+            <th:block th:replace="~{kpi/fragments/dashboard-content :: grid(false)}"/>
+        </div>
+        <div class="tab-pane fade" id="tabCapaian" role="tabpanel">
+            <!-- halaman ini cuma dirender untuk user yang login -- lihat
+                 KpiDashboardController.dashboard() -- jadi showAudit selalu true. -->
+            <th:block th:replace="~{kpi/fragments/capaian-content :: capaian(true)}"/>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="overlay">
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer}"/>
+</th:block>
+
+<th:block layout:fragment="scripts-extra">
+    <th:block th:replace="~{kpi/fragments/viewer :: viewer-js}"/>
+    <script th:src="@{/js/kpi-ui.js}"></script>
+    <script th:inline="javascript">
+        // Slot kosong di grid mengarahkan ke halaman Upload; kpi-ui.js yang
+        // menangani kliknya, halaman ini cukup memberi tahu tujuannya.
+        window.KPI_UPLOAD_URL = /*[[@{/upload}]]*/ '/upload';
+
+        // Accordion department -> section. Klik yang mendarat di pill diabaikan
+        // supaya membuka dokumen tidak ikut melipat barisnya.
+        function kpiToggleRow(row) {
+            var open = row.classList.toggle('is-open');
+            row.setAttribute('aria-expanded', open ? 'true' : 'false');
+            var box = document.getElementById(row.getAttribute('data-toggle'));
+            if (box) box.classList.toggle('is-open', open);
+        }
+
+        document.addEventListener('click', function (e) {
+            var row = e.target.closest('.kpi-row[data-toggle]');
+            if (!row || e.target.closest('.kpi-pill, .kpi-del-btn')) return;
+            kpiToggleRow(row);
+        });
+
+        // Baris accordion punya role="button" dan tabindex="0"; tanpa handler ini
+        // ia bisa difokus tapi tidak bisa dibuka dari keyboard.
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            var row = e.target.closest('.kpi-row[data-toggle]');
+            if (!row) return;
+            e.preventDefault();
+            kpiToggleRow(row);
+        });
+
+        // Tab Capaian: DataTables client-side saja (dom:'rtip' -- kotak cari
+        // & show-entries bawaan dibuang, jumlah baris masih kecil), pola sama
+        // kpi/admin/pic.html. order:[] mematikan sort awal bawaan DataTables
+        // (kolom pertama, ascending) -- tanpa ini urutan section per
+        // department dari server (KpiCapaianService.listForDashboard) diganti
+        // begitu saja jadi alfabetis oleh DataTables.
+        $(document).ready(function () {
+            $('#capaianTable').DataTable({ pageLength: 25, dom: 'rtip', order: [] });
+
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('tab') === 'capaian' || window.location.hash === '#tabCapaian') {
+                var tabBtn = document.querySelector('button[data-bs-target="#tabCapaian"]');
+                if (tabBtn) {
+                    var tab = bootstrap.Tab.getOrCreateInstance(tabBtn);
+                    tab.show();
+                }
+            }
+        });
+    </script>
+</th:block>
+</body>
+</html>
