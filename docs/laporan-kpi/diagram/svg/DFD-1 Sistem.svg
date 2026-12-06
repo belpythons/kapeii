@@ -54,20 +54,20 @@
 <rect x="197.8" y="197.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="260.0" y="216.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">buka dashboard</text>
 <path d="M190.0,338.0 L260.0,338.0 L260.0,319.0 L330.0,319.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="179.4" y="326.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="345.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">PDF, hapus</text>
+<rect x="209.4" y="310.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="255.0" y="329.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">PDF, hapus</text>
 <path d="M190.0,362.0 L260.0,362.0 L260.0,429.0 L330.0,429.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="179.4" y="350.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="369.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">capaian TW</text>
+<rect x="214.4" y="366.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="260.0" y="385.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">capaian TW</text>
 <path d="M110.0,374.0 L110.0,539.0 L330.0,539.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <rect x="178.6" y="527.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="220.0" y="546.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ajuan PIC</text>
 <path d="M190.0,581.0 L260.0,581.0 L260.0,539.0 L330.0,539.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="158.6" y="569.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="588.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">setujui / tolak</text>
+<rect x="198.6" y="555.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="265.0" y="574.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">setujui / tolak</text>
 <path d="M190.0,611.0 L260.0,611.0 L260.0,649.0 L330.0,649.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="162.8" y="599.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="618.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">assign / cabut</text>
+<rect x="202.8" y="617.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="265.0" y="636.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">assign / cabut</text>
 <path d="M1010.0,829.0 L425.0,829.0 L425.0,803.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <rect x="659.4" y="817.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="717.5" y="836.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">jadwal harian</text>
@@ -90,9 +90,9 @@
 <rect x="556.1" y="527.4" width="107.8" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="610.0" y="546.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan ajuan</text>
 <path d="M520.0,649.0 L610.0,649.0 L610.0,639.0 L700.0,639.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="523.6" y="637.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="565.0" y="656.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis hak</text>
+<rect x="523.6" y="617.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="565.0" y="636.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis hak</text>
 <path d="M520.0,649.0 L600.0,649.0 L600.0,739.0 L700.0,739.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="591.9" y="727.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="650.0" y="746.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">cari karyawan</text>
+<rect x="561.9" y="752.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="620.0" y="771.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">cari karyawan</text>
 </svg>

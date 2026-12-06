@@ -3,13 +3,13 @@
 <rect width="1270" height="744" fill="#ffffff"/>
 <rect x="20.0" y="50.0" width="1229.29" height="224.8235294117647" fill="#fff" stroke="#d6b656"/>
 <rect x="20.0" y="50.0" width="1229.29" height="30" fill="#fff2cc" stroke="#d6b656"/>
-<text x="634.6" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Karyawan / PIC</text>
+<text x="26.0" y="71.8" font-size="18.2" text-anchor="start" fill="#222" font-weight="bold">Karyawan / PIC</text>
 <rect x="20.0" y="281.0" width="1229.29" height="145.8235294117647" fill="#fff" stroke="#6c8ebf"/>
 <rect x="20.0" y="281.0" width="1229.29" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="634.6" y="302.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">KPI Portal (sistem)</text>
+<text x="26.0" y="302.8" font-size="18.2" text-anchor="start" fill="#222" font-weight="bold">KPI Portal (sistem)</text>
 <rect x="20.0" y="433.0" width="1229.29" height="280.0" fill="#fff" stroke="#82b366"/>
 <rect x="20.0" y="433.0" width="1229.29" height="30" fill="#d5e8d4" stroke="#82b366"/>
-<text x="634.6" y="454.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
+<text x="26.0" y="454.8" font-size="18.2" text-anchor="start" fill="#222" font-weight="bold">Administrator</text>
 <ellipse cx="75.0" cy="175.0" rx="25.0" ry="25.0" fill="#ffffff" stroke="#333333"/>
 <text x="75.0" y="181.3" font-size="16.799999999999997" text-anchor="middle" fill="#222"></text>
 <rect x="140.0" y="140.0" width="170.0" height="70.0" rx="13" fill="#ffffff" stroke="#333333"/>

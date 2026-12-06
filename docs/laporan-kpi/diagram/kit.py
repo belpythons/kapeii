@@ -71,9 +71,9 @@ class Page:
                                rata=rata, warna_teks=warna_teks))
         return id
 
-    def lajur(self, x, y, w, h, judul, warna="abu", id=None, tinggi_judul=30):
+    def lajur(self, x, y, w, h, judul, warna="abu", id=None, tinggi_judul=30, rata="center"):
         id = self._id(id)
-        self.items.append(dict(t="lajur", id=id, x=x, y=y, w=w, h=h, judul=judul, warna=warna, th=tinggi_judul))
+        self.items.append(dict(t="lajur", id=id, x=x, y=y, w=w, h=h, judul=judul, warna=warna, th=tinggi_judul, rata=rata))
         return id
 
     def aktor(self, x, y, nama, id=None):
@@ -347,7 +347,7 @@ class Page:
                 f, s = WARNA[it["warna"]]
                 o.append(f'<rect x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["h"]}" fill="#fff" stroke="{s}"/>')
                 o.append(f'<rect x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["th"]}" fill="{f}" stroke="{s}"/>')
-                o.append(teks_blok(it["x"], it["y"], it["w"], it["th"], it["judul"], 13*FS, True, "center"))
+                o.append(teks_blok(it["x"], it["y"], it["w"], it["th"], it["judul"], 13*FS, True, it.get("rata", "center")))
         for it in self.items:
             t = it["t"]
             if t == "box":

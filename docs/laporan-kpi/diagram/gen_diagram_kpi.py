@@ -68,7 +68,7 @@ def erd2():
     cp = tb(p, 890, 60, "KPI_CAPAIAN_T", 330, "kuning")
     pa = tb(p, 890, 400, "KPI_POSITION_ACL_T", 330, "abu")
     hr = tb(p, 30, 440, "KPI_HR_EMPLOYEE_T", 300, "abu")
-    p.edge(at, au, "FK USER", sa="l", ta="r", fa=0.4, fb=0.3, er=("N", "1"))
+    p.edge(at, au, "FK", sa="l", ta="r", fa=0.4, fb=0.3, er=("N", "1"))
     p.edge(at, tg, "FK TARGET", sa="b", ta="t", fa=0.5, fb=0.5, er=("N", "1"))
     p.edge(cp, tg, "FK TARGET", sa="l", ta="r", fa=0.8, fb=0.25, er=("01", "1"))
     p.edge(pa, tg, "FK", sa="l", ta="r", fa=0.4, fb=0.75, er=("N", "1"))
@@ -207,11 +207,11 @@ def dfd1():
     p.edge(p1, ld, "bind", sa="r", ta="l", panah="both", via=[(600, 100), (600, 100)]) if False else None
     p.edge(p1, ld, "bind", sa="t", ta="l", panah="both", via=[(425, 48), (985, 48), (985, 100)])
     p.edge(pub, p2, "buka dashboard", sa="r", ta="l")
-    p.edge(pic, p3, "PDF, hapus", sa="r", ta="l", fa=0.4)
-    p.edge(pic, p4, "capaian TW", sa="r", ta="l", fa=0.8, via=[(260, 363), (260, 430)])
+    p.edge(pic, p3, "PDF, hapus", sa="r", ta="l", fa=0.4, offset_label=(30, -16))
+    p.edge(pic, p4, "capaian TW", sa="r", ta="l", fa=0.8, via=[(260, 363), (260, 430)], offset_label=(35, 16))
     p.edge(pic, p5, "ajuan PIC", sa="b", ta="l", via=[(110, 540)])
-    p.edge(adm, p5, "setujui / tolak", sa="r", ta="l", fa=0.2, via=[(260, 582), (260, 540)])
-    p.edge(adm, p6, "assign / cabut", sa="r", ta="l", fa=0.7, via=[(260, 612), (260, 650)])
+    p.edge(adm, p5, "setujui / tolak", sa="r", ta="l", fa=0.2, via=[(260, 582), (260, 540)], offset_label=(40, -14))
+    p.edge(adm, p6, "assign / cabut", sa="r", ta="l", fa=0.7, via=[(260, 612), (260, 650)], offset_label=(40, 18))
     p.edge(qz, p7, "jadwal harian", sa="l", ta="b", via=None)
     p.edge(hr, d8, "snapshot", sa="l", ta="r", via=[(980, 690), (980, 740)])
     p.edge(p1, d1, "", sa="r", ta="l", panah="both")
@@ -221,8 +221,8 @@ def dfd1():
     p.edge(p3, d7, "audit", sa="r", ta="l")
     p.edge(p4, d5, "simpan", sa="r", ta="l")
     p.edge(p5, d6, "simpan ajuan", sa="r", ta="l")
-    p.edge(p6, d4, "tulis hak", sa="r", ta="l")
-    p.edge(p6, d8, "cari karyawan", sa="r", ta="l", via=[(600, 650), (600, 740)])
+    p.edge(p6, d4, "tulis hak", sa="r", ta="l", offset_label=(0, -20))
+    p.edge(p6, d8, "cari karyawan", sa="r", ta="l", via=[(600, 650), (600, 740)], offset_label=(-30, 25))
     p.label(975, 200, 190, 330,
             "Aliran tambahan (tidak digambar agar terbaca):\n"
             "- 3.0 dan 4.0 membaca D4 (ACL) sebelum menyimpan\n"
@@ -527,9 +527,9 @@ def status():
 
 def bpmn():
     p = Page("BPMN Proses KPI", "BPMN: proses pengelolaan dokumen dan capaian KPI pada KPI Portal", 1330, 860)
-    p.lajur(20, 50, 1290, 240, "Karyawan / PIC", "kuning")
-    p.lajur(20, 300, 1290, 240, "KPI Portal (sistem)", "biru")
-    p.lajur(20, 550, 1290, 280, "Administrator", "hijau")
+    p.lajur(20, 50, 1290, 240, "Karyawan / PIC", "kuning", rata="left")
+    p.lajur(20, 300, 1290, 240, "KPI Portal (sistem)", "biru", rata="left")
+    p.lajur(20, 550, 1290, 280, "Administrator", "hijau", rata="left")
     s = p.box(50, 150, 50, 50, "", "lingkar", "putih")
     t1 = p.box(140, 140, 170, 70, "Login (LDAP)", "round", "putih")
     g1 = p.box(360, 130, 150, 90, "Sudah menjadi PIC?", "diamond", "kuning")
@@ -600,11 +600,11 @@ def dfd2_pic():
     d6 = p.box(820, 90, 280, 60, "D6  KPI_PIC_REQUEST_T/_D_T", "datastore", "putih", rata="left")
     d4 = p.box(820, 360, 280, 60, "D4  KPI_ACL_TARGET_T", "datastore", "putih", rata="left")
     d8 = p.box(820, 540, 280, 60, "D8  KPI_HR_EMPLOYEE_T", "datastore", "putih", rata="left")
-    p.edge(kar, p51, "pilihan unit kerja", sa="r", ta="l")
+    p.edge(kar, p51, "pilihan unit kerja", sa="r", ta="l", offset_label=(35,-18))
     p.edge(p51, d6, "simpan PENDING", sa="r", ta="l")
     p.edge(adm, p52, "setujui", sa="t", ta="l", via=[(115, 260)])
     p.edge(adm, p53, "tolak + alasan", sa="r", ta="l", fa=0.15, via=[(250, 534), (250, 410)])
-    p.edge(p53, d6, "REJECTED + alasan", sa="r", ta="l", fb=0.15, via=[(740, 410), (740, 99)])
+    p.edge(p53, d6, "REJECTED + alasan", sa="r", ta="l", fb=0.15, via=[(740, 410), (740, 99)], offset_label=(0, -75))
     p.edge(p52, d6, "status APPROVED", sa="r", ta="b", via=[(700, 260), (960, 260)])
     p.edge(p52, d4, "tulis hak semua tahun", sa="r", ta="t", fa=0.8, fb=0.2, via=[(600, 290), (900, 290)]) if False else p.edge(p52, d4, "tulis hak", sa="b", ta="l", via=[(405, 340), (790, 340), (790, 390)])
     p.edge(p53, d6, "status REJECTED, alasan", sa="r", ta="b", fa=0.2, fb=0.8, via=[(740, 385), (1040, 385)]) if False else None
