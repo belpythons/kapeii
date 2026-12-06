@@ -9,7 +9,7 @@ import html
 import pathlib
 from xml.sax.saxutils import escape
 
-FS = 1.3
+FS = 1.4
 FONT = "Liberation Sans, Arial, Helvetica, sans-serif"
 LEBAR_HURUF = 0.54  # perkiraan lebar rata-rata karakter terhadap ukuran huruf
 

@@ -145,7 +145,7 @@ Gambar 4.5. DFD level 2: proses 5.0 dan 6.0 pengajuan dan pengelolaan PIC (Disus
 
 Gambar 4.6 memuat empat aktor manusia (publik, karyawan, PIC, administrator) dan dua aktor sistem (LDAP dan Quartz). Publik hanya dapat membaca dashboard dan dokumen; seluruh penulisan memerlukan sesi login.
 
-![](gambar/uc-ikhtisar.png#9)
+![](gambar/uc-ikhtisar.png#13)
 
 Gambar 4.6. *Use case diagram* KPI Portal (Disusun penulis)
 

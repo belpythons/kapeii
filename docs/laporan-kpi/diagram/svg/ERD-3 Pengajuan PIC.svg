@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect width="1300" height="560" fill="#ffffff"/>
-<text x="20" y="26" font-size="21" font-weight="bold" fill="#222">ERD-3. Pengajuan penanggungan unit kerja (Request PIC)</text>
+<text x="20" y="26" font-size="22" font-weight="bold" fill="#222">ERD-3. Pengajuan penanggungan unit kerja (Request PIC)</text>
 <rect x="40" y="70" width="340" height="188" fill="#fff" stroke="#d6b656"/>
 <rect x="40" y="70" width="340" height="26" fill="#fff2cc" stroke="#d6b656"/>
-<text x="210.0" y="88.8" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_PIC_REQUEST_T</text>
+<text x="210.0" y="89.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_PIC_REQUEST_T</text>
 <text x="45" y="109" font-size="13" fill="#222" font-weight="bold">PK  REQ_ID</text>
 <text x="375" y="109" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
 <rect x="40" y="114" width="340" height="18" fill="#f7f7f7"/>
@@ -30,7 +30,7 @@
 <rect x="40" y="70" width="340" height="188" fill="none" stroke="#d6b656"/>
 <rect x="520" y="70" width="340" height="80" fill="#fff" stroke="#d6b656"/>
 <rect x="520" y="70" width="340" height="26" fill="#fff2cc" stroke="#d6b656"/>
-<text x="690.0" y="88.8" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_PIC_REQUEST_D_T</text>
+<text x="690.0" y="89.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_PIC_REQUEST_D_T</text>
 <text x="525" y="109" font-size="13" fill="#222" font-weight="bold">PK,FK  REQ_ID</text>
 <text x="855" y="109" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
 <rect x="520" y="114" width="340" height="18" fill="#f7f7f7"/>
@@ -41,7 +41,7 @@
 <rect x="520" y="70" width="340" height="80" fill="none" stroke="#d6b656"/>
 <rect x="520" y="280" width="340" height="134" fill="#fff" stroke="#82b366"/>
 <rect x="520" y="280" width="340" height="26" fill="#d5e8d4" stroke="#82b366"/>
-<text x="690.0" y="298.9" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_ACL_TARGET_T</text>
+<text x="690.0" y="299.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_ACL_TARGET_T</text>
 <text x="525" y="319" font-size="13" fill="#222" font-weight="bold">PK,FK  USERNAME</text>
 <text x="855" y="319" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="520" y="324" width="340" height="18" fill="#f7f7f7"/>
@@ -58,15 +58,16 @@
 <text x="525" y="409" font-size="13" fill="#222">ACTIVE</text>
 <text x="855" y="409" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
 <rect x="520" y="280" width="340" height="134" fill="none" stroke="#82b366"/>
-<text x="906.0" y="124.2" font-size="14.3" text-anchor="start" fill="#333333">Aturan yang tertulis di skrip dan kode:</text><text x="906.0" y="142.1" font-size="14.3" text-anchor="start" fill="#333333"></text><text x="906.0" y="159.9" font-size="14.3" text-anchor="start" fill="#333333">1. STATUS: PENDING, APPROVED, REJECTED</text><text x="906.0" y="177.8" font-size="14.3" text-anchor="start" fill="#333333">(CHECK).</text><text x="906.0" y="195.7" font-size="14.3" text-anchor="start" fill="#333333">2. SELECTED 'Y'/'N': jejak yang diminta</text><text x="906.0" y="213.6" font-size="14.3" text-anchor="start" fill="#333333">pengguna versus yang akhirnya disetujui</text><text x="906.0" y="231.4" font-size="14.3" text-anchor="start" fill="#333333">admin.</text><text x="906.0" y="249.3" font-size="14.3" text-anchor="start" fill="#333333">3. NOTIFIED 'N' pada penolakan memicu pop-up</text><text x="906.0" y="267.2" font-size="14.3" text-anchor="start" fill="#333333">setelah login; 'Y' setelah dikonfirmasi.</text><text x="906.0" y="285.1" font-size="14.3" text-anchor="start" fill="#333333">4. Sengaja tanpa FK ke KPI_TARGET_T:</text><text x="906.0" y="302.9" font-size="14.3" text-anchor="start" fill="#333333">pengajuan berlaku lintas tahun (PK target</text><text x="906.0" y="320.8" font-size="14.3" text-anchor="start" fill="#333333">memuat tahun); validasi di service.</text><text x="906.0" y="338.7" font-size="14.3" text-anchor="start" fill="#333333">5. Hak hasil persetujuan ditulis pada setiap</text><text x="906.0" y="356.6" font-size="14.3" text-anchor="start" fill="#333333">tahun yang memiliki target tersebut.</text>
+<text x="906.0" y="96.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">Aturan yang tertulis di skrip dan kode:</text><text x="906.0" y="115.7" font-size="15.399999999999999" text-anchor="start" fill="#333333"></text><text x="906.0" y="134.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">1. STATUS: PENDING, APPROVED, REJECTED</text><text x="906.0" y="154.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">(CHECK).</text><text x="906.0" y="173.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">2. SELECTED 'Y'/'N': jejak yang diminta</text><text x="906.0" y="192.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">pengguna versus yang akhirnya disetujui</text><text x="906.0" y="211.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">admin.</text><text x="906.0" y="231.2" font-size="15.399999999999999" text-anchor="start" fill="#333333">3. NOTIFIED 'N' pada penolakan memicu</text><text x="906.0" y="250.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">pop-up setelah login; 'Y' setelah</text><text x="906.0" y="269.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">dikonfirmasi.</text><text x="906.0" y="288.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">4. Sengaja tanpa FK ke KPI_TARGET_T:</text><text x="906.0" y="308.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">pengajuan berlaku lintas tahun (PK target</text><text x="906.0" y="327.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">memuat tahun); validasi di service.</text><text x="906.0" y="346.7" font-size="15.399999999999999" text-anchor="start" fill="#333333">5. Hak hasil persetujuan ditulis pada</text><text x="906.0" y="365.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">setiap tahun yang memiliki target</text><text x="906.0" y="385.2" font-size="15.399999999999999" text-anchor="start" fill="#333333">tersebut.</text>
 <path d="M520.0,102.0 L450.0,102.0 L450.0,126.4 L380.0,126.4" fill="none" stroke="#333333" stroke-width="1.3"/>
 <line x1="508.0" y1="102.0" x2="520.0" y2="95.0" stroke="#333" stroke-width="1.3"/><line x1="508.0" y1="102.0" x2="520.0" y2="109.0" stroke="#333" stroke-width="1.3"/><line x1="508.0" y1="102.0" x2="520.0" y2="102.0" stroke="#333" stroke-width="1.3"/>
 <line x1="388.0" y1="132.4" x2="388.0" y2="120.4" stroke="#333" stroke-width="1.3"/><line x1="392.0" y1="132.4" x2="392.0" y2="120.4" stroke="#333" stroke-width="1.3"/>
-<rect x="407.6" y="91.1" width="154.7" height="21.9" fill="#fff" opacity="0.92"/>
-<text x="485.0" y="108.9" font-size="14.3" text-anchor="middle" fill="#222">FK KPI_PIC_REQ_D_FK</text>
+<rect x="414.5" y="80.8" width="141.1" height="42.5" fill="#fff" opacity="0.92"/>
+<text x="485.0" y="100.0" font-size="15.399999999999999" text-anchor="middle" fill="#222">FK</text>
+<text x="485.0" y="119.2" font-size="15.399999999999999" text-anchor="middle" fill="#222">KPI_PIC_REQ_D_FK</text>
 <path d="M690.0,150.0 L690.0,280.0" fill="none" stroke="#333333" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#pn)"/>
-<rect x="612.6" y="186.2" width="154.7" height="57.6" fill="#fff" opacity="0.92"/>
-<text x="690.0" y="204.1" font-size="14.3" text-anchor="middle" fill="#222">disetujui: ditulis</text>
-<text x="690.0" y="221.9" font-size="14.3" text-anchor="middle" fill="#222">ke ACL (UPDATE lalu</text>
-<text x="690.0" y="239.8" font-size="14.3" text-anchor="middle" fill="#222">INSERT)</text>
+<rect x="611.2" y="184.1" width="157.7" height="61.7" fill="#fff" opacity="0.92"/>
+<text x="690.0" y="203.4" font-size="15.399999999999999" text-anchor="middle" fill="#222">disetujui: ditulis</text>
+<text x="690.0" y="222.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ke ACL (UPDATE</text>
+<text x="690.0" y="241.9" font-size="15.399999999999999" text-anchor="middle" fill="#222">lalu INSERT)</text>
 </svg>
