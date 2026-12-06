@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Harness uji KPI Portal (laporan KP). Mengompilasi SEBAGIAN kode produksi dari boot/src/main/java
+     (model, repository, scheduler, KpiAccessService) terhadap H2 MODE=Oracle. Pustaka internal `platform`
+     tidak tersedia, sehingga hanya SecurityUtils.getCurrentUsername() yang diganti test double (src/stub). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local.laporan</groupId>
+  <artifactId>kpi-uji-h2</artifactId>
+  <version>1.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <spring.version>6.2.12</spring.version>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-jdbc</artifactId><version>${spring.version}</version></dependency>
+    <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-core</artifactId><version>6.5.5</version></dependency>
+    <dependency><groupId>org.quartz-scheduler</groupId><artifactId>quartz</artifactId><version>2.5.0</version></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-simple</artifactId><version>2.0.16</version></dependency>
+    <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><version>2.3.232</version></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.4</version><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.0</version>
+        <executions><execution><id>src</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals>
+          <configuration><sources>
+            <source>../../../boot/src/main/java</source>
+            <source>src/stub/java</source>
+          </sources></configuration></execution></executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version>
+        <configuration><includes>
+          <include>com/badaklng/kpi/model/**</include>
+          <include>com/badaklng/kpi/repository/**</include>
+          <include>com/badaklng/kpi/scheduler/**</include>
+          <include>com/badaklng/kpi/service/KpiAccessService.java</include>
+          <include>com/badaklng/platform/security/SecurityUtils.java</include>
+        </includes></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="977" height="626" viewBox="0 0 977 626" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="977" height="626" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="297.875" height="545.0" fill="#fff" stroke="#d6b656"/>
+<rect x="20.0" y="50.0" width="297.875" height="30" fill="#fff2cc" stroke="#d6b656"/>
+<text x="168.9" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Publik / karyawan</text>
+<rect x="321.15625" y="50.0" width="320.12946428571433" height="545.0" fill="#fff" stroke="#6c8ebf"/>
+<rect x="321.15625" y="50.0" width="320.12946428571433" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="481.2" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
+<rect x="645.5714285714286" y="50.0" width="340.42857142857144" height="545.0" fill="#fff" stroke="#666666"/>
+<rect x="645.5714285714286" y="50.0" width="340.42857142857144" height="30" fill="#f5f5f5" stroke="#666666"/>
+<text x="815.8" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
+<ellipse cx="190.0" cy="112.0" rx="80.0" ry="22.0" fill="#ffffff" stroke="#333333"/>
+<text x="190.0" y="118.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Mulai</text>
+<rect x="70.0" y="155.0" width="240.0" height="56.0" rx="10" fill="#ffffff" stroke="#333333"/>
+<text x="190.0" y="189.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Buka alamat aplikasi (/)</text>
+<rect x="331.0" y="155.0" width="300.0" height="56.0" rx="10" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="481.0" y="178.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">KpiHomeFilter mengalihkan / ke</text><text x="481.0" y="199.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">/dashboard (tanpa login)</text>
+<rect x="70.0" y="237.0" width="240.0" height="56.0" rx="10" fill="#ffffff" stroke="#333333"/>
+<text x="190.0" y="260.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Pilih tahun; buka tab</text><text x="190.0" y="281.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dokumen atau capaian</text>
+<rect x="331.0" y="237.0" width="300.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="481.0" y="257.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Dashboard menyusun pohon unit</text><text x="481.0" y="278.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">kerja (MAIN, SUB, SECTION)</text><text x="481.0" y="299.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">dengan slot dokumen per periode</text>
+<rect x="652.0" y="232.0" width="310.0" height="80.0" fill="#ffffff" stroke="none"/><line x1="652.0" y1="232.0" x2="962.0" y2="232.0" stroke="#333333"/><line x1="652.0" y1="312.0" x2="962.0" y2="312.0" stroke="#333333"/>
+<text x="807.0" y="267.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_TARGET_T, KPI_DOC_T,</text><text x="807.0" y="288.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_CAPAIAN_T</text>
+<rect x="70.0" y="333.0" width="240.0" height="56.0" rx="10" fill="#ffffff" stroke="#333333"/>
+<text x="190.0" y="367.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Klik sebuah dokumen</text>
+<rect x="331.0" y="333.0" width="300.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="481.0" y="353.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Viewer dibuka sebagai modal;</text><text x="481.0" y="374.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">PDF.js memuat berkas dari</text><text x="481.0" y="395.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">/api/kpi/file</text>
+<rect x="652.0" y="333.0" width="310.0" height="70.0" fill="#ffffff" stroke="none"/><line x1="652.0" y1="333.0" x2="962.0" y2="333.0" stroke="#333333"/><line x1="652.0" y1="403.0" x2="962.0" y2="403.0" stroke="#333333"/>
+<text x="807.0" y="374.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_T (isi dokumen, status A)</text>
+<rect x="70.0" y="424.0" width="240.0" height="70.0" rx="13" fill="#ffffff" stroke="#333333"/>
+<text x="190.0" y="444.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ubah ke sidebar atau atur</text><text x="190.0" y="465.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">lebar modal; tinjau</text><text x="190.0" y="486.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">dokumen lain</text>
+<rect x="331.0" y="424.0" width="300.0" height="70.0" rx="13" fill="#d5e8d4" stroke="#82b366"/>
+<text x="481.0" y="444.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">kpi-viewer.js: mode modal atau</text><text x="481.0" y="465.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">drawer, pilihan tersimpan di</text><text x="481.0" y="486.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">peramban (localStorage)</text>
+<rect x="70.0" y="515.0" width="240.0" height="56.0" rx="10" fill="#ffffff" stroke="#333333"/>
+<text x="190.0" y="549.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tutup viewer</text>
+<path d="M190.0,134.0 L190.0,155.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M310.0,183.0 L331.0,183.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M190.0,211.0 L190.0,237.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M310.0,265.0 L317.9,265.0 L317.9,272.0 L331.0,272.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M631.0,272.0 L652.0,272.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
+<path d="M190.0,293.0 L190.0,333.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M310.0,361.0 L317.9,361.0 L317.9,368.0 L331.0,368.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M631.0,368.0 L652.0,368.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
+<path d="M190.0,389.0 L190.0,424.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M310.0,459.0 L331.0,459.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M190.0,494.0 L190.0,515.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+</svg>
