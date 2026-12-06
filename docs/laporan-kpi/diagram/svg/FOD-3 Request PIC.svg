@@ -1,69 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1291" height="841" viewBox="0 0 1291 841" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1267" height="823" viewBox="0 0 1267 823" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect width="1291" height="841" fill="#ffffff"/>
-<text x="20" y="26" font-size="22" font-weight="bold" fill="#222">Flow of document: Request PIC sampai persetujuan atau penolakan</text>
-<rect x="20.0" y="50.0" width="272.0" height="770.0" fill="#fff" stroke="#d6b656"/>
-<rect x="20.0" y="50.0" width="272.0" height="30" fill="#fff2cc" stroke="#d6b656"/>
-<text x="156.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Karyawan</text>
-<rect x="298.0" y="50.0" width="572.0" height="770.0" fill="#fff" stroke="#6c8ebf"/>
-<rect x="298.0" y="50.0" width="572.0" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="584.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
-<rect x="880.0" y="50.0" width="390.0" height="770.0" fill="#fff" stroke="#82b366"/>
-<rect x="880.0" y="50.0" width="390.0" height="30" fill="#d5e8d4" stroke="#82b366"/>
-<text x="1075.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
+<rect width="1267" height="823" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="268.4" height="752.0" fill="#fff" stroke="#d6b656"/>
+<rect x="20.0" y="50.0" width="268.4" height="30" fill="#fff2cc" stroke="#d6b656"/>
+<text x="154.2" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Karyawan</text>
+<rect x="292.6" y="50.0" width="565.4" height="752.0" fill="#fff" stroke="#6c8ebf"/>
+<rect x="292.6" y="50.0" width="565.4" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="575.3" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
+<rect x="865.0" y="50.0" width="381.0" height="752.0" fill="#fff" stroke="#82b366"/>
+<rect x="865.0" y="50.0" width="381.0" height="30" fill="#d5e8d4" stroke="#82b366"/>
+<text x="1055.5" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
 <ellipse cx="100.0" cy="104.0" rx="60.0" ry="16.0" fill="#ffffff" stroke="#333333"/>
 <text x="100.0" y="110.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Mulai</text>
 <rect x="40.0" y="124.0" width="240.0" height="60.0" rx="11" fill="#ffffff" stroke="#333333"/>
 <text x="160.0" y="149.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Buka /pic-request (belum</text><text x="160.0" y="170.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">memiliki unit kerja)</text>
-<rect x="40.0" y="212.0" width="240.0" height="76.0" rx="14" fill="#ffffff" stroke="#333333"/>
-<text x="160.0" y="235.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Centang Direktorat /</text><text x="160.0" y="256.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Department / Section;</text><text x="160.0" y="277.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">kirim</text>
-<rect x="310.0" y="212.0" width="330.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="475.0" y="242.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">submit: daftar tidak kosong, tidak</text><text x="475.0" y="263.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">ada ajuan PENDING, unit dikenal</text>
-<polygon points="435.0,312.0 560.0,350.0 435.0,388.0 310.0,350.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="435.0" y="356.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Valid?</text>
-<rect x="600.0" y="316.0" width="220.0" height="64.0" rx="12" fill="#f8cecc" stroke="#b85450"/>
-<text x="710.0" y="343.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tolak: pesan galat ke</text><text x="710.0" y="364.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">karyawan</text>
-<rect x="310.0" y="416.0" width="330.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="475.0" y="446.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Simpan KPI_PIC_REQUEST_T (PENDING)</text><text x="475.0" y="467.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan KPI_PIC_REQUEST_D_T</text>
-<rect x="890.0" y="416.0" width="350.0" height="70.0" rx="13" fill="#ffffff" stroke="#333333"/>
-<text x="1065.0" y="446.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Buka /admin/request: tinjau ajuan</text><text x="1065.0" y="467.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">PENDING</text>
-<polygon points="1065.0,512.0 1180.0,550.0 1065.0,588.0 950.0,550.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="1065.0" y="556.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Setujui?</text>
-<rect x="890.0" y="612.0" width="350.0" height="70.0" rx="13" fill="#ffffff" stroke="#333333"/>
-<text x="1065.0" y="642.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Boleh mengurangi centang, tidak</text><text x="1065.0" y="663.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">menambah; klik Setujui</text>
-<rect x="310.0" y="612.0" width="330.0" height="90.0" rx="16" fill="#d5e8d4" stroke="#82b366"/>
-<text x="475.0" y="642.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">approve: tulis KPI_ACL_TARGET_T</text><text x="475.0" y="663.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">pada setiap tahun yang memuat unit;</text><text x="475.0" y="684.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">status APPROVED</text>
-<rect x="890.0" y="726.0" width="350.0" height="50.0" rx="9" fill="#ffffff" stroke="#333333"/>
-<text x="1065.0" y="757.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Isi alasan; klik Tolak</text>
-<rect x="310.0" y="726.0" width="330.0" height="70.0" rx="13" fill="#f8cecc" stroke="#b85450"/>
-<text x="475.0" y="756.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">reject: status REJECTED, alasan</text><text x="475.0" y="777.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">disimpan, NOTIFIED = N</text>
-<rect x="40.0" y="612.0" width="240.0" height="90.0" rx="16" fill="#d5e8d4" stroke="#82b366"/>
-<text x="160.0" y="642.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Dapat mengunggah dokumen</text><text x="160.0" y="663.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan mengisi capaian pada</text><text x="160.0" y="684.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">unit yang disetujui</text>
-<rect x="40.0" y="726.0" width="240.0" height="90.0" rx="16" fill="#f8cecc" stroke="#b85450"/>
-<text x="160.0" y="756.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Login berikutnya: pop-up</text><text x="160.0" y="777.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">penolakan beserta alasan;</text><text x="160.0" y="798.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">konfirmasi</text>
-<rect x="680.0" y="520.0" width="180.0" height="60.0" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="770.0" y="545.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">acknowledge:</text><text x="770.0" y="566.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">NOTIFIED = Y</text>
+<rect x="40.0" y="205.0" width="240.0" height="76.0" rx="14" fill="#ffffff" stroke="#333333"/>
+<text x="160.0" y="228.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Centang Direktorat /</text><text x="160.0" y="249.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Department / Section;</text><text x="160.0" y="270.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">kirim</text>
+<rect x="301.0" y="205.0" width="330.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="466.0" y="235.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">submit: daftar tidak kosong, tidak</text><text x="466.0" y="256.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">ada ajuan PENDING, unit dikenal</text>
+<polygon points="426.0,302.0 551.0,340.0 426.0,378.0 301.0,340.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="426.0" y="346.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Valid?</text>
+<rect x="591.0" y="306.0" width="220.0" height="64.0" rx="12" fill="#f8cecc" stroke="#b85450"/>
+<text x="701.0" y="333.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tolak: pesan galat ke</text><text x="701.0" y="354.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">karyawan</text>
+<rect x="301.0" y="406.0" width="330.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="466.0" y="436.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Simpan KPI_PIC_REQUEST_T (PENDING)</text><text x="466.0" y="457.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan KPI_PIC_REQUEST_D_T</text>
+<rect x="872.0" y="406.0" width="350.0" height="70.0" rx="13" fill="#ffffff" stroke="#333333"/>
+<text x="1047.0" y="436.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Buka /admin/request: tinjau ajuan</text><text x="1047.0" y="457.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">PENDING</text>
+<polygon points="1047.0,497.0 1162.0,535.0 1047.0,573.0 932.0,535.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="1047.0" y="541.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Setujui?</text>
+<rect x="872.0" y="597.0" width="350.0" height="70.0" rx="13" fill="#ffffff" stroke="#333333"/>
+<text x="1047.0" y="627.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Boleh mengurangi centang, tidak</text><text x="1047.0" y="648.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">menambah; klik Setujui</text>
+<rect x="301.0" y="597.0" width="330.0" height="90.0" rx="16" fill="#d5e8d4" stroke="#82b366"/>
+<text x="466.0" y="627.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">approve: tulis KPI_ACL_TARGET_T</text><text x="466.0" y="648.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">pada setiap tahun yang memuat unit;</text><text x="466.0" y="669.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">status APPROVED</text>
+<rect x="872.0" y="708.0" width="350.0" height="50.0" rx="9" fill="#ffffff" stroke="#333333"/>
+<text x="1047.0" y="739.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Isi alasan; klik Tolak</text>
+<rect x="301.0" y="708.0" width="330.0" height="70.0" rx="13" fill="#f8cecc" stroke="#b85450"/>
+<text x="466.0" y="738.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">reject: status REJECTED, alasan</text><text x="466.0" y="759.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">disimpan, NOTIFIED = N</text>
+<rect x="40.0" y="597.0" width="240.0" height="90.0" rx="16" fill="#d5e8d4" stroke="#82b366"/>
+<text x="160.0" y="627.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Dapat mengunggah dokumen</text><text x="160.0" y="648.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan mengisi capaian pada</text><text x="160.0" y="669.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">unit yang disetujui</text>
+<rect x="40.0" y="708.0" width="240.0" height="90.0" rx="16" fill="#f8cecc" stroke="#b85450"/>
+<text x="160.0" y="738.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Login berikutnya: pop-up</text><text x="160.0" y="759.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">penolakan beserta alasan;</text><text x="160.0" y="780.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">konfirmasi</text>
+<rect x="671.0" y="505.0" width="180.0" height="60.0" rx="11" fill="#ffffff" stroke="#333333"/>
+<text x="761.0" y="530.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">acknowledge:</text><text x="761.0" y="551.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">NOTIFIED = Y</text>
 <path d="M100.0,120.0 L100.0,122.0 L160.0,122.0 L160.0,124.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M160.0,184.0 L160.0,212.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M280.0,250.0 L295.0,250.0 L295.0,247.0 L310.0,247.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M475.0,282.0 L475.0,297.0 L435.0,297.0 L435.0,312.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M560.0,350.0 L580.0,350.0 L580.0,348.0 L600.0,348.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="545.2" y="338.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="570.0" y="357.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
-<path d="M435.0,388.0 L435.0,402.0 L475.0,402.0 L475.0,416.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="442.7" y="390.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="455.0" y="409.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
-<path d="M640.0,451.0 L890.0,451.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M1065.0,486.0 L1065.0,512.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M1065.0,588.0 L1065.0,612.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="1052.7" y="588.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="1065.0" y="607.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
-<path d="M1180.0,550.0 L1255.0,550.0 L1255.0,751.0 L1240.0,751.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="1230.2" y="638.9" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="1255.0" y="658.1" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
-<path d="M890.0,647.0 L765.0,647.0 L765.0,657.0 L640.0,657.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M890.0,751.0 L765.0,751.0 L765.0,782.0 L640.0,782.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M310.0,657.0 L280.0,657.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M310.0,761.0 L295.0,761.0 L295.0,771.0 L280.0,771.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M640.0,740.0 L770.0,740.0 L770.0,580.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M160.0,184.0 L160.0,205.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M280.0,243.0 L290.5,243.0 L290.5,240.0 L301.0,240.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M466.0,275.0 L466.0,288.9 L426.0,288.9 L426.0,302.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M551.0,340.0 L571.0,340.0 L571.0,338.0 L591.0,338.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="536.2" y="328.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="561.0" y="347.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
+<path d="M426.0,378.0 L426.0,392.0 L466.0,392.0 L466.0,406.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="433.7" y="380.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="446.0" y="399.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
+<path d="M631.0,441.0 L872.0,441.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M1047.0,476.0 L1047.0,497.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M1047.0,573.0 L1047.0,597.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="1034.7" y="573.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="1047.0" y="592.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
+<path d="M1162.0,535.0 L1237.0,535.0 L1237.0,733.0 L1222.0,733.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="1212.2" y="622.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="1237.0" y="641.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
+<path d="M872.0,632.0 L756.0,632.0 L756.0,642.0 L631.0,642.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M872.0,733.0 L756.0,733.0 L756.0,764.0 L631.0,764.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M301.0,642.0 L280.0,642.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M301.0,743.0 L290.5,743.0 L290.5,753.0 L280.0,753.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M631.0,722.0 L761.0,722.0 L761.0,565.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 </svg>

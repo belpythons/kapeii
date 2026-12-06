@@ -1,55 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1311" height="831" viewBox="0 0 1311 831" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1293" height="767" viewBox="0 0 1293 767" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect width="1311" height="831" fill="#ffffff"/>
-<text x="20" y="26" font-size="22" font-weight="bold" fill="#222">Flow of document: rollover struktur tahun oleh penjadwal Quartz</text>
-<rect x="20.0" y="50.0" width="251.0" height="750.0" fill="#fff" stroke="#9673a6"/>
-<rect x="20.0" y="50.0" width="251.0" height="30" fill="#e1d5e7" stroke="#9673a6"/>
-<text x="145.5" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Quartz</text>
-<rect x="274.0" y="50.0" width="614.0" height="750.0" fill="#fff" stroke="#6c8ebf"/>
-<rect x="274.0" y="50.0" width="614.0" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="581.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">KpiYearRolloverJob</text>
-<rect x="894.0" y="50.0" width="376.0" height="750.0" fill="#fff" stroke="#666666"/>
-<rect x="894.0" y="50.0" width="376.0" height="30" fill="#f5f5f5" stroke="#666666"/>
-<text x="1082.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
-<rect x="1280.0" y="50.0" width="60.0" height="750.0" fill="#fff" stroke="#82b366"/>
-<rect x="1280.0" y="50.0" width="60.0" height="30" fill="#d5e8d4" stroke="#82b366"/>
-<text x="1310.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
+<rect width="1293" height="767" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="239.33333333333331" height="686.0" fill="#fff" stroke="#9673a6"/>
+<rect x="20.0" y="50.0" width="239.33333333333331" height="30" fill="#e1d5e7" stroke="#9673a6"/>
+<text x="139.7" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Quartz</text>
+<rect x="263.22222222222223" y="50.0" width="609.2323232323233" height="686.0" fill="#fff" stroke="#6c8ebf"/>
+<rect x="263.22222222222223" y="50.0" width="609.2323232323233" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="567.8" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">KpiYearRolloverJob</text>
+<rect x="877.2272727272727" y="50.0" width="374.77272727272725" height="686.0" fill="#fff" stroke="#666666"/>
+<rect x="877.2272727272727" y="50.0" width="374.77272727272725" height="30" fill="#f5f5f5" stroke="#666666"/>
+<text x="1064.6" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
 <ellipse cx="170.0" cy="112.0" rx="80.0" ry="22.0" fill="#ffffff" stroke="#333333"/>
 <text x="170.0" y="108.5" font-size="14.0" text-anchor="middle" fill="#222">Jadwal harian</text><text x="170.0" y="126.0" font-size="14.0" text-anchor="middle" fill="#222">KPI_YEAR_ROLLOVER</text>
-<rect x="280.0" y="80.0" width="300.0" height="64.0" rx="12" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="430.0" y="118.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ambil tahun kalender berjalan</text>
-<polygon points="430.0,190.0 580.0,235.0 430.0,280.0 280.0,235.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="430.0" y="230.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_TARGET_T tahun itu</text><text x="430.0" y="251.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">sudah ada?</text>
-<rect x="630.0" y="205.0" width="240.0" height="60.0" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="750.0" y="230.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tidak melakukan apa-apa</text><text x="750.0" y="251.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">(idempoten)</text>
-<rect x="280.0" y="330.0" width="300.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="430.0" y="350.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Cari tahun sumber:</text><text x="430.0" y="371.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">MAX(KPI_YEAR) lebih kecil dari</text><text x="430.0" y="392.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">tahun berjalan</text>
-<polygon points="430.0,430.0 580.0,470.0 430.0,510.0 280.0,470.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="430.0" y="476.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ada tahun sumber?</text>
-<rect x="630.0" y="442.0" width="240.0" height="60.0" rx="11" fill="#f8cecc" stroke="#b85450"/>
-<text x="750.0" y="478.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Catat peringatan; selesai</text>
-<rect x="280.0" y="560.0" width="300.0" height="80.0" rx="14" fill="#d5e8d4" stroke="#82b366"/>
-<text x="430.0" y="585.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Salin KPI_TARGET_T dan</text><text x="430.0" y="606.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (ACTIVE = Y);</text><text x="430.0" y="627.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_T tidak disalin</text>
-<rect x="910.0" y="540.0" width="360.0" height="110.0" fill="#ffffff" stroke="none"/><line x1="910.0" y1="540.0" x2="1270.0" y2="540.0" stroke="#333333"/><line x1="910.0" y1="650.0" x2="1270.0" y2="650.0" stroke="#333333"/>
-<text x="1090.0" y="581.5" font-size="15.399999999999999" text-anchor="middle" fill="#222">INSERT ... SELECT</text><text x="1090.0" y="600.8" font-size="15.399999999999999" text-anchor="middle" fill="#222">KPI_TARGET_T (CREATED_BY SCHEDULER)</text><text x="1090.0" y="620.0" font-size="15.399999999999999" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (CREATED_BY SCHEDULER)</text>
-<rect x="280.0" y="680.0" width="300.0" height="50.0" rx="9" fill="#ffffff" stroke="#333333"/>
-<text x="430.0" y="711.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Catat jumlah baris ke log</text>
-<text x="906.0" y="162.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">Dokumen tidak disalin: dokumen</text><text x="906.0" y="181.5" font-size="15.399999999999999" text-anchor="start" fill="#333333">adalah bukti per tahun. PIC yang</text><text x="906.0" y="200.8" font-size="15.399999999999999" text-anchor="start" fill="#333333">perlu diganti pada tahun baru</text><text x="906.0" y="220.0" font-size="15.399999999999999" text-anchor="start" fill="#333333">diubah administrator lewat PIC</text><text x="906.0" y="239.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">Management.</text>
-<path d="M250.0,112.0 L280.0,112.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M430.0,144.0 L430.0,190.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M580.0,235.0 L630.0,235.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="592.7" y="223.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="605.0" y="242.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
-<path d="M430.0,280.0 L430.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="405.2" y="293.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="430.0" y="312.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
-<path d="M430.0,400.0 L430.0,430.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M580.0,470.0 L605.0,470.0 L605.0,472.0 L630.0,472.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="567.7" y="458.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="592.5" y="477.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
-<path d="M430.0,510.0 L430.0,560.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="417.7" y="523.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="430.0" y="542.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
-<path d="M580.0,600.0 L755.0,600.0 L755.0,595.0 L910.0,595.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<path d="M430.0,640.0 L430.0,680.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="271.0" y="80.0" width="300.0" height="64.0" rx="12" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="421.0" y="118.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ambil tahun kalender berjalan</text>
+<polygon points="421.0,190.0 571.0,235.0 421.0,280.0 271.0,235.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="421.0" y="230.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_TARGET_T tahun itu</text><text x="421.0" y="251.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">sudah ada?</text>
+<rect x="621.0" y="205.0" width="240.0" height="60.0" rx="11" fill="#ffffff" stroke="#333333"/>
+<text x="741.0" y="230.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tidak melakukan apa-apa</text><text x="741.0" y="251.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">(idempoten)</text>
+<rect x="271.0" y="330.0" width="300.0" height="70.0" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="421.0" y="350.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Cari tahun sumber:</text><text x="421.0" y="371.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">MAX(KPI_YEAR) lebih kecil dari</text><text x="421.0" y="392.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">tahun berjalan</text>
+<polygon points="421.0,421.0 571.0,461.0 421.0,501.0 271.0,461.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="421.0" y="467.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ada tahun sumber?</text>
+<rect x="621.0" y="433.0" width="240.0" height="60.0" rx="11" fill="#f8cecc" stroke="#b85450"/>
+<text x="741.0" y="469.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Catat peringatan; selesai</text>
+<rect x="271.0" y="551.0" width="300.0" height="80.0" rx="14" fill="#d5e8d4" stroke="#82b366"/>
+<text x="421.0" y="576.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Salin KPI_TARGET_T dan</text><text x="421.0" y="597.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (ACTIVE = Y);</text><text x="421.0" y="618.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_T tidak disalin</text>
+<rect x="892.0" y="531.0" width="360.0" height="110.0" fill="#ffffff" stroke="none"/><line x1="892.0" y1="531.0" x2="1252.0" y2="531.0" stroke="#333333"/><line x1="892.0" y1="641.0" x2="1252.0" y2="641.0" stroke="#333333"/>
+<text x="1072.0" y="572.5" font-size="15.399999999999999" text-anchor="middle" fill="#222">INSERT ... SELECT</text><text x="1072.0" y="591.8" font-size="15.399999999999999" text-anchor="middle" fill="#222">KPI_TARGET_T (CREATED_BY SCHEDULER)</text><text x="1072.0" y="611.0" font-size="15.399999999999999" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (CREATED_BY SCHEDULER)</text>
+<rect x="271.0" y="662.0" width="300.0" height="50.0" rx="9" fill="#ffffff" stroke="#333333"/>
+<text x="421.0" y="693.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Catat jumlah baris ke log</text>
+<text x="888.0" y="162.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">Dokumen tidak disalin: dokumen</text><text x="888.0" y="181.5" font-size="15.399999999999999" text-anchor="start" fill="#333333">adalah bukti per tahun. PIC yang</text><text x="888.0" y="200.8" font-size="15.399999999999999" text-anchor="start" fill="#333333">perlu diganti pada tahun baru</text><text x="888.0" y="220.0" font-size="15.399999999999999" text-anchor="start" fill="#333333">diubah administrator lewat PIC</text><text x="888.0" y="239.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">Management.</text>
+<path d="M250.0,112.0 L271.0,112.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M421.0,144.0 L421.0,190.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M571.0,235.0 L621.0,235.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="583.7" y="223.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="596.0" y="242.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
+<path d="M421.0,280.0 L421.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="396.2" y="293.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="421.0" y="312.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
+<path d="M421.0,400.0 L421.0,421.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M571.0,461.0 L596.0,461.0 L596.0,463.0 L621.0,463.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="558.7" y="449.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="583.5" y="468.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
+<path d="M421.0,501.0 L421.0,551.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="408.7" y="514.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="421.0" y="533.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
+<path d="M571.0,591.0 L746.0,591.0 L746.0,586.0 L892.0,586.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
+<path d="M421.0,631.0 L421.0,662.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 </svg>

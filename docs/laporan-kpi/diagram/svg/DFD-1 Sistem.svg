@@ -1,99 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1331" height="881" viewBox="0 0 1331 881" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1341" height="880" viewBox="0 0 1341 880" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect width="1331" height="881" fill="#ffffff"/>
-<text x="20" y="26" font-size="22" font-weight="bold" fill="#222">DFD level 1: proses utama KPI Portal</text>
-<rect x="30.0" y="180.0" width="160.0" height="60.0" fill="#ffffff" stroke="#333333"/>
-<text x="110.0" y="216.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Publik</text>
-<rect x="30.0" y="315.0" width="160.0" height="60.0" fill="#ffffff" stroke="#333333"/>
-<text x="110.0" y="351.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Karyawan / PIC</text>
-<rect x="30.0" y="570.0" width="160.0" height="60.0" fill="#ffffff" stroke="#333333"/>
-<text x="110.0" y="606.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Administrator</text>
-<rect x="1140.0" y="70.0" width="170.0" height="60.0" fill="#e1d5e7" stroke="#9673a6"/>
-<text x="1225.0" y="106.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">LDAP</text>
-<rect x="1140.0" y="660.0" width="170.0" height="60.0" fill="#e1d5e7" stroke="#9673a6"/>
-<text x="1225.0" y="696.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Data HR</text>
-<rect x="1140.0" y="800.0" width="170.0" height="60.0" fill="#e1d5e7" stroke="#9673a6"/>
-<text x="1225.0" y="836.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Quartz</text>
+<rect width="1341" height="880" fill="#ffffff"/>
+<rect x="30.0" y="179.0" width="160.0" height="60.0" fill="#ffffff" stroke="#333333"/>
+<text x="110.0" y="215.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Publik</text>
+<rect x="30.0" y="314.0" width="160.0" height="60.0" fill="#ffffff" stroke="#333333"/>
+<text x="110.0" y="350.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Karyawan / PIC</text>
+<rect x="30.0" y="569.0" width="160.0" height="60.0" fill="#ffffff" stroke="#333333"/>
+<text x="110.0" y="605.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Administrator</text>
+<rect x="1010.0" y="70.0" width="150.0" height="60.0" fill="#e1d5e7" stroke="#9673a6"/>
+<text x="1085.0" y="106.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">LDAP</text>
+<rect x="1010.0" y="659.0" width="150.0" height="60.0" fill="#e1d5e7" stroke="#9673a6"/>
+<text x="1085.0" y="695.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Data HR</text>
+<rect x="1010.0" y="799.0" width="150.0" height="60.0" fill="#e1d5e7" stroke="#9673a6"/>
+<text x="1085.0" y="835.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Quartz</text>
 <ellipse cx="425.0" cy="100.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
 <text x="425.0" y="74.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">1.0</text><text x="425.0" y="95.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Autentikasi</text><text x="425.0" y="116.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan</text><text x="425.0" y="137.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">otorisasi</text>
-<ellipse cx="425.0" cy="210.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="425.0" y="184.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">2.0</text><text x="425.0" y="205.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tampilkan</text><text x="425.0" y="226.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dashboard</text><text x="425.0" y="247.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan dokumen</text>
-<ellipse cx="425.0" cy="320.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="425.0" y="284.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">3.0</text><text x="425.0" y="305.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Kelola</text><text x="425.0" y="326.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">dokumen</text><text x="425.0" y="347.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">(unggah,</text><text x="425.0" y="368.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">hapus)</text>
-<ellipse cx="425.0" cy="430.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="425.0" y="415.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">4.0</text><text x="425.0" y="436.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Kelola</text><text x="425.0" y="457.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">capaian</text>
-<ellipse cx="425.0" cy="540.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="425.0" y="514.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">5.0</text><text x="425.0" y="535.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ajukan dan</text><text x="425.0" y="556.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">putuskan</text><text x="425.0" y="577.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">PIC</text>
-<ellipse cx="425.0" cy="650.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="425.0" y="624.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">6.0</text><text x="425.0" y="645.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Kelola</text><text x="425.0" y="666.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">penanggungan</text><text x="425.0" y="687.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">PIC (admin)</text>
-<ellipse cx="425.0" cy="760.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="425.0" y="745.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">7.0</text><text x="425.0" y="766.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Rollover</text><text x="425.0" y="787.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">tahun</text>
+<ellipse cx="425.0" cy="209.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="425.0" y="183.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">2.0</text><text x="425.0" y="204.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tampilkan</text><text x="425.0" y="225.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dashboard</text><text x="425.0" y="246.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dan dokumen</text>
+<ellipse cx="425.0" cy="319.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="425.0" y="283.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">3.0</text><text x="425.0" y="304.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Kelola</text><text x="425.0" y="325.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">dokumen</text><text x="425.0" y="346.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">(unggah,</text><text x="425.0" y="367.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">hapus)</text>
+<ellipse cx="425.0" cy="429.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="425.0" y="414.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">4.0</text><text x="425.0" y="435.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Kelola</text><text x="425.0" y="456.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">capaian</text>
+<ellipse cx="425.0" cy="539.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="425.0" y="513.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">5.0</text><text x="425.0" y="534.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ajukan dan</text><text x="425.0" y="555.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">putuskan</text><text x="425.0" y="576.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">PIC</text>
+<ellipse cx="425.0" cy="649.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="425.0" y="623.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">6.0</text><text x="425.0" y="644.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Kelola</text><text x="425.0" y="665.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">penanggungan</text><text x="425.0" y="686.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">PIC (admin)</text>
+<ellipse cx="425.0" cy="759.0" rx="95.0" ry="44.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="425.0" y="744.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">7.0</text><text x="425.0" y="765.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Rollover</text><text x="425.0" y="786.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">tahun</text>
 <rect x="700.0" y="48.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="48.0" x2="950.0" y2="48.0" stroke="#333333"/><line x1="700.0" y1="92.0" x2="950.0" y2="92.0" stroke="#333333"/>
 <text x="706.0" y="76.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D1 APP_USER, APP_ROLE</text>
-<rect x="700.0" y="188.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="188.0" x2="950.0" y2="188.0" stroke="#333333"/><line x1="700.0" y1="232.0" x2="950.0" y2="232.0" stroke="#333333"/>
-<text x="706.0" y="216.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D2 KPI_TARGET_T</text>
-<rect x="700.0" y="278.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="278.0" x2="950.0" y2="278.0" stroke="#333333"/><line x1="700.0" y1="322.0" x2="950.0" y2="322.0" stroke="#333333"/>
-<text x="706.0" y="295.8" font-size="16.799999999999997" text-anchor="start" fill="#222">D3 KPI_DOC_T,</text><text x="706.0" y="316.8" font-size="16.799999999999997" text-anchor="start" fill="#222">KPI_DOC_HISTORY_T</text>
-<rect x="700.0" y="348.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="348.0" x2="950.0" y2="348.0" stroke="#333333"/><line x1="700.0" y1="392.0" x2="950.0" y2="392.0" stroke="#333333"/>
-<text x="706.0" y="376.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D7 KPI_AUDIT_LOG_T</text>
-<rect x="700.0" y="408.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="408.0" x2="950.0" y2="408.0" stroke="#333333"/><line x1="700.0" y1="452.0" x2="950.0" y2="452.0" stroke="#333333"/>
-<text x="706.0" y="436.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D5 KPI_CAPAIAN_T</text>
-<rect x="700.0" y="518.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="518.0" x2="950.0" y2="518.0" stroke="#333333"/><line x1="700.0" y1="562.0" x2="950.0" y2="562.0" stroke="#333333"/>
-<text x="706.0" y="546.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D6 KPI_PIC_REQUEST_T/_D_T</text>
-<rect x="700.0" y="618.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="618.0" x2="950.0" y2="618.0" stroke="#333333"/><line x1="700.0" y1="662.0" x2="950.0" y2="662.0" stroke="#333333"/>
-<text x="706.0" y="635.8" font-size="16.799999999999997" text-anchor="start" fill="#222">D4 KPI_ACL_TARGET_T,</text><text x="706.0" y="656.8" font-size="16.799999999999997" text-anchor="start" fill="#222">KPI_ACL_USER_T</text>
-<rect x="700.0" y="718.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="718.0" x2="950.0" y2="718.0" stroke="#333333"/><line x1="700.0" y1="762.0" x2="950.0" y2="762.0" stroke="#333333"/>
-<text x="706.0" y="746.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D8 KPI_HR_EMPLOYEE_T</text>
-<text x="986.0" y="289.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">Aliran tambahan (tidak digambar agar</text><text x="986.0" y="308.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">terbaca):</text><text x="986.0" y="327.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 3.0 dan 4.0 membaca D4 (ACL) sebelum</text><text x="986.0" y="346.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">menyimpan</text><text x="986.0" y="366.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 5.0 menulis D4 saat ajuan disetujui</text><text x="986.0" y="385.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 4.0 mengisi D5, dibaca 2.0 sebagai</text><text x="986.0" y="404.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">rollup</text><text x="986.0" y="423.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 7.0 menyalin D2 dan D4 ke tahun</text><text x="986.0" y="443.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">berjalan</text><text x="986.0" y="462.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 2.0 membaca D5</text>
-<path d="M190.0,321.0 L250.0,321.0 L250.0,100.0 L330.0,100.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="204.4" y="198.9" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="250.0" y="218.1" font-size="15.399999999999999" text-anchor="middle" fill="#222">kredensial</text>
-<path d="M425.0,56.0 L425.0,48.0 L1090.0,48.0 L1090.0,100.0 L1140.0,100.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<rect x="736.9" y="36.4" width="41.3" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="757.5" y="55.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">bind</text>
-<path d="M190.0,210.0 L330.0,210.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="197.8" y="198.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="260.0" y="217.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">buka dashboard</text>
-<path d="M190.0,339.0 L260.0,339.0 L260.0,320.0 L330.0,320.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="179.4" y="327.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="346.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">PDF, hapus</text>
-<path d="M190.0,363.0 L260.0,363.0 L260.0,430.0 L330.0,430.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="179.4" y="351.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="370.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">capaian TW</text>
-<path d="M110.0,375.0 L110.0,540.0 L330.0,540.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="178.6" y="528.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="220.0" y="547.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ajuan PIC</text>
-<path d="M190.0,582.0 L260.0,582.0 L260.0,540.0 L330.0,540.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="158.6" y="570.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="589.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">setujui / tolak</text>
-<path d="M190.0,612.0 L260.0,612.0 L260.0,650.0 L330.0,650.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="162.8" y="600.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="619.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">assign / cabut</text>
-<path d="M1140.0,830.0 L425.0,830.0 L425.0,804.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="724.4" y="818.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="782.5" y="837.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">jadwal harian</text>
-<path d="M1140.0,690.0 L1040.0,690.0 L1040.0,740.0 L950.0,740.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="1052.7" y="678.4" width="74.5" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="1090.0" y="697.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">snapshot</text>
+<rect x="700.0" y="187.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="187.0" x2="950.0" y2="187.0" stroke="#333333"/><line x1="700.0" y1="231.0" x2="950.0" y2="231.0" stroke="#333333"/>
+<text x="706.0" y="215.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D2 KPI_TARGET_T</text>
+<rect x="700.0" y="277.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="277.0" x2="950.0" y2="277.0" stroke="#333333"/><line x1="700.0" y1="321.0" x2="950.0" y2="321.0" stroke="#333333"/>
+<text x="706.0" y="294.8" font-size="16.799999999999997" text-anchor="start" fill="#222">D3 KPI_DOC_T,</text><text x="706.0" y="315.8" font-size="16.799999999999997" text-anchor="start" fill="#222">KPI_DOC_HISTORY_T</text>
+<rect x="700.0" y="347.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="347.0" x2="950.0" y2="347.0" stroke="#333333"/><line x1="700.0" y1="391.0" x2="950.0" y2="391.0" stroke="#333333"/>
+<text x="706.0" y="375.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D7 KPI_AUDIT_LOG_T</text>
+<rect x="700.0" y="407.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="407.0" x2="950.0" y2="407.0" stroke="#333333"/><line x1="700.0" y1="451.0" x2="950.0" y2="451.0" stroke="#333333"/>
+<text x="706.0" y="435.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D5 KPI_CAPAIAN_T</text>
+<rect x="700.0" y="517.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="517.0" x2="950.0" y2="517.0" stroke="#333333"/><line x1="700.0" y1="561.0" x2="950.0" y2="561.0" stroke="#333333"/>
+<text x="706.0" y="545.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D6 KPI_PIC_REQUEST_T/_D_T</text>
+<rect x="700.0" y="617.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="617.0" x2="950.0" y2="617.0" stroke="#333333"/><line x1="700.0" y1="661.0" x2="950.0" y2="661.0" stroke="#333333"/>
+<text x="706.0" y="634.8" font-size="16.799999999999997" text-anchor="start" fill="#222">D4 KPI_ACL_TARGET_T,</text><text x="706.0" y="655.8" font-size="16.799999999999997" text-anchor="start" fill="#222">KPI_ACL_USER_T</text>
+<rect x="700.0" y="717.0" width="250.0" height="44.0" fill="#ffffff" stroke="none"/><line x1="700.0" y1="717.0" x2="950.0" y2="717.0" stroke="#333333"/><line x1="700.0" y1="761.0" x2="950.0" y2="761.0" stroke="#333333"/>
+<text x="706.0" y="745.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D8 KPI_HR_EMPLOYEE_T</text>
+<text x="981.0" y="244.7" font-size="15.399999999999999" text-anchor="start" fill="#333333">Aliran tambahan</text><text x="981.0" y="263.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">(tidak digambar agar</text><text x="981.0" y="283.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">terbaca):</text><text x="981.0" y="302.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 3.0 dan 4.0 membaca</text><text x="981.0" y="321.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">D4 (ACL) sebelum</text><text x="981.0" y="340.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">menyimpan</text><text x="981.0" y="360.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 5.0 menulis D4 saat</text><text x="981.0" y="379.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">ajuan disetujui</text><text x="981.0" y="398.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 4.0 mengisi D5,</text><text x="981.0" y="417.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">dibaca 2.0 sebagai</text><text x="981.0" y="437.1" font-size="15.399999999999999" text-anchor="start" fill="#333333">rollup</text><text x="981.0" y="456.4" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 7.0 menyalin D2 dan</text><text x="981.0" y="475.6" font-size="15.399999999999999" text-anchor="start" fill="#333333">D4 ke tahun berjalan</text><text x="981.0" y="494.9" font-size="15.399999999999999" text-anchor="start" fill="#333333">- 2.0 membaca D5</text>
+<path d="M190.0,320.0 L250.0,320.0 L250.0,100.0 L330.0,100.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="204.4" y="198.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="250.0" y="217.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">kredensial</text>
+<path d="M425.0,56.0 L425.0,48.0 L985.0,48.0 L985.0,100.0 L1010.0,100.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
+<rect x="684.4" y="36.4" width="41.3" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="705.0" y="55.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">bind</text>
+<path d="M190.0,209.0 L330.0,209.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="197.8" y="197.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="260.0" y="216.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">buka dashboard</text>
+<path d="M190.0,338.0 L260.0,338.0 L260.0,319.0 L330.0,319.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="179.4" y="326.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="225.0" y="345.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">PDF, hapus</text>
+<path d="M190.0,362.0 L260.0,362.0 L260.0,429.0 L330.0,429.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="179.4" y="350.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="225.0" y="369.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">capaian TW</text>
+<path d="M110.0,374.0 L110.0,539.0 L330.0,539.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="178.6" y="527.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="220.0" y="546.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ajuan PIC</text>
+<path d="M190.0,581.0 L260.0,581.0 L260.0,539.0 L330.0,539.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="158.6" y="569.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="225.0" y="588.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">setujui / tolak</text>
+<path d="M190.0,611.0 L260.0,611.0 L260.0,649.0 L330.0,649.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="162.8" y="599.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="225.0" y="618.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">assign / cabut</text>
+<path d="M1010.0,829.0 L425.0,829.0 L425.0,803.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="659.4" y="817.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="717.5" y="836.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">jadwal harian</text>
+<path d="M1010.0,689.0 L980.0,689.0 L980.0,739.0 L950.0,739.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="942.7" y="702.4" width="74.5" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="980.0" y="721.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">snapshot</text>
 <path d="M520.0,100.0 L610.0,100.0 L610.0,70.0 L700.0,70.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<path d="M700.0,210.0 L520.0,210.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M700.0,300.0 L640.0,300.0 L640.0,210.0 L520.0,210.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M520.0,320.0 L610.0,320.0 L610.0,300.0 L700.0,300.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="536.1" y="308.4" width="57.9" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="565.0" y="327.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan</text>
-<path d="M520.0,320.0 L610.0,320.0 L610.0,370.0 L700.0,370.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="540.2" y="308.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="565.0" y="327.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">audit</text>
-<path d="M520.0,430.0 L700.0,430.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="581.1" y="418.4" width="57.9" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="610.0" y="437.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan</text>
-<path d="M520.0,540.0 L700.0,540.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="556.1" y="528.4" width="107.8" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="610.0" y="547.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan ajuan</text>
-<path d="M520.0,650.0 L610.0,650.0 L610.0,640.0 L700.0,640.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="523.6" y="638.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="565.0" y="657.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis hak</text>
-<path d="M520.0,650.0 L600.0,650.0 L600.0,740.0 L700.0,740.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="591.9" y="728.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="650.0" y="747.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">cari karyawan</text>
+<path d="M700.0,209.0 L520.0,209.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M700.0,299.0 L640.0,299.0 L640.0,209.0 L520.0,209.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M520.0,319.0 L610.0,319.0 L610.0,299.0 L700.0,299.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="536.1" y="307.4" width="57.9" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="565.0" y="326.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan</text>
+<path d="M520.0,319.0 L610.0,319.0 L610.0,369.0 L700.0,369.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="540.2" y="307.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="565.0" y="326.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">audit</text>
+<path d="M520.0,429.0 L700.0,429.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="581.1" y="417.4" width="57.9" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="610.0" y="436.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan</text>
+<path d="M520.0,539.0 L700.0,539.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="556.1" y="527.4" width="107.8" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="610.0" y="546.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan ajuan</text>
+<path d="M520.0,649.0 L610.0,649.0 L610.0,639.0 L700.0,639.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="523.6" y="637.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="565.0" y="656.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis hak</text>
+<path d="M520.0,649.0 L600.0,649.0 L600.0,739.0 L700.0,739.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="591.9" y="727.4" width="116.1" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="650.0" y="746.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">cari karyawan</text>
 </svg>

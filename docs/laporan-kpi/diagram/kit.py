@@ -134,7 +134,51 @@ class Page:
                                putus=putus, panah=panah, er=er, warna=warna, ukuran=ukuran, off=offset_label))
 
     # ---- pemadatan ruang kosong ------------------------------------------
-    def kompak(self, gap=30):
+    def _ekor(self, ax):
+        """Pangkas bagian kosong di ujung lajur sepanjang sumbu ax (0=x, 1=y); geser semua yang berada sesudahnya."""
+        k, wk = ("x", "w") if ax == 0 else ("y", "h")
+        lajur = [it for it in self.items if it["t"] == "lajur"]
+        rentang = sorted({(it[k], it[k] + it[wk]) for it in lajur}, reverse=True)
+        for s, e in rentang:
+            ujung = []
+            for it in self.items:
+                if it["t"] in ("lajur", "edge"):
+                    continue
+                if it["t"] == "aktor":
+                    a, b = it[k], it[k] + (40 if ax == 0 else 95)
+                else:
+                    a, b = it[k], it[k] + it[wk]
+                if s <= (a + b) / 2 <= e:
+                    ujung.append(b)
+            if not ujung:
+                continue
+            baru = max(ujung) + 24
+            d = e - baru
+            if d < 2:
+                continue
+            for it in self.items:
+                if it["t"] == "edge":
+                    pts = []
+                    for q in it["pts"]:
+                        v = q[ax]
+                        v = v - d if v >= e - 0.5 else (baru if v > baru else v)
+                        pts.append((v, q[1]) if ax == 0 else (q[0], v))
+                    it["pts"] = pts
+                elif it["t"] == "lajur" and it[k] == s and it[k] + it[wk] == e:
+                    it[wk] -= d
+                elif it[k] >= e - 0.5:
+                    it[k] -= d
+            if ax == 0:
+                self.w -= d
+            else:
+                self.h -= d
+
+    def kompak(self, gap=21):
+        self._ekor(0)
+        self._ekor(1)
+        self._kompak(gap)
+
+    def _kompak(self, gap=21):
         """Kecilkan pita kosong (tanpa bentuk/teks) pada sumbu x dan y menjadi `gap`; ukuran huruf tetap."""
         rect = []
         for it in self.items:
@@ -281,7 +325,7 @@ class Page:
              '<marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">'
              '<path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>',
              f'<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>']
-        if self.judul:
+        if self.judul and False:
             o.append(f'<text x="20" y="26" font-size="{16*FS:.0f}" font-weight="bold" fill="#222">{escape(self.judul)}</text>')
 
         def teks_blok(x, y, w, h, teks, ukuran, tebal, rata, valign="middle", warna="#222"):
