@@ -523,47 +523,7 @@ def status():
 
 
 
-# ============================ BPMN & DFD-2 ===================================
-
-def bpmn():
-    p = Page("BPMN Proses KPI", "BPMN: proses pengelolaan dokumen dan capaian KPI pada KPI Portal", 1330, 860)
-    p.lajur(20, 50, 1290, 240, "Karyawan / PIC", "kuning", rata="left")
-    p.lajur(20, 300, 1290, 240, "KPI Portal (sistem)", "biru", rata="left")
-    p.lajur(20, 550, 1290, 280, "Administrator", "hijau", rata="left")
-    s = p.box(50, 150, 50, 50, "", "lingkar", "putih")
-    t1 = p.box(140, 140, 170, 70, "Login (LDAP)", "round", "putih")
-    g1 = p.box(360, 130, 150, 90, "Sudah menjadi PIC?", "diamond", "kuning")
-    t2 = p.box(570, 90, 190, 60, "Ajukan penanggungan unit kerja", "round", "putih")
-    t3 = p.box(570, 200, 190, 60, "Unggah dokumen KPI", "round", "putih")
-    t4 = p.box(820, 200, 190, 60, "Isi capaian TW1-TW4", "round", "putih")
-    t5 = p.box(1060, 200, 190, 60, "Hapus / ganti dokumen", "round", "putih")
-    e1 = p.box(1250, 205, 50, 50, "", "lingkar", "putih", tebal=True)
-    st = p.box(570, 360, 190, 80, "Simpan ajuan (PENDING)", "round", "biru")
-    sa = p.box(820, 360, 190, 80, "Periksa hak dan catat audit", "round", "biru")
-    sb = p.box(1060, 360, 190, 80, "Simpan dokumen, arsipkan versi lama", "round", "biru")
-    sr = p.box(80, 360, 300, 80, "Rollover tahun harian (Quartz): salin target dan PIC aktif", "round", "putih")
-    a1 = p.box(570, 620, 190, 70, "Tinjau ajuan PENDING", "round", "putih")
-    g2 = p.box(820, 610, 150, 90, "Setujui?", "diamond", "kuning")
-    a2 = p.box(1030, 595, 190, 60, "Setujui: tulis hak PIC", "round", "hijau")
-    a3 = p.box(1030, 690, 190, 60, "Tolak dengan alasan", "round", "merah")
-    a4 = p.box(80, 630, 190, 70, "Cabut PIC (ACTIVE = N)", "round", "putih")
-    p.edge(s, t1, "", sa="r", ta="l")
-    p.edge(t1, g1, "", sa="r", ta="l")
-    p.edge(g1, t2, "tidak", sa="t", ta="l", via=[(435, 120)])
-    p.edge(g1, t3, "ya", sa="b", ta="l", via=[(435, 230)])
-    p.edge(t3, t4, "", sa="r", ta="l")
-    p.edge(t4, t5, "", sa="r", ta="l")
-    p.edge(t5, e1, "", sa="r", ta="l")
-    p.edge(t2, st, "", sa="l", ta="l", via=[(540, 120), (540, 400)])
-    p.edge(t4, sa, "", sa="b", ta="t")
-    p.edge(t5, sb, "", sa="b", ta="t")
-    p.edge(st, a1, "", sa="b", ta="t")
-    p.edge(a1, g2, "", sa="r", ta="l")
-    p.edge(g2, a2, "ya", sa="r", ta="l", fa=0.3, fb=0.5)
-    p.edge(g2, a3, "tidak", sa="r", ta="l", fa=0.8, fb=0.5)
-    p.label(1030, 770, 260, 60, "Pencabutan oleh administrator berlaku pada semua tahun; baris tidak dihapus.", 11, rata="left")
-    return p
-
+# ============================ DFD-2 ===================================
 
 def dfd2_dokumen():
     p = Page("DFD-2 Proses 3.0", "DFD level 2 proses 3.0: kelola dokumen", 1400, 780)
@@ -620,11 +580,11 @@ def dfd2_pic():
 
 def semua():
     return [erd0(), erd1(), erd2(), erd3(), erd4(), arsitektur(), dfd0(), dfd1(), uc(),
-            bpmn(), dfd2_dokumen(), dfd2_pic(), fod_lihat(), fod_unggah(), fod_hapus(), fod_ajuan(), fod_pic_admin(), fod_capaian(), fod_rollover(), status()]
+            dfd2_dokumen(), dfd2_pic(), fod_lihat(), fod_unggah(), fod_hapus(), fod_ajuan(), fod_pic_admin(), fod_capaian(), fod_rollover(), status()]
 
 
 BADAN = {"ERD-1 Target dan Dokumen", "ERD-2 PIC dan Capaian", "ERD-3 Pengajuan PIC", "ARSITEKTUR", "DFD-0 Konteks",
-         "DFD-1 Sistem", "DFD-2 Proses 3.0", "DFD-2 Proses 5.0 dan 6.0", "BPMN Proses KPI", "UC-0 Ikhtisar", "FOD-1 Unggah Dokumen", "FOD-3 Request PIC", "STATUS"}
+         "DFD-1 Sistem", "DFD-2 Proses 3.0", "DFD-2 Proses 5.0 dan 6.0", "UC-0 Ikhtisar", "FOD-1 Unggah Dokumen", "FOD-3 Request PIC", "STATUS"}
 
 
 def main():

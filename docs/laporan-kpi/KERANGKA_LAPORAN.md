@@ -60,8 +60,8 @@ Pengujian & hasil → BAB IV.2.6–2.7 → Batasan jujur (ELLPRD belum, uji loka
 |---|---|---|
 | **I** Pendahuluan | 1.1 Latar belakang (objek vital → KPI objektif → enam masalah + sitasi) · 1.2 Tujuan/Manfaat · 1.3 Lingkup (Web Programmer; dibatasi pada KPI Portal) & batasan · 1.4 Waktu/tempat (Tabel 1.1) | ±5 |
 | **II** Gambaran Umum | Salin dari SES (sejarah, struktur, visi-misi, budaya, logo, teknologi). Hanya 2.6 ditambah satu paragraf KPI Portal | ±6 |
-| **III** Metodologi | 3.1 Landasan teori: KPI/BSC · MVC & Spring Boot · akses data (JdbcTemplate vs ORM, sesuai K1) · Oracle & migrasi skema · LDAP & RBAC · PDF.js/viewer · Quartz · BPMN/DFD/UC/FOD/ERD · pengujian statik/dinamis/otomatis. 3.2 Metode pengumpulan informasi. 3.3 Metode pengembangan (sesuai bukti git: iteratif per fitur + migrasi SQL bernomor) | ±9 |
-| **IV** Hasil & Kegiatan | **4.1** Deskripsi kegiatan + kronologi (Tabel dari git, atribusi `umrhkm`) · **4.2.1** Analisis keadaan awal (a–f = enam masalah) · **4.2.2** Perancangan (arsitektur, BPMN, DFD 0–2, UC, FOD, status Request PIC, ERD) · **4.2.3** Implementasi basis data (migrasi 8117→ELLDEV, skrip 00–17, H2 lokal) · **4.2.4** Implementasi web per modul (auth+LDAP, dashboard & katalog, unggah/hapus per PIC, viewer modal/sidebar, capaian, Request PIC, admin PIC, rollover) + cuplikan kode · **4.2.5** Keamanan & audit · **4.2.6** Pengujian · **4.2.7** Pembahasan sebelum/sesudah (6 masalah) · **4.2.8** Batasan | ±25 |
+| **III** Metodologi | 3.1 Landasan teori: KPI/BSC · MVC & Spring Boot · akses data (JdbcTemplate vs ORM, sesuai K1) · Oracle & migrasi skema · LDAP & RBAC · PDF.js/viewer · Quartz · DFD/UC/FOD/ERD · pengujian statik/dinamis/otomatis. 3.2 Metode pengumpulan informasi. 3.3 Metode pengembangan (sesuai bukti git: iteratif per fitur + migrasi SQL bernomor) | ±9 |
+| **IV** Hasil & Kegiatan | **4.1** Deskripsi kegiatan + kronologi (Tabel dari git, atribusi `umrhkm`) · **4.2.1** Analisis keadaan awal (a–f = enam masalah) · **4.2.2** Perancangan (arsitektur, DFD 0–2, UC, FOD, status Request PIC, ERD) · **4.2.3** Implementasi basis data (migrasi 8117→ELLDEV, skrip 00–17, H2 lokal) · **4.2.4** Implementasi web per modul (auth+LDAP, dashboard & katalog, unggah/hapus per PIC, viewer modal/sidebar, capaian, Request PIC, admin PIC, rollover) + cuplikan kode · **4.2.5** Keamanan & audit · **4.2.6** Pengujian · **4.2.7** Pembahasan sebelum/sesudah (6 masalah) · **4.2.8** Batasan | ±25 |
 | **V** Penutup | Kesimpulan (jawab tujuan satu per satu); saran **untuk mahasiswa KP berikutnya** | ±3 |
 | Daftar Pustaka | ≥ 24 referensi IEEE, terverifikasi DOI, urut kemunculan | ±3 |
 | Lampiran | L1 Surat keterangan · L2 Form kehadiran · L3 Penilaian lapangan · L4 Foto kegiatan · L5 Kode sumber · L6 Diagram lengkap · L7 Tangkapan layar · L8 Tabel skema · L9 Berkas pendukung | — |
@@ -71,7 +71,6 @@ Pengujian & hasil → BAB IV.2.6–2.7 → Batasan jujur (ELLPRD belum, uji loka
 | Gambar | Cara | Status |
 |---|---|---|
 | Arsitektur sebelum vs sesudah | draw.io | saya buat |
-| BPMN proses KPI | draw.io | saya buat |
 | DFD 0, 1, 2 (per proses) | draw.io | saya buat |
 | Use Case (persona: publik, karyawan, PIC, admin) | draw.io | saya buat |
 | FOD per modul (unggah, request PIC, capaian, rollover) | draw.io | saya buat |

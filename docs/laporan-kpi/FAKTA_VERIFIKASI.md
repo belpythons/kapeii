@@ -102,4 +102,4 @@ Baris: ±438.746 sisipan / 32.396 hapusan (termasuk berkas biner/log/vendor PDF.
 | Rollover | Menyalin `KPI_TARGET_T` dan ACL `ACTIVE='Y'`, tidak menyalin `KPI_DOC_T`; idempoten | `KpiYearRolloverJob` |
 | `aclCan` | Mensyaratkan `ACTIVE='Y'`, kolom dari daftar putih | `KpiDao` |
 | Pemeriksaan data H2 | Slot ganda 0, yatim 0, ACL 511 aktif/0 nonaktif, 24 PIC unik, capaian >100: 9 dari 10, audit 231, riwayat U 100 / D 4 | `cek_data_h2.sql` |
-| Pustaka jurnal | 0 terverifikasi | `referensi/CATATAN_PENCARIAN.md` |
+| Pustaka jurnal | 18 terverifikasi (Crossref + OpenAlex) | `referensi/terverifikasi.json`, `JURNAL_DIPAKAI.md` |

@@ -2,7 +2,7 @@
 import pathlib
 from PIL import Image, ImageChops
 for f in sorted((pathlib.Path(__file__).resolve().parent.parent / "gambar").glob("*.png")):
-    if not f.name.startswith(("erd", "fod", "dfd", "bpmn", "arsitektur", "status", "uc")):
+    if not f.name.startswith(("erd", "fod", "dfd", "arsitektur", "status", "uc")):
         continue
     im = Image.open(f).convert("RGB")
     bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()

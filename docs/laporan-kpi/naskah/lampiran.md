@@ -6,9 +6,34 @@ Lampiran 1. Surat Keterangan Telah Melaksanakan Kerja Praktek
 
 @@HALAMAN_BARU@@
 
-Lampiran 2. Form Kehadiran dan Aktivitas Kerja Praktek
+Lampiran 2. Logbook Kegiatan Kerja Praktek
 
-**[BUTUH INPUT]** Sisipkan pindaian Form Kehadiran dan Aktivitas Kerja Praktek yang diparaf Pembimbing Lapangan (berkas yang diharapkan: `gambar/logbook-01.jpg` dan seterusnya).
+Logbook mencatat kegiatan penulis minggu demi minggu sejak 3 Agustus sampai 30 November 2026. Kolom mengikuti formulir Laporan Harian Kegiatan Praktik Kerja yang dipakai pada Kerja Praktek di PT Badak NGL (tanggal dan kegiatan), tetapi dirangkum per minggu. Seluruh kegiatan berlangsung pada Information Technology Section. Isi kolom kegiatan hanya berasal dari riwayat komit repositori KPI Portal dan dari kronologi pada Tabel 4.1 (hash komit tercantum agar dapat ditelusuri); kegiatan pada minggu yang tidak meninggalkan komit tidak ditulis oleh penyusun dan ditandai untuk diisi penulis. Pembimbing Lapangan adalah Dzulfikar Luthfi Al Manfaluthi (Specialist Application, No. Pekerja 132991). Satu komit bertanggal 7 Desember 2026 (`8c20661`, penyiapan H2 lokal) jatuh setelah periode Kerja Praktek sehingga tidak dimasukkan ke minggu mana pun.
+
+Tabel L.1. Logbook mingguan Kerja Praktek, 3 Agustus sampai 30 November 2026
+
+| **No** | **Tanggal (2026)** | **Kegiatan** |
+|----|-------------|-------------------------------------------------------------|
+| 1 | 3-9 Agustus | [BUTUH INPUT: konfirmasi penulis] |
+| 2 | 10-16 Agustus | [BUTUH INPUT: konfirmasi penulis] |
+| 3 | 17-23 Agustus | [BUTUH INPUT: konfirmasi penulis] |
+| 4 | 24-30 Agustus | [BUTUH INPUT: konfirmasi penulis] |
+| 5 | 31 Agustus-6 September | Komit pertama pada repositori KPI Portal (1 September): kode awal aplikasi Spring Boot beserta pustaka *platform*, distribusi `kpi.war` dan penggabungan cabang (`8662239`, `8900d5c`, `1f5c924`, `6f0f7ce`, `fc6864c`). Pada 3 September: penyesuaian `.gitignore` dan `.gitattributes` untuk struktur JAR, penggantian portal WAR 8117 dengan aplikasi Spring Boot JAR, penulisan ulang README dan panduan kontribusi, serta pemindahan skema dan data KPI ke ELLDEV lewat JDBC (`70d2dde`, `e8e3c94`, `a53c23e`, `6ff372f`). |
+| 6 | 7-13 September | 7 September: perbaikan pembukaan dokumen PDF pada halaman tersendiri (`fd5a788`, `bd9a140`). 8 September: login LDAP, modul admin PIC Management dengan pencarian LDAP, job Quartz pergantian tahun, dan penyatuan koneksi ke ELLDEV (`0fe8b22`, `e75b15f`, `c6783c6`, `02b05c4`, `e60db78`); rekan tim `umrhkm` menambah dua komit penyesuaian kompatibilitas peladen aplikasi dan konfigurasi LDAP (`f712394`, `29ab087`). 9 September: dashboard dibuka untuk publik dengan halaman awal dan *navbar* bermasthead, serta pengalihan *logout* ke dashboard (`807aaa5`, `8feb340`; penggabungan `38ef555` dan `0d3a9c6` oleh rekan tim). 10-11 September: modul pelaporan capaian, filter tahun pada tab capaian, dan perbaikan pratinjau PDF (`e48d947`, `fc2fb22`, `201733a`). |
+| 7 | 14-20 September | 15 September: penyalinan penanggungan PIC ke tahun baru saat pergantian tahun dan skrip deploy tambahan ELLDEV beserta urutan skrip (`c948cb0`, `0ab32f1`). |
+| 8 | 21-27 September | 23 September: dukungan unit level MAIN (direktorat) pada manajemen dan pengajuan PIC (`a308271`). 25 September: triwulan IV dan persentase di atas 100 persen, perbaikan penyimpanan *blob* dokumen dan kueri capaian TW4, pohon hierarki dashboard memuat seluruh target, serta posisi *scroll* dipertahankan setelah unggah (`375d54e`, `0c1c454`, `242155f`, `9a2e5ce`). |
+| 9 | 28 September-4 Oktober | 29 September: migrasi penambahan *sub-section* pada Reactivation Project (`7f016e9`). |
+| 10 | 5-11 Oktober | [BUTUH INPUT: konfirmasi penulis] |
+| 11 | 12-18 Oktober | [BUTUH INPUT: konfirmasi penulis] |
+| 12 | 19-25 Oktober | [BUTUH INPUT: konfirmasi penulis] |
+| 13 | 26 Oktober-1 November | [BUTUH INPUT: konfirmasi penulis] |
+| 14 | 2-8 November | [BUTUH INPUT: konfirmasi penulis] |
+| 15 | 9-15 November | [BUTUH INPUT: konfirmasi penulis] |
+| 16 | 16-22 November | [BUTUH INPUT: konfirmasi penulis] |
+| 17 | 23-29 November | [BUTUH INPUT: konfirmasi penulis] |
+| 18 | 30 November | [BUTUH INPUT: konfirmasi penulis] Hari terakhir periode Kerja Praktek. |
+
+Pindaian formulir harian yang diparaf Pembimbing Lapangan, bila tersedia, dapat dilampirkan sesudah tabel ini (berkas yang diharapkan: `gambar/logbook-01.jpg` dan seterusnya). **[BUTUH INPUT]** konfirmasi penulis atas seluruh kegiatan minggu 1 sampai 4 dan minggu 10 sampai 18, serta paraf Pembimbing Lapangan pada formulir harian.
 
 @@HALAMAN_BARU@@
 
@@ -73,19 +98,19 @@ Modul Program L.2. Definisi tabel capaian (`sql/14_kpi_capaian.sql`, diringkas)
 
 Lampiran 6. Diagram Sistem Lengkap
 
-Seluruh diagram dibangkitkan dari satu model program dan tersedia sebagai berkas draw.io (`KPI.drawio` untuk diagram badan laporan dan `KPI-LENGKAP.drawio` untuk 20 halaman diagram beserta indeks). Gambar badan laporan pada Subbab 4.2.2 merupakan seluruh diagram yang dihasilkan, sehingga tidak diulang pada lampiran ini.
+Seluruh diagram dibangkitkan dari satu model program dan tersedia sebagai berkas draw.io (`KPI.drawio` untuk diagram badan laporan dan `KPI-LENGKAP.drawio` untuk 19 halaman diagram beserta indeks). Gambar badan laporan pada Subbab 4.2.2 merupakan seluruh diagram yang dihasilkan, sehingga tidak diulang pada lampiran ini.
 
 @@HALAMAN_BARU@@
 
 Lampiran 7. Tangkapan Layar Aplikasi
 
-**[BUTUH INPUT]** Tangkapan layar aplikasi yang berjalan (halaman login, dashboard, penampil, unggah, capaian, ajuan PIC, PIC Management) dan tangkapan layar aplikasi KPI lama untuk perbandingan (berkas yang diharapkan: `gambar/ss-portal-lama.png`). Nama dokumen dan nama karyawan disamarkan sebelum disisipkan. Nama berkas yang diharapkan tercantum pada tiap gambar di Subbab 4.2.4.
+**[BUTUH INPUT]** Tangkapan layar aplikasi KPI Portal yang berjalan (halaman login, dashboard, penampil, unggah, capaian, ajuan PIC, PIC Management). Nama dokumen dan nama karyawan disamarkan sebelum disisipkan. Nama berkas yang diharapkan tercantum pada tiap gambar di Subbab 4.2.4. Aplikasi lama tidak didokumentasikan dengan tangkapan layar; pembahasannya bersifat naratif (Subbab 4.2.1).
 
 @@HALAMAN_BARU@@
 
 Lampiran 8. Daftar Tabel Modul
 
-Tabel L.1. Daftar tabel KPI beserta jumlah kolom dan kunci utama
+Tabel L.2. Daftar tabel KPI beserta jumlah kolom dan kunci utama
 
 | **Tabel** | **Kolom** | **Kunci utama** |
 |--------------------------|--------|-----------------------------------|
@@ -103,7 +128,7 @@ Tabel L.1. Daftar tabel KPI beserta jumlah kolom dan kunci utama
 | KPI_TARGET_T | 11 | KPI_YEAR, TARGET_NAME |
 | KPI_YEAR_T | 9 | KPI_YEAR |
 
-Tabel L.2. Daftar tabel platform (APP_*) beserta jumlah kolom dan kunci utama
+Tabel L.3. Daftar tabel platform (APP_*) beserta jumlah kolom dan kunci utama
 
 | **Tabel** | **Kolom** | **Kunci utama** |
 |--------------------------|--------|-----------------------------------|
@@ -123,7 +148,7 @@ Tabel L.2. Daftar tabel platform (APP_*) beserta jumlah kolom dan kunci utama
 | APP_USER | 11 | USER_ID |
 | APP_USER_ROLE | 4 | USER_ID, ROLE_ID |
 
-Tabel L.3. Kolom lengkap tabel KPI (tipe dan tanda; PK kunci utama, FK kunci asing, NN wajib diisi)
+Tabel L.4. Kolom lengkap tabel KPI (tipe dan tanda; PK kunci utama, FK kunci asing, NN wajib diisi)
 
 | **Tabel** | **Kolom** | **Tipe** | **Tanda** |
 |----------------------|----------------------|----------------------|----------|
@@ -282,7 +307,7 @@ Catatan: tabel `KPI_CAPAIAN_T` dibaca dari skrip `sql/14` dan `sql/16`; tabel la
 
 Lampiran 9. Berkas Pendukung di Repositori
 
-Tabel L.4. Lokasi berkas pendukung pekerjaan
+Tabel L.5. Lokasi berkas pendukung pekerjaan
 
 | **Isi** | **Lokasi di repositori** |
 |--------------------------------------|----------------------------------------------------------|
@@ -297,12 +322,14 @@ Tabel L.4. Lokasi berkas pendukung pekerjaan
 | Pemeriksaan data H2 | docs/laporan-kpi/cek_data_h2.sql |
 | Pengujian statik rute | docs/laporan-kpi/uji_statik.py |
 | Simulasi pergantian tahun | docs/laporan-kpi/uji_rollover_h2.sql |
+| Uji JUnit pada salinan H2 | docs/laporan-kpi/uji/ (`mvn test`) |
+| Skrip pencarian dan verifikasi pustaka | docs/laporan-kpi/referensi/ |
 
 @@HALAMAN_BARU@@
 
 Lampiran 10. Daftar Komit Repositori
 
-Tabel L.5. Daftar komit repositori (tanpa komit penyusunan laporan)
+Tabel L.6. Daftar komit repositori (tanpa komit penyusunan laporan)
 
 | **No** | **Hash** | **Tanggal** | **Penulis** | **Ringkasan** |
 |------|----------|------------|------------|----------------------------------------------------------|

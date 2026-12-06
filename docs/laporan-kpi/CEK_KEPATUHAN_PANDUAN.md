@@ -16,7 +16,7 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | ✅ | Bagian isi dan lampiran bernomor latin | decimal, decimal, decimal, decimal, decimal, decimal |
 | ✅ | Halaman judul bab: nomor bawah-tengah; halaman lain kanan-atas | 4/4 section bab |
 | ✅ | Daftar Pustaka bernomor di bawah tengah pada semua halaman |  |
-| ✅ | Lampiran bernomor berawalan 'L' | footer lampiran: 'L16…' |
+| ✅ | Lampiran bernomor berawalan 'L' | footer lampiran: 'L18…' |
 | ✅ | Bagian awal memuat HALAMAN PERSETUJUAN DOSEN PEMBIMBING |  |
 | ✅ | Bagian awal memuat LEMBAR PENGESAHAN |  |
 | ✅ | Bagian awal memuat PERNYATAAN KEASLIAN LAPORAN KERJA PRAKTEK |  |
@@ -33,13 +33,13 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | ✅ | Memuat BAB V PENUTUP |  |
 | ✅ | Memuat DAFTAR PUSTAKA |  |
 | ✅ | Memuat LAMPIRAN |  |
-| ✅ | Gambar dinomori per bab dan berurutan (34 gambar) | [] |
+| ✅ | Gambar dinomori per bab dan berurutan (33 gambar) | [] |
 | ✅ | Tabel dinomori per bab dan berurutan (21 tabel) | [] |
 | ✅ | Modul Program dinomori per bab dan berurutan (9 modul program) | [] |
 | ✅ | Caption tabel berada di atas tabel | [] |
 | ✅ | Caption gambar berada di bawah gambar | [] |
 | ✅ | Sitasi IEEE dinomori menurut urutan kemunculan pertama | urutan kemunculan: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]… |
-| ✅ | Setiap sitasi punya entri di Daftar Pustaka | 14 entri untuk 14 sitasi unik |
+| ✅ | Setiap sitasi punya entri di Daftar Pustaka | 32 entri untuk 32 sitasi unik |
 | ✅ | Tidak ada entri Daftar Pustaka yang tidak disitasi | tidak disitasi: [] |
 | ✅ | Tidak ada penanda build tersisa | [] |
 | ✅ | Bagian yang butuh input ditandai jelas (38 penanda) |  |
