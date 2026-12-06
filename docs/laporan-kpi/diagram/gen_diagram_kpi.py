@@ -48,7 +48,7 @@ def erd1():
     af = tb(p, 1010, 60, "APP_FILE", 330, "abu")
     hs = tb(p, 500, 470, "KPI_DOC_HISTORY_T", 340, "kuning")
     p.edge(dc, tg, "FK KPI_DOC_FK_TARGET", sa="l", ta="r", fa=0.35, fb=0.3, er=("N", "1"))
-    p.edge(dc, af, "FK KPI_DOC_FK_APPFILE", sa="r", ta="l", fa=0.2, fb=0.2, er=("N", "1"))
+    p.edge(dc, af, "FK KPI_DOC_FK_APPFILE", sa="r", ta="l", fa=0.2, fb=0.2, er=("N", "1"), offset_label=(30, -45))
     p.edge(hs, dc, "logis: DOC_ID (tanpa FK)", sa="t", ta="b", putus=True, er=("N", "1"))
     p.label(30, 580, 400, 120,
             "KPI_YEAR_T tidak direferensikan FK dan tidak dibaca kode mana pun (sql/DATABASE.md). "

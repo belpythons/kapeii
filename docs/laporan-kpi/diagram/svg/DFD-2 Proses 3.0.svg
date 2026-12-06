@@ -1,49 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect width="1400" height="780" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" font-weight="bold" fill="#222">DFD level 2 proses 3.0: kelola dokumen</text>
+<text x="20" y="26" font-size="21" font-weight="bold" fill="#222">DFD level 2 proses 3.0: kelola dokumen</text>
 <rect x="30" y="300" width="170" height="70" fill="#ffffff" stroke="#333333"/>
-<text x="115.0" y="339.5" font-size="12" text-anchor="middle" fill="#222">Karyawan / PIC</text>
+<text x="115.0" y="340.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Karyawan / PIC</text>
 <ellipse cx="410.0" cy="130.0" rx="110.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="410.0" y="112.0" font-size="12" text-anchor="middle" fill="#222">3.1</text><text x="410.0" y="127.0" font-size="12" text-anchor="middle" fill="#222">Periksa hak</text><text x="410.0" y="142.0" font-size="12" text-anchor="middle" fill="#222">(canUpload /</text><text x="410.0" y="157.0" font-size="12" text-anchor="middle" fill="#222">canDelete)</text>
+<text x="410.0" y="106.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">3.1</text><text x="410.0" y="126.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Periksa hak</text><text x="410.0" y="145.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(canUpload /</text><text x="410.0" y="165.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">canDelete)</text>
 <ellipse cx="410.0" cy="300.0" rx="110.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="410.0" y="289.5" font-size="12" text-anchor="middle" fill="#222">3.2</text><text x="410.0" y="304.5" font-size="12" text-anchor="middle" fill="#222">Validasi berkas</text><text x="410.0" y="319.5" font-size="12" text-anchor="middle" fill="#222">(PDF, 30 MB, slot)</text>
+<text x="410.0" y="276.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">3.2</text><text x="410.0" y="296.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Validasi berkas</text><text x="410.0" y="315.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(PDF, 30 MB,</text><text x="410.0" y="335.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">slot)</text>
 <ellipse cx="410.0" cy="470.0" rx="110.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="410.0" y="459.5" font-size="12" text-anchor="middle" fill="#222">3.3</text><text x="410.0" y="474.5" font-size="12" text-anchor="middle" fill="#222">Simpan atau ganti</text><text x="410.0" y="489.5" font-size="12" text-anchor="middle" fill="#222">dokumen</text>
+<text x="410.0" y="456.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">3.3</text><text x="410.0" y="475.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Simpan atau ganti</text><text x="410.0" y="495.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">dokumen</text>
 <ellipse cx="410.0" cy="640.0" rx="110.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="410.0" y="637.0" font-size="12" text-anchor="middle" fill="#222">3.4</text><text x="410.0" y="652.0" font-size="12" text-anchor="middle" fill="#222">Hapus (soft delete)</text>
+<text x="410.0" y="626.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">3.4</text><text x="410.0" y="645.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Hapus (soft</text><text x="410.0" y="665.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">delete)</text>
 <rect x="760" y="90" width="280" height="60" fill="#ffffff" stroke="none"/><line x1="760" y1="90" x2="1040" y2="90" stroke="#333333"/><line x1="760" y1="150" x2="1040" y2="150" stroke="#333333"/>
-<text x="766.0" y="124.5" font-size="12" text-anchor="start" fill="#222">D4 KPI_ACL_TARGET_T</text>
+<text x="766.0" y="125.8" font-size="15.600000000000001" text-anchor="start" fill="#222">D4 KPI_ACL_TARGET_T</text>
 <rect x="760" y="340" width="280" height="60" fill="#ffffff" stroke="none"/><line x1="760" y1="340" x2="1040" y2="340" stroke="#333333"/><line x1="760" y1="400" x2="1040" y2="400" stroke="#333333"/>
-<text x="766.0" y="374.5" font-size="12" text-anchor="start" fill="#222">D3 KPI_DOC_T, KPI_DOC_HISTORY_T</text>
+<text x="766.0" y="375.9" font-size="15.600000000000001" text-anchor="start" fill="#222">D3 KPI_DOC_T, KPI_DOC_HISTORY_T</text>
 <rect x="1100" y="520" width="260" height="60" fill="#ffffff" stroke="none"/><line x1="1100" y1="520" x2="1360" y2="520" stroke="#333333"/><line x1="1100" y1="580" x2="1360" y2="580" stroke="#333333"/>
-<text x="1106.0" y="554.5" font-size="12" text-anchor="start" fill="#222">D7 KPI_AUDIT_LOG_T</text>
-<text x="1086.0" y="160.4" font-size="11" text-anchor="start" fill="#333333">Penolakan pada 3.1 dicatat ke D7 sebagai</text><text x="1086.0" y="174.1" font-size="11" text-anchor="start" fill="#333333">DENIED/NO_ACL dan tidak diteruskan ke 3.2</text><text x="1086.0" y="187.9" font-size="11" text-anchor="start" fill="#333333">(tidak digambar agar terbaca).</text>
+<text x="1106.0" y="555.9" font-size="15.600000000000001" text-anchor="start" fill="#222">D7 KPI_AUDIT_LOG_T</text>
+<text x="1086.0" y="148.6" font-size="14.3" text-anchor="start" fill="#333333">Penolakan pada 3.1 dicatat ke D7</text><text x="1086.0" y="166.4" font-size="14.3" text-anchor="start" fill="#333333">sebagai DENIED/NO_ACL dan tidak</text><text x="1086.0" y="184.3" font-size="14.3" text-anchor="start" fill="#333333">diteruskan ke 3.2 (tidak digambar</text><text x="1086.0" y="202.2" font-size="14.3" text-anchor="start" fill="#333333">agar terbaca).</text>
 <path d="M115.0,300.0 L115.0,130.0 L300.0,130.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="153.0" y="121.1" width="109.0" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="207.5" y="134.9" font-size="11" text-anchor="middle" fill="#222">unit kerja, tahun</text>
+<rect x="137.9" y="119.1" width="139.3" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="207.5" y="136.9" font-size="14.3" text-anchor="middle" fill="#222">unit kerja, tahun</text>
 <path d="M520.0,130.0 L640.0,130.0 L640.0,120.0 L760.0,120.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<rect x="552.2" y="121.1" width="55.5" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="580.0" y="134.9" font-size="11" text-anchor="middle" fill="#222">baca hak</text>
+<rect x="545.1" y="119.1" width="69.8" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="580.0" y="136.9" font-size="14.3" text-anchor="middle" fill="#222">baca hak</text>
 <path d="M410.0,180.0 L410.0,250.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="385.2" y="206.1" width="49.6" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="410.0" y="219.9" font-size="11" text-anchor="middle" fill="#222">hak sah</text>
+<rect x="379.0" y="204.1" width="62.1" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="410.0" y="221.9" font-size="14.3" text-anchor="middle" fill="#222">hak sah</text>
 <path d="M200.0,328.0 L250.0,328.0 L250.0,300.0 L300.0,300.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="191.3" y="319.1" width="67.4" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="332.9" font-size="11" text-anchor="middle" fill="#222">berkas PDF</text>
+<rect x="182.4" y="317.1" width="85.2" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="225.0" y="334.9" font-size="14.3" text-anchor="middle" fill="#222">berkas PDF</text>
 <path d="M410.0,350.0 L410.0,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="376.3" y="376.1" width="67.4" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="410.0" y="389.9" font-size="11" text-anchor="middle" fill="#222">berkas sah</text>
+<rect x="367.4" y="374.1" width="85.2" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="410.0" y="391.9" font-size="14.3" text-anchor="middle" fill="#222">berkas sah</text>
 <path d="M520.0,470.0 L640.0,470.0 L640.0,370.0 L760.0,370.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<rect x="534.4" y="461.1" width="91.2" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="580.0" y="474.9" font-size="11" text-anchor="middle" fill="#222">simpan / arsip</text>
+<rect x="521.9" y="459.1" width="116.1" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="580.0" y="476.9" font-size="14.3" text-anchor="middle" fill="#222">simpan / arsip</text>
 <path d="M115.0,370.0 L115.0,640.0 L300.0,640.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="69.4" y="496.1" width="91.2" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="115.0" y="509.9" font-size="11" text-anchor="middle" fill="#222">perintah hapus</text>
+<rect x="56.9" y="494.1" width="116.1" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="115.0" y="511.9" font-size="14.3" text-anchor="middle" fill="#222">perintah hapus</text>
 <path d="M520.0,640.0 L900.0,640.0 L900.0,400.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="661.5" y="631.1" width="97.1" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="710.0" y="644.9" font-size="11" text-anchor="middle" fill="#222">tandai D, arsip</text>
+<rect x="648.1" y="629.1" width="123.8" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="710.0" y="646.9" font-size="14.3" text-anchor="middle" fill="#222">tandai D, arsip</text>
 <path d="M520.0,470.0 L700.0,505.0 L700.0,550.0 L1100.0,550.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="872.2" y="541.1" width="55.5" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="900.0" y="554.9" font-size="11" text-anchor="middle" fill="#222">audit OK</text>
+<rect x="865.1" y="539.1" width="69.8" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="900.0" y="556.9" font-size="14.3" text-anchor="middle" fill="#222">audit OK</text>
 </svg>

@@ -1,55 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect width="1400" height="860" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" font-weight="bold" fill="#222">Flow of document: rollover struktur tahun oleh penjadwal Quartz</text>
+<text x="20" y="26" font-size="21" font-weight="bold" fill="#222">Flow of document: rollover struktur tahun oleh penjadwal Quartz</text>
 <rect x="20" y="50" width="300" height="780" fill="#fff" stroke="#9673a6"/>
 <rect x="20" y="50" width="300" height="30" fill="#e1d5e7" stroke="#9673a6"/>
-<text x="170.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Quartz</text>
+<text x="170.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Quartz</text>
 <rect x="330" y="50" width="640" height="780" fill="#fff" stroke="#6c8ebf"/>
 <rect x="330" y="50" width="640" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="650.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">KpiYearRolloverJob</text>
+<text x="650.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">KpiYearRolloverJob</text>
 <rect x="980" y="50" width="380" height="780" fill="#fff" stroke="#666666"/>
 <rect x="980" y="50" width="380" height="30" fill="#f5f5f5" stroke="#666666"/>
-<text x="1170.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
+<text x="1170.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
 <rect x="1370" y="50" width="60" height="780" fill="#fff" stroke="#82b366"/>
 <rect x="1370" y="50" width="60" height="30" fill="#d5e8d4" stroke="#82b366"/>
-<text x="1400.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
+<text x="1400.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
 <ellipse cx="170.0" cy="112.0" rx="80.0" ry="22.0" fill="#ffffff" stroke="#333333"/>
-<text x="170.0" y="109.5" font-size="10" text-anchor="middle" fill="#222">Jadwal harian</text><text x="170.0" y="122.0" font-size="10" text-anchor="middle" fill="#222">KPI_YEAR_ROLLOVER</text>
+<text x="170.0" y="108.8" font-size="13.0" text-anchor="middle" fill="#222">Jadwal harian</text><text x="170.0" y="125.0" font-size="13.0" text-anchor="middle" fill="#222">KPI_YEAR_ROLLOVER</text>
 <rect x="350" y="80" width="300" height="64" rx="12" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="500.0" y="116.5" font-size="12" text-anchor="middle" fill="#222">Ambil tahun kalender berjalan</text>
+<text x="500.0" y="117.8" font-size="15.600000000000001" text-anchor="middle" fill="#222">Ambil tahun kalender berjalan</text>
 <polygon points="500.0,190 650,235.0 500.0,280 350,235.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="500.0" y="232.0" font-size="12" text-anchor="middle" fill="#222">KPI_TARGET_T tahun itu sudah</text><text x="500.0" y="247.0" font-size="12" text-anchor="middle" fill="#222">ada?</text>
+<text x="500.0" y="231.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_TARGET_T tahun itu</text><text x="500.0" y="250.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">sudah ada?</text>
 <rect x="700" y="205" width="240" height="60" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="820.0" y="239.5" font-size="12" text-anchor="middle" fill="#222">Tidak melakukan apa-apa (idempoten)</text>
+<text x="820.0" y="231.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Tidak melakukan apa-apa</text><text x="820.0" y="250.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(idempoten)</text>
 <rect x="350" y="330" width="300" height="70" rx="13" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="500.0" y="362.0" font-size="12" text-anchor="middle" fill="#222">Cari tahun sumber: MAX(KPI_YEAR) lebih kecil</text><text x="500.0" y="377.0" font-size="12" text-anchor="middle" fill="#222">dari tahun berjalan</text>
+<text x="500.0" y="361.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Cari tahun sumber: MAX(KPI_YEAR)</text><text x="500.0" y="380.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">lebih kecil dari tahun berjalan</text>
 <polygon points="500.0,450 650,490.0 500.0,530 350,490.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="500.0" y="494.5" font-size="12" text-anchor="middle" fill="#222">Ada tahun sumber?</text>
+<text x="500.0" y="495.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Ada tahun sumber?</text>
 <rect x="700" y="462" width="240" height="60" rx="11" fill="#f8cecc" stroke="#b85450"/>
-<text x="820.0" y="496.5" font-size="12" text-anchor="middle" fill="#222">Catat peringatan; selesai</text>
+<text x="820.0" y="497.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Catat peringatan; selesai</text>
 <rect x="350" y="580" width="300" height="80" rx="14" fill="#d5e8d4" stroke="#82b366"/>
-<text x="500.0" y="617.0" font-size="12" text-anchor="middle" fill="#222">Salin KPI_TARGET_T dan KPI_ACL_TARGET_T</text><text x="500.0" y="632.0" font-size="12" text-anchor="middle" fill="#222">(ACTIVE = Y); KPI_DOC_T tidak disalin</text>
+<text x="500.0" y="606.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">Salin KPI_TARGET_T dan</text><text x="500.0" y="625.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (ACTIVE = Y);</text><text x="500.0" y="645.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_DOC_T tidak disalin</text>
 <rect x="1000" y="560" width="360" height="110" fill="#ffffff" stroke="none"/><line x1="1000" y1="560" x2="1360" y2="560" stroke="#333333"/><line x1="1000" y1="670" x2="1360" y2="670" stroke="#333333"/>
-<text x="1180.0" y="605.4" font-size="11" text-anchor="middle" fill="#222">INSERT ... SELECT</text><text x="1180.0" y="619.1" font-size="11" text-anchor="middle" fill="#222">KPI_TARGET_T (CREATED_BY SCHEDULER)</text><text x="1180.0" y="632.9" font-size="11" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (CREATED_BY SCHEDULER)</text>
+<text x="1180.0" y="602.5" font-size="14.3" text-anchor="middle" fill="#222">INSERT ... SELECT</text><text x="1180.0" y="620.4" font-size="14.3" text-anchor="middle" fill="#222">KPI_TARGET_T (CREATED_BY SCHEDULER)</text><text x="1180.0" y="638.2" font-size="14.3" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (CREATED_BY SCHEDULER)</text>
 <rect x="350" y="710" width="300" height="50" rx="9" fill="#ffffff" stroke="#333333"/>
-<text x="500.0" y="739.5" font-size="12" text-anchor="middle" fill="#222">Catat jumlah baris ke log</text>
-<text x="996.0" y="185.4" font-size="11" text-anchor="start" fill="#333333">Dokumen tidak disalin: dokumen adalah bukti per</text><text x="996.0" y="199.1" font-size="11" text-anchor="start" fill="#333333">tahun. PIC yang perlu diganti pada tahun baru</text><text x="996.0" y="212.9" font-size="11" text-anchor="start" fill="#333333">diubah administrator lewat PIC Management.</text>
+<text x="500.0" y="740.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Catat jumlah baris ke log</text>
+<text x="996.0" y="173.6" font-size="14.3" text-anchor="start" fill="#333333">Dokumen tidak disalin: dokumen adalah</text><text x="996.0" y="191.4" font-size="14.3" text-anchor="start" fill="#333333">bukti per tahun. PIC yang perlu</text><text x="996.0" y="209.3" font-size="14.3" text-anchor="start" fill="#333333">diganti pada tahun baru diubah</text><text x="996.0" y="227.2" font-size="14.3" text-anchor="start" fill="#333333">administrator lewat PIC Management.</text>
 <path d="M250.0,112.0 L350.0,112.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M500.0,144.0 L500.0,190.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M650.0,235.0 L700.0,235.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="665.1" y="226.1" width="19.9" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="675.0" y="239.9" font-size="11" text-anchor="middle" fill="#222">ya</text>
+<rect x="663.3" y="224.1" width="23.4" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="675.0" y="241.9" font-size="14.3" text-anchor="middle" fill="#222">ya</text>
 <path d="M500.0,280.0 L500.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="481.1" y="296.1" width="37.7" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="500.0" y="309.9" font-size="11" text-anchor="middle" fill="#222">tidak</text>
+<rect x="476.7" y="294.1" width="46.6" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="500.0" y="311.9" font-size="14.3" text-anchor="middle" fill="#222">tidak</text>
 <path d="M500.0,400.0 L500.0,450.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M650.0,490.0 L675.0,490.0 L675.0,492.0 L700.0,492.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="643.6" y="481.1" width="37.7" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="662.5" y="494.9" font-size="11" text-anchor="middle" fill="#222">tidak</text>
+<rect x="639.2" y="479.1" width="46.6" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="662.5" y="496.9" font-size="14.3" text-anchor="middle" fill="#222">tidak</text>
 <path d="M500.0,530.0 L500.0,580.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="490.1" y="546.1" width="19.9" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="500.0" y="559.9" font-size="11" text-anchor="middle" fill="#222">ya</text>
+<rect x="488.3" y="544.1" width="23.4" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="500.0" y="561.9" font-size="14.3" text-anchor="middle" fill="#222">ya</text>
 <path d="M650.0,620.0 L825.0,620.0 L825.0,615.0 L1000.0,615.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
 <path d="M500.0,660.0 L500.0,710.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 </svg>

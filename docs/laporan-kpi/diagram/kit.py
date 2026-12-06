@@ -9,6 +9,7 @@ import html
 import pathlib
 from xml.sax.saxutils import escape
 
+FS = 1.3
 FONT = "Liberation Sans, Arial, Helvetica, sans-serif"
 LEBAR_HURUF = 0.54  # perkiraan lebar rata-rata karakter terhadap ukuran huruf
 
@@ -149,7 +150,7 @@ class Page:
                         "diamond": "rhombus;", "datastore": "shape=partialRectangle;top=1;bottom=1;left=0;right=0;",
                         "lingkar": "ellipse;aspect=fixed;"}[b]
                 st = (base + "whiteSpace=wrap;html=1;" + gaya_warna(it["warna"], it["garis"]) +
-                      f"fontSize={it['ukuran']};align={it['rata']};verticalAlign={it['valign']};" +
+                      f"fontSize={(it['ukuran']*FS)};align={it['rata']};verticalAlign={it['valign']};" +
                       ("fontStyle=1;" if it["tebal"] else "") + ("dashed=1;" if it["putus"] else "") +
                       ("spacingLeft=6;" if it["rata"] == "left" else ""))
                 teks = escape(it["teks"]).replace("\n", "<br>")
@@ -157,30 +158,30 @@ class Page:
                          f'<mxGeometry x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["h"]}" as="geometry"/></mxCell>')
             elif t == "label":
                 st = (f"text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align={it['rata']};verticalAlign=middle;"
-                      f"fontSize={it['ukuran']};fontColor={it['warna_teks']};" + ("fontStyle=1;" if it["tebal"] else ""))
+                      f"fontSize={(it['ukuran']*FS)};fontColor={it['warna_teks']};" + ("fontStyle=1;" if it["tebal"] else ""))
                 c.append(f'<mxCell id="{it["id"]}" value="{escape(it["teks"]).replace(chr(10), "<br>")}" style="{st}" vertex="1" parent="1">'
                          f'<mxGeometry x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["h"]}" as="geometry"/></mxCell>')
             elif t == "lajur":
-                st = ("swimlane;html=1;horizontal=1;startSize=%d;" % it["th"]) + gaya_warna(it["warna"]) + "fontStyle=1;fontSize=13;swimlaneFillColor=#ffffff;"
+                st = ("swimlane;html=1;horizontal=1;startSize=%d;" % it["th"]) + gaya_warna(it["warna"]) + "fontStyle=1;fontSize=17;swimlaneFillColor=#ffffff;"
                 c.append(f'<mxCell id="{it["id"]}" value="{escape(it["judul"])}" style="{st}" vertex="1" parent="1">'
                          f'<mxGeometry x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["h"]}" as="geometry"/></mxCell>')
             elif t == "aktor":
-                st = "shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;"
+                st = "shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=16;"
                 c.append(f'<mxCell id="{it["id"]}" value="{escape(it["nama"]).replace(chr(10), "<br>")}" style="{st}" vertex="1" parent="1">'
                          f'<mxGeometry x="{it["x"]}" y="{it["y"]}" width="40" height="70" as="geometry"/></mxCell>')
             elif t == "tabel":
                 f, s = WARNA[it["warna"]]
                 st = (f"swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize={it['th']};horizontalStack=0;"
-                      f"resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor={f};strokeColor={s};fontSize=12;")
+                      f"resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor={f};strokeColor={s};fontSize=16;")
                 c.append(f'<mxCell id="{it["id"]}" value="{escape(it["nama"])}" style="{st}" vertex="1" parent="1">'
                          f'<mxGeometry x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["h"]}" as="geometry"/></mxCell>')
                 for i, (kn, kt, tanda) in enumerate(it["kolom"]):
                     pk = "PK" in tanda
                     teks = (tanda.replace(",", ",") + "  " if tanda else "") + kn
                     sty = ("text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=4;"
-                           "whiteSpace=wrap;overflow=hidden;fontSize=11;" + ("fontStyle=1;" if pk else ""))
+                           "whiteSpace=wrap;overflow=hidden;fontSize=13;" + ("fontStyle=1;" if pk else ""))
                     sty2 = ("text;html=1;strokeColor=none;fillColor=#ffffff;align=right;verticalAlign=middle;spacingRight=4;"
-                            "whiteSpace=wrap;overflow=hidden;fontSize=10;fontColor=#666666;")
+                            "whiteSpace=wrap;overflow=hidden;fontSize=13;fontColor=#666666;")
                     lw = int(it["w"] * 0.62)
                     c.append(f'<mxCell id="{it["id"]}-k{i}" value="{escape(teks)}" style="{sty}" vertex="1" parent="{it["id"]}">'
                              f'<mxGeometry y="{it["th"] + i * it["bh"]}" width="{lw}" height="{it["bh"]}" as="geometry"/></mxCell>')
@@ -201,7 +202,7 @@ class Page:
                 tx = {"t": (it["fb"], 0), "b": (it["fb"], 1), "l": (0, it["fb"]), "r": (1, it["fb"])}[it["ta"]]
                 st = (f"edgeStyle=none;html=1;rounded=0;endArrow={eb};startArrow={ea};endFill=1;startFill=1;"
                       f"exitX={sx[0]};exitY={sx[1]};entryX={tx[0]};entryY={tx[1]};exitPerimeter=0;entryPerimeter=0;"
-                      f"strokeColor={it['warna']};fontSize={it['ukuran']};labelBackgroundColor=#ffffff;" + ("dashed=1;" if it["putus"] else ""))
+                      f"strokeColor={it['warna']};fontSize={(it['ukuran']*FS)};labelBackgroundColor=#ffffff;" + ("dashed=1;" if it["putus"] else ""))
                 mid = it["pts"][1:-1]
                 pts = "".join(f'<mxPoint x="{p[0]:.0f}" y="{p[1]:.0f}"/>' for p in mid)
                 arr = f'<Array as="points">{pts}</Array>' if mid else ""
@@ -221,7 +222,7 @@ class Page:
              '<path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>',
              f'<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>']
         if self.judul:
-            o.append(f'<text x="20" y="26" font-size="16" font-weight="bold" fill="#222">{escape(self.judul)}</text>')
+            o.append(f'<text x="20" y="26" font-size="{16*FS:.0f}" font-weight="bold" fill="#222">{escape(self.judul)}</text>')
 
         def teks_blok(x, y, w, h, teks, ukuran, tebal, rata, valign="middle", warna="#222"):
             baris = bungkus(teks, w - 10, ukuran)
@@ -242,7 +243,7 @@ class Page:
                 f, s = WARNA[it["warna"]]
                 o.append(f'<rect x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["h"]}" fill="#fff" stroke="{s}"/>')
                 o.append(f'<rect x="{it["x"]}" y="{it["y"]}" width="{it["w"]}" height="{it["th"]}" fill="{f}" stroke="{s}"/>')
-                o.append(teks_blok(it["x"], it["y"], it["w"], it["th"], it["judul"], 13, True, "center"))
+                o.append(teks_blok(it["x"], it["y"], it["w"], it["th"], it["judul"], 13*FS, True, "center"))
         for it in self.items:
             t = it["t"]
             if t == "box":
@@ -264,9 +265,9 @@ class Page:
                              f'<line x1="{x}" y1="{y}" x2="{x + w}" y2="{y}" stroke="{s}"/><line x1="{x}" y1="{y + h}" x2="{x + w}" y2="{y + h}" stroke="{s}"/>')
                 tw = w * (0.72 if b in ("diamond", "ellipse") else 1)
                 tx = x + (w - tw) / 2
-                o.append(teks_blok(tx, y, tw, h, it["teks"], it["ukuran"], it["tebal"], it["rata"], it["valign"]))
+                o.append(teks_blok(tx, y, tw, h, it["teks"], (it["ukuran"]*FS), it["tebal"], it["rata"], it["valign"]))
             elif t == "label":
-                o.append(teks_blok(it["x"], it["y"], it["w"], it["h"], it["teks"], it["ukuran"], it["tebal"], it["rata"], warna=it["warna_teks"]))
+                o.append(teks_blok(it["x"], it["y"], it["w"], it["h"], it["teks"], (it["ukuran"]*FS), it["tebal"], it["rata"], warna=it["warna_teks"]))
             elif t == "aktor":
                 x, y = it["x"], it["y"]
                 cx = x + 20
@@ -275,13 +276,13 @@ class Page:
                          f'<line x1="{x}" y1="{y + 26}" x2="{x + 40}" y2="{y + 26}" stroke="#333"/>'
                          f'<line x1="{cx}" y1="{y + 42}" x2="{x + 4}" y2="{y + 62}" stroke="#333"/>'
                          f'<line x1="{cx}" y1="{y + 42}" x2="{x + 36}" y2="{y + 62}" stroke="#333"/>')
-                o.append(teks_blok(x - 30, y + 62, 100, 28, it["nama"], 12, False, "center", valign="top"))
+                o.append(teks_blok(x - 30, y + 62, 100, 28, it["nama"], 12*FS, False, "center", valign="top"))
             elif t == "tabel":
                 f, s = WARNA[it["warna"]]
                 x, y, w = it["x"], it["y"], it["w"]
                 o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{it["h"]}" fill="#fff" stroke="{s}"/>')
                 o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{it["th"]}" fill="{f}" stroke="{s}"/>')
-                o.append(teks_blok(x, y, w, it["th"], it["nama"], 12, True, "center"))
+                o.append(teks_blok(x, y, w, it["th"], it["nama"], 12*FS, True, "center"))
                 lw = w * 0.62
                 for i, (kn, kt, tanda) in enumerate(it["kolom"]):
                     yy = y + it["th"] + i * it["bh"]
@@ -289,8 +290,8 @@ class Page:
                         o.append(f'<rect x="{x}" y="{yy}" width="{w}" height="{it["bh"]}" fill="#f7f7f7"/>')
                     pk = "PK" in tanda
                     tt = (tanda + "  " if tanda else "") + kn
-                    o.append(f'<text x="{x + 5}" y="{yy + 13}" font-size="11" fill="#222"' + (' font-weight="bold"' if pk else '') + f'>{escape(tt)}</text>')
-                    o.append(f'<text x="{x + w - 5}" y="{yy + 13}" font-size="10" fill="#666" text-anchor="end">{escape(kt)}</text>')
+                    o.append(f'<text x="{x + 5}" y="{yy + 13}" font-size="{11*1.15:.0f}" fill="#222"' + (' font-weight="bold"' if pk else '') + f'>{escape(tt)}</text>')
+                    o.append(f'<text x="{x + w - 5}" y="{yy + 13}" font-size="{10*1.15:.0f}" fill="#666" text-anchor="end">{escape(kt)}</text>')
                 o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{it["h"]}" fill="none" stroke="{s}"/>')
         for it in self.items:
             if it["t"] != "edge":
@@ -317,12 +318,12 @@ class Page:
                         best, bl = i, l
                 mx = (pts[best][0] + pts[best + 1][0]) / 2 + it["off"][0]
                 my = (pts[best][1] + pts[best + 1][1]) / 2 + it["off"][1]
-                baris = bungkus(it["teks"], 150, it["ukuran"])
-                wl = max(len(b) for b in baris) * it["ukuran"] * LEBAR_HURUF + 8
-                hl = len(baris) * it["ukuran"] * 1.25 + 4
+                baris = bungkus(it["teks"], 150, (it["ukuran"]*FS))
+                wl = max(len(b) for b in baris) * (it["ukuran"]*FS) * LEBAR_HURUF + 8
+                hl = len(baris) * (it["ukuran"]*FS) * 1.25 + 4
                 o.append(f'<rect x="{mx - wl / 2:.1f}" y="{my - hl / 2:.1f}" width="{wl:.1f}" height="{hl:.1f}" fill="#fff" opacity="0.92"/>')
                 for i, b in enumerate(baris):
-                    o.append(f'<text x="{mx:.1f}" y="{my - hl / 2 + (i + 1) * it["ukuran"] * 1.25:.1f}" font-size="{it["ukuran"]}" '
+                    o.append(f'<text x="{mx:.1f}" y="{my - hl / 2 + (i + 1) * (it["ukuran"]*FS) * 1.25:.1f}" font-size="{(it["ukuran"]*FS)}" '
                              f'text-anchor="middle" fill="#222">{escape(b)}</text>')
         o.append("</svg>")
         return "\n".join(o)

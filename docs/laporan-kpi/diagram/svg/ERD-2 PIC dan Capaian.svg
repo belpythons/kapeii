@@ -1,216 +1,216 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="700" viewBox="0 0 1500 700" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect width="1500" height="700" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" font-weight="bold" fill="#222">ERD-2. Hak PIC per unit kerja, capaian triwulan, dan sumber data karyawan</text>
+<text x="20" y="26" font-size="21" font-weight="bold" fill="#222">ERD-2. Hak PIC per unit kerja, capaian triwulan, dan sumber data karyawan</text>
 <rect x="30" y="60" width="300" height="296" fill="#fff" stroke="#82b366"/>
 <rect x="30" y="60" width="300" height="26" fill="#d5e8d4" stroke="#82b366"/>
-<text x="180.0" y="77.5" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">KPI_ACL_USER_T</text>
-<text x="35" y="99" font-size="11" fill="#222" font-weight="bold">PK  USERNAME</text>
-<text x="325" y="99" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="180.0" y="78.8" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_ACL_USER_T</text>
+<text x="35" y="99" font-size="13" fill="#222" font-weight="bold">PK  USERNAME</text>
+<text x="325" y="99" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="104" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="117" font-size="11" fill="#222">DISPLAY_NAME</text>
-<text x="325" y="117" font-size="10" fill="#666" text-anchor="end">VARCHAR2(120)</text>
-<text x="35" y="135" font-size="11" fill="#222">AUTH_MODE</text>
-<text x="325" y="135" font-size="10" fill="#666" text-anchor="end">VARCHAR2(8)</text>
+<text x="35" y="117" font-size="13" fill="#222">DISPLAY_NAME</text>
+<text x="325" y="117" font-size="12" fill="#666" text-anchor="end">VARCHAR2(120)</text>
+<text x="35" y="135" font-size="13" fill="#222">AUTH_MODE</text>
+<text x="325" y="135" font-size="12" fill="#666" text-anchor="end">VARCHAR2(8)</text>
 <rect x="30" y="140" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="153" font-size="11" fill="#222">PASSWORD_HASH</text>
-<text x="325" y="153" font-size="10" fill="#666" text-anchor="end">VARCHAR2(200)</text>
-<text x="35" y="171" font-size="11" fill="#222">LEGACY_HASH</text>
-<text x="325" y="171" font-size="10" fill="#666" text-anchor="end">VARCHAR2(72)</text>
+<text x="35" y="153" font-size="13" fill="#222">PASSWORD_HASH</text>
+<text x="325" y="153" font-size="12" fill="#666" text-anchor="end">VARCHAR2(200)</text>
+<text x="35" y="171" font-size="13" fill="#222">LEGACY_HASH</text>
+<text x="325" y="171" font-size="12" fill="#666" text-anchor="end">VARCHAR2(72)</text>
 <rect x="30" y="176" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="189" font-size="11" fill="#222">LDAP_UID</text>
-<text x="325" y="189" font-size="10" fill="#666" text-anchor="end">VARCHAR2(64)</text>
-<text x="35" y="207" font-size="11" fill="#222">IS_ADMIN</text>
-<text x="325" y="207" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="35" y="189" font-size="13" fill="#222">LDAP_UID</text>
+<text x="325" y="189" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<text x="35" y="207" font-size="13" fill="#222">IS_ADMIN</text>
+<text x="325" y="207" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
 <rect x="30" y="212" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="225" font-size="11" fill="#222">ACTIVE</text>
-<text x="325" y="225" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="35" y="243" font-size="11" fill="#222">UPLOAD_FOLDER</text>
-<text x="325" y="243" font-size="10" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<text x="35" y="225" font-size="13" fill="#222">ACTIVE</text>
+<text x="325" y="225" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="35" y="243" font-size="13" fill="#222">UPLOAD_FOLDER</text>
+<text x="325" y="243" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
 <rect x="30" y="248" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="261" font-size="11" fill="#222">NOTES</text>
-<text x="325" y="261" font-size="10" fill="#666" text-anchor="end">VARCHAR2(300)</text>
-<text x="35" y="279" font-size="11" fill="#222">CREATED_BY</text>
-<text x="325" y="279" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35" y="261" font-size="13" fill="#222">NOTES</text>
+<text x="325" y="261" font-size="12" fill="#666" text-anchor="end">VARCHAR2(300)</text>
+<text x="35" y="279" font-size="13" fill="#222">CREATED_BY</text>
+<text x="325" y="279" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="284" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="297" font-size="11" fill="#222">CREATED_DATE</text>
-<text x="325" y="297" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="35" y="315" font-size="11" fill="#222">UPDATED_BY</text>
-<text x="325" y="315" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35" y="297" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="325" y="297" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="35" y="315" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="325" y="315" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="320" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="333" font-size="11" fill="#222">UPDATED_DATE</text>
-<text x="325" y="333" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="35" y="351" font-size="11" fill="#222">LOGIN_NAME</text>
-<text x="325" y="351" font-size="10" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<text x="35" y="333" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="325" y="333" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="35" y="351" font-size="13" fill="#222">LOGIN_NAME</text>
+<text x="325" y="351" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
 <rect x="30" y="60" width="300" height="296" fill="none" stroke="#82b366"/>
 <rect x="480" y="60" width="340" height="206" fill="#fff" stroke="#82b366"/>
 <rect x="480" y="60" width="340" height="26" fill="#d5e8d4" stroke="#82b366"/>
-<text x="650.0" y="77.5" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">KPI_ACL_TARGET_T</text>
-<text x="485" y="99" font-size="11" fill="#222" font-weight="bold">PK,FK  USERNAME</text>
-<text x="815" y="99" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="650.0" y="78.8" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_ACL_TARGET_T</text>
+<text x="485" y="99" font-size="13" fill="#222" font-weight="bold">PK,FK  USERNAME</text>
+<text x="815" y="99" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="480" y="104" width="340" height="18" fill="#f7f7f7"/>
-<text x="485" y="117" font-size="11" fill="#222" font-weight="bold">PK,FK  KPI_YEAR</text>
-<text x="815" y="117" font-size="10" fill="#666" text-anchor="end">NUMBER(4)</text>
-<text x="485" y="135" font-size="11" fill="#222" font-weight="bold">PK,FK  TARGET_NAME</text>
-<text x="815" y="135" font-size="10" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="485" y="117" font-size="13" fill="#222" font-weight="bold">PK,FK  KPI_YEAR</text>
+<text x="815" y="117" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="485" y="135" font-size="13" fill="#222" font-weight="bold">PK,FK  TARGET_NAME</text>
+<text x="815" y="135" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
 <rect x="480" y="140" width="340" height="18" fill="#f7f7f7"/>
-<text x="485" y="153" font-size="11" fill="#222">CAN_UPLOAD</text>
-<text x="815" y="153" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="485" y="171" font-size="11" fill="#222">CAN_DELETE</text>
-<text x="815" y="171" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="485" y="153" font-size="13" fill="#222">CAN_UPLOAD</text>
+<text x="815" y="153" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="485" y="171" font-size="13" fill="#222">CAN_DELETE</text>
+<text x="815" y="171" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
 <rect x="480" y="176" width="340" height="18" fill="#f7f7f7"/>
-<text x="485" y="189" font-size="11" fill="#222">ACTIVE</text>
-<text x="815" y="189" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="485" y="207" font-size="11" fill="#222">CREATED_BY</text>
-<text x="815" y="207" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="485" y="189" font-size="13" fill="#222">ACTIVE</text>
+<text x="815" y="189" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="485" y="207" font-size="13" fill="#222">CREATED_BY</text>
+<text x="815" y="207" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="480" y="212" width="340" height="18" fill="#f7f7f7"/>
-<text x="485" y="225" font-size="11" fill="#222">CREATED_DATE</text>
-<text x="815" y="225" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="485" y="243" font-size="11" fill="#222">UPDATED_BY</text>
-<text x="815" y="243" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="485" y="225" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="815" y="225" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="485" y="243" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="815" y="243" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="480" y="248" width="340" height="18" fill="#f7f7f7"/>
-<text x="485" y="261" font-size="11" fill="#222">UPDATED_DATE</text>
-<text x="815" y="261" font-size="10" fill="#666" text-anchor="end">DATE</text>
+<text x="485" y="261" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="815" y="261" font-size="12" fill="#666" text-anchor="end">DATE</text>
 <rect x="480" y="60" width="340" height="206" fill="none" stroke="#82b366"/>
 <rect x="480" y="360" width="320" height="152" fill="#fff" stroke="#6c8ebf"/>
 <rect x="480" y="360" width="320" height="26" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="640.0" y="377.5" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">KPI_TARGET_T</text>
-<text x="485" y="399" font-size="11" fill="#222" font-weight="bold">PK  KPI_YEAR</text>
-<text x="795" y="399" font-size="10" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="640.0" y="378.9" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_TARGET_T</text>
+<text x="485" y="399" font-size="13" fill="#222" font-weight="bold">PK  KPI_YEAR</text>
+<text x="795" y="399" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
 <rect x="480" y="404" width="320" height="18" fill="#f7f7f7"/>
-<text x="485" y="417" font-size="11" fill="#222" font-weight="bold">PK  TARGET_NAME</text>
-<text x="795" y="417" font-size="10" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<text x="485" y="435" font-size="11" fill="#222">ROW_LEVEL</text>
-<text x="795" y="435" font-size="10" fill="#666" text-anchor="end">VARCHAR2(10)</text>
+<text x="485" y="417" font-size="13" fill="#222" font-weight="bold">PK  TARGET_NAME</text>
+<text x="795" y="417" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="485" y="435" font-size="13" fill="#222">ROW_LEVEL</text>
+<text x="795" y="435" font-size="12" fill="#666" text-anchor="end">VARCHAR2(10)</text>
 <rect x="480" y="440" width="320" height="18" fill="#f7f7f7"/>
-<text x="485" y="453" font-size="11" fill="#222">PARENT_TARGET</text>
-<text x="795" y="453" font-size="10" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<text x="485" y="471" font-size="11" fill="#222">DIVISION</text>
-<text x="795" y="471" font-size="10" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="485" y="453" font-size="13" fill="#222">PARENT_TARGET</text>
+<text x="795" y="453" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="485" y="471" font-size="13" fill="#222">DIVISION</text>
+<text x="795" y="471" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
 <rect x="480" y="476" width="320" height="18" fill="#f7f7f7"/>
-<text x="485" y="489" font-size="11" fill="#222">DISPLAY_ORDER</text>
-<text x="795" y="489" font-size="10" fill="#666" text-anchor="end">NUMBER(4)</text>
-<text x="485" y="507" font-size="11" fill="#222">ACTIVE</text>
-<text x="795" y="507" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="485" y="489" font-size="13" fill="#222">DISPLAY_ORDER</text>
+<text x="795" y="489" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="485" y="507" font-size="13" fill="#222">ACTIVE</text>
+<text x="795" y="507" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
 <rect x="480" y="360" width="320" height="152" fill="none" stroke="#6c8ebf"/>
 <rect x="1000" y="60" width="330" height="278" fill="#fff" stroke="#d6b656"/>
 <rect x="1000" y="60" width="330" height="26" fill="#fff2cc" stroke="#d6b656"/>
-<text x="1165.0" y="77.5" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">KPI_CAPAIAN_T</text>
-<text x="1005" y="99" font-size="11" fill="#222" font-weight="bold">PK,FK  KPI_YEAR</text>
-<text x="1325" y="99" font-size="10" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="1165.0" y="78.8" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_CAPAIAN_T</text>
+<text x="1005" y="99" font-size="13" fill="#222" font-weight="bold">PK,FK  KPI_YEAR</text>
+<text x="1325" y="99" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
 <rect x="1000" y="104" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="117" font-size="11" fill="#222" font-weight="bold">PK,FK  TARGET_NAME</text>
-<text x="1325" y="117" font-size="10" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<text x="1005" y="135" font-size="11" fill="#222">CAPAIAN_TW1</text>
-<text x="1325" y="135" font-size="10" fill="#666" text-anchor="end">NUMBER(5,2)</text>
+<text x="1005" y="117" font-size="13" fill="#222" font-weight="bold">PK,FK  TARGET_NAME</text>
+<text x="1325" y="117" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="1005" y="135" font-size="13" fill="#222">CAPAIAN_TW1</text>
+<text x="1325" y="135" font-size="12" fill="#666" text-anchor="end">NUMBER(5,2)</text>
 <rect x="1000" y="140" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="153" font-size="11" fill="#222">CAPAIAN_TW2</text>
-<text x="1325" y="153" font-size="10" fill="#666" text-anchor="end">NUMBER(5,2)</text>
-<text x="1005" y="171" font-size="11" fill="#222">CAPAIAN_TW3</text>
-<text x="1325" y="171" font-size="10" fill="#666" text-anchor="end">NUMBER(5,2)</text>
+<text x="1005" y="153" font-size="13" fill="#222">CAPAIAN_TW2</text>
+<text x="1325" y="153" font-size="12" fill="#666" text-anchor="end">NUMBER(5,2)</text>
+<text x="1005" y="171" font-size="13" fill="#222">CAPAIAN_TW3</text>
+<text x="1325" y="171" font-size="12" fill="#666" text-anchor="end">NUMBER(5,2)</text>
 <rect x="1000" y="176" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="189" font-size="11" fill="#222">CAPAIAN_TW4</text>
-<text x="1325" y="189" font-size="10" fill="#666" text-anchor="end">NUMBER(5,2)</text>
-<text x="1005" y="207" font-size="11" fill="#222">DIALOG_TW1_DATE</text>
-<text x="1325" y="207" font-size="10" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="189" font-size="13" fill="#222">CAPAIAN_TW4</text>
+<text x="1325" y="189" font-size="12" fill="#666" text-anchor="end">NUMBER(5,2)</text>
+<text x="1005" y="207" font-size="13" fill="#222">DIALOG_TW1_DATE</text>
+<text x="1325" y="207" font-size="12" fill="#666" text-anchor="end">DATE</text>
 <rect x="1000" y="212" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="225" font-size="11" fill="#222">DIALOG_TW2_DATE</text>
-<text x="1325" y="225" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="1005" y="243" font-size="11" fill="#222">DIALOG_TW3_DATE</text>
-<text x="1325" y="243" font-size="10" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="225" font-size="13" fill="#222">DIALOG_TW2_DATE</text>
+<text x="1325" y="225" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="243" font-size="13" fill="#222">DIALOG_TW3_DATE</text>
+<text x="1325" y="243" font-size="12" fill="#666" text-anchor="end">DATE</text>
 <rect x="1000" y="248" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="261" font-size="11" fill="#222">DIALOG_TW4_DATE</text>
-<text x="1325" y="261" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="1005" y="279" font-size="11" fill="#222">CREATED_BY</text>
-<text x="1325" y="279" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="1005" y="261" font-size="13" fill="#222">DIALOG_TW4_DATE</text>
+<text x="1325" y="261" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="279" font-size="13" fill="#222">CREATED_BY</text>
+<text x="1325" y="279" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="1000" y="284" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="297" font-size="11" fill="#222">CREATED_DATE</text>
-<text x="1325" y="297" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="1005" y="315" font-size="11" fill="#222">UPDATED_BY</text>
-<text x="1325" y="315" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="1005" y="297" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="1325" y="297" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="315" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="1325" y="315" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="1000" y="320" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="333" font-size="11" fill="#222">UPDATED_DATE</text>
-<text x="1325" y="333" font-size="10" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="333" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="1325" y="333" font-size="12" fill="#666" text-anchor="end">DATE</text>
 <rect x="1000" y="60" width="330" height="278" fill="none" stroke="#d6b656"/>
 <rect x="1000" y="400" width="330" height="170" fill="#fff" stroke="#666666"/>
 <rect x="1000" y="400" width="330" height="26" fill="#f5f5f5" stroke="#666666"/>
-<text x="1165.0" y="417.5" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">KPI_POSITION_ACL_T</text>
-<text x="1005" y="439" font-size="11" fill="#222" font-weight="bold">PK  POSITION_ID</text>
-<text x="1325" y="439" font-size="10" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<text x="1165.0" y="418.9" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_POSITION_ACL_T</text>
+<text x="1005" y="439" font-size="13" fill="#222" font-weight="bold">PK  POSITION_ID</text>
+<text x="1325" y="439" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
 <rect x="1000" y="444" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="457" font-size="11" fill="#222" font-weight="bold">PK,FK  KPI_YEAR</text>
-<text x="1325" y="457" font-size="10" fill="#666" text-anchor="end">NUMBER(4)</text>
-<text x="1005" y="475" font-size="11" fill="#222" font-weight="bold">PK,FK  TARGET_NAME</text>
-<text x="1325" y="475" font-size="10" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="1005" y="457" font-size="13" fill="#222" font-weight="bold">PK,FK  KPI_YEAR</text>
+<text x="1325" y="457" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="1005" y="475" font-size="13" fill="#222" font-weight="bold">PK,FK  TARGET_NAME</text>
+<text x="1325" y="475" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
 <rect x="1000" y="480" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="493" font-size="11" fill="#222">ACTIVE</text>
-<text x="1325" y="493" font-size="10" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="1005" y="511" font-size="11" fill="#222">CREATED_BY</text>
-<text x="1325" y="511" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="1005" y="493" font-size="13" fill="#222">ACTIVE</text>
+<text x="1325" y="493" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="1005" y="511" font-size="13" fill="#222">CREATED_BY</text>
+<text x="1325" y="511" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="1000" y="516" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="529" font-size="11" fill="#222">CREATED_DATE</text>
-<text x="1325" y="529" font-size="10" fill="#666" text-anchor="end">DATE</text>
-<text x="1005" y="547" font-size="11" fill="#222">UPDATED_BY</text>
-<text x="1325" y="547" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="1005" y="529" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="1325" y="529" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="547" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="1325" y="547" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="1000" y="552" width="330" height="18" fill="#f7f7f7"/>
-<text x="1005" y="565" font-size="11" fill="#222">UPDATED_DATE</text>
-<text x="1325" y="565" font-size="10" fill="#666" text-anchor="end">DATE</text>
+<text x="1005" y="565" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="1325" y="565" font-size="12" fill="#666" text-anchor="end">DATE</text>
 <rect x="1000" y="400" width="330" height="170" fill="none" stroke="#666666"/>
 <rect x="30" y="440" width="300" height="224" fill="#fff" stroke="#666666"/>
 <rect x="30" y="440" width="300" height="26" fill="#f5f5f5" stroke="#666666"/>
-<text x="180.0" y="457.5" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">KPI_HR_EMPLOYEE_T</text>
-<text x="35" y="479" font-size="11" fill="#222" font-weight="bold">PK  EMPL_ID</text>
-<text x="325" y="479" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="180.0" y="458.9" font-size="15.600000000000001" text-anchor="middle" fill="#222" font-weight="bold">KPI_HR_EMPLOYEE_T</text>
+<text x="35" y="479" font-size="13" fill="#222" font-weight="bold">PK  EMPL_ID</text>
+<text x="325" y="479" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="484" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="497" font-size="11" fill="#222">EMPL_NAME</text>
-<text x="325" y="497" font-size="10" fill="#666" text-anchor="end">VARCHAR2(200)</text>
-<text x="35" y="515" font-size="11" fill="#222">DEPT_ID</text>
-<text x="325" y="515" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35" y="497" font-size="13" fill="#222">EMPL_NAME</text>
+<text x="325" y="497" font-size="12" fill="#666" text-anchor="end">VARCHAR2(200)</text>
+<text x="35" y="515" font-size="13" fill="#222">DEPT_ID</text>
+<text x="325" y="515" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="520" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="533" font-size="11" fill="#222">DEPT_DESC</text>
-<text x="325" y="533" font-size="10" fill="#666" text-anchor="end">VARCHAR2(200)</text>
-<text x="35" y="551" font-size="11" fill="#222">SECTION_ID</text>
-<text x="325" y="551" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35" y="533" font-size="13" fill="#222">DEPT_DESC</text>
+<text x="325" y="533" font-size="12" fill="#666" text-anchor="end">VARCHAR2(200)</text>
+<text x="35" y="551" font-size="13" fill="#222">SECTION_ID</text>
+<text x="325" y="551" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="556" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="569" font-size="11" fill="#222">SECTION_DESC</text>
-<text x="325" y="569" font-size="10" fill="#666" text-anchor="end">VARCHAR2(200)</text>
-<text x="35" y="587" font-size="11" fill="#222">POS_ID</text>
-<text x="325" y="587" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35" y="569" font-size="13" fill="#222">SECTION_DESC</text>
+<text x="325" y="569" font-size="12" fill="#666" text-anchor="end">VARCHAR2(200)</text>
+<text x="35" y="587" font-size="13" fill="#222">POS_ID</text>
+<text x="325" y="587" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="592" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="605" font-size="11" fill="#222">POS_DESC</text>
-<text x="325" y="605" font-size="10" fill="#666" text-anchor="end">VARCHAR2(200)</text>
-<text x="35" y="623" font-size="11" fill="#222">POS_REPORT_TO</text>
-<text x="325" y="623" font-size="10" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35" y="605" font-size="13" fill="#222">POS_DESC</text>
+<text x="325" y="605" font-size="12" fill="#666" text-anchor="end">VARCHAR2(200)</text>
+<text x="35" y="623" font-size="13" fill="#222">POS_REPORT_TO</text>
+<text x="325" y="623" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
 <rect x="30" y="628" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="641" font-size="11" fill="#222">EMAIL</text>
-<text x="325" y="641" font-size="10" fill="#666" text-anchor="end">VARCHAR2(200)</text>
-<text x="35" y="659" font-size="11" fill="#222">SYNCED_DATE</text>
-<text x="325" y="659" font-size="10" fill="#666" text-anchor="end">DATE</text>
+<text x="35" y="641" font-size="13" fill="#222">EMAIL</text>
+<text x="325" y="641" font-size="12" fill="#666" text-anchor="end">VARCHAR2(200)</text>
+<text x="35" y="659" font-size="13" fill="#222">SYNCED_DATE</text>
+<text x="325" y="659" font-size="12" fill="#666" text-anchor="end">DATE</text>
 <rect x="30" y="440" width="300" height="224" fill="none" stroke="#666666"/>
-<text x="36.0" y="385.4" font-size="11" text-anchor="start" fill="#333333">Hak PIC = baris ACTIVE='Y' dengan</text><text x="36.0" y="399.1" font-size="11" text-anchor="start" fill="#333333">CAN_UPLOAD/CAN_DELETE. Cabut PIC = ACTIVE diubah</text><text x="36.0" y="412.9" font-size="11" text-anchor="start" fill="#333333">'N', baris tidak dihapus.</text>
-<text x="36.0" y="673.8" font-size="10" text-anchor="start" fill="#333333"></text>
-<text x="486.0" y="560.4" font-size="11" text-anchor="start" fill="#333333">Ringkas: hanya kolom utama KPI_TARGET_T yang</text><text x="486.0" y="574.1" font-size="11" text-anchor="start" fill="#333333">ditampilkan (daftar lengkap pada ERD-1). ROW_LEVEL:</text><text x="486.0" y="587.9" font-size="11" text-anchor="start" fill="#333333">MAIN, SUB, SECTION.</text>
-<text x="1006.0" y="368.8" font-size="10" text-anchor="start" fill="#333333"></text>
-<text x="1006.0" y="627.2" font-size="11" text-anchor="start" fill="#333333">KPI_POSITION_ACL_T: hak baca berbasis jabatan, fitur</text><text x="1006.0" y="641.0" font-size="11" text-anchor="start" fill="#333333">nonaktif (0 baris pada data lokal).</text>
+<text x="36.0" y="373.6" font-size="14.3" text-anchor="start" fill="#333333">Hak PIC = baris ACTIVE='Y' dengan</text><text x="36.0" y="391.4" font-size="14.3" text-anchor="start" fill="#333333">CAN_UPLOAD/CAN_DELETE. Cabut PIC =</text><text x="36.0" y="409.3" font-size="14.3" text-anchor="start" fill="#333333">ACTIVE diubah 'N', baris tidak</text><text x="36.0" y="427.2" font-size="14.3" text-anchor="start" fill="#333333">dihapus.</text>
+<text x="36.0" y="674.9" font-size="13.0" text-anchor="start" fill="#333333"></text>
+<text x="486.0" y="557.5" font-size="14.3" text-anchor="start" fill="#333333">Ringkas: hanya kolom utama KPI_TARGET_T</text><text x="486.0" y="575.4" font-size="14.3" text-anchor="start" fill="#333333">yang ditampilkan (daftar lengkap pada</text><text x="486.0" y="593.2" font-size="14.3" text-anchor="start" fill="#333333">ERD-1). ROW_LEVEL: MAIN, SUB, SECTION.</text>
+<text x="1006.0" y="369.9" font-size="13.0" text-anchor="start" fill="#333333"></text>
+<text x="1006.0" y="617.5" font-size="14.3" text-anchor="start" fill="#333333">KPI_POSITION_ACL_T: hak baca berbasis</text><text x="1006.0" y="635.4" font-size="14.3" text-anchor="start" fill="#333333">jabatan, fitur nonaktif (0 baris pada data</text><text x="1006.0" y="653.2" font-size="14.3" text-anchor="start" fill="#333333">lokal).</text>
 <path d="M480.0,142.4 L405.0,142.4 L405.0,148.8 L330.0,148.8" fill="none" stroke="#333333" stroke-width="1.3"/>
 <line x1="468.0" y1="142.4" x2="480.0" y2="135.4" stroke="#333" stroke-width="1.3"/><line x1="468.0" y1="142.4" x2="480.0" y2="149.4" stroke="#333" stroke-width="1.3"/><line x1="468.0" y1="142.4" x2="480.0" y2="142.4" stroke="#333" stroke-width="1.3"/>
 <line x1="338.0" y1="154.8" x2="338.0" y2="142.8" stroke="#333" stroke-width="1.3"/><line x1="342.0" y1="154.8" x2="342.0" y2="142.8" stroke="#333" stroke-width="1.3"/>
-<rect x="385.0" y="126.7" width="114.9" height="31.5" fill="#fff" opacity="0.92"/>
-<text x="442.5" y="140.4" font-size="11" text-anchor="middle" fill="#222">FK USER, ON DELETE</text>
-<text x="442.5" y="154.2" font-size="11" text-anchor="middle" fill="#222">CASCADE</text>
+<rect x="369.0" y="122.5" width="147.0" height="39.8" fill="#fff" opacity="0.92"/>
+<text x="442.5" y="140.4" font-size="14.3" text-anchor="middle" fill="#222">FK USER, ON DELETE</text>
+<text x="442.5" y="158.3" font-size="14.3" text-anchor="middle" fill="#222">CASCADE</text>
 <path d="M650.0,266.0 L650.0,313.0 L640.0,313.0 L640.0,360.0" fill="none" stroke="#333333" stroke-width="1.3"/>
 <line x1="650.0" y1="278.0" x2="643.0" y2="266.0" stroke="#333" stroke-width="1.3"/><line x1="650.0" y1="278.0" x2="657.0" y2="266.0" stroke="#333" stroke-width="1.3"/><line x1="650.0" y1="278.0" x2="650.0" y2="266.0" stroke="#333" stroke-width="1.3"/>
 <line x1="646.0" y1="352.0" x2="634.0" y2="352.0" stroke="#333" stroke-width="1.3"/><line x1="646.0" y1="348.0" x2="634.0" y2="348.0" stroke="#333" stroke-width="1.3"/>
-<rect x="619.3" y="280.6" width="61.5" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="650.0" y="294.4" font-size="11" text-anchor="middle" fill="#222">FK TARGET</text>
+<rect x="611.3" y="278.6" width="77.5" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="650.0" y="296.4" font-size="14.3" text-anchor="middle" fill="#222">FK TARGET</text>
 <path d="M1000.0,282.4 L900.0,282.4 L900.0,398.0 L800.0,398.0" fill="none" stroke="#333333" stroke-width="1.3"/>
 <line x1="992.0" y1="276.4" x2="992.0" y2="288.4" stroke="#333" stroke-width="1.3"/><line x1="988.0" y1="276.4" x2="988.0" y2="288.4" stroke="#333" stroke-width="1.3"/>
 <line x1="808.0" y1="404.0" x2="808.0" y2="392.0" stroke="#333" stroke-width="1.3"/><line x1="812.0" y1="404.0" x2="812.0" y2="392.0" stroke="#333" stroke-width="1.3"/>
-<rect x="869.3" y="331.3" width="61.5" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="900.0" y="345.1" font-size="11" text-anchor="middle" fill="#222">FK TARGET</text>
+<rect x="861.3" y="329.3" width="77.5" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="900.0" y="347.1" font-size="14.3" text-anchor="middle" fill="#222">FK TARGET</text>
 <path d="M1000.0,468.0 L900.0,468.0 L900.0,474.0 L800.0,474.0" fill="none" stroke="#333333" stroke-width="1.3"/>
 <line x1="988.0" y1="468.0" x2="1000.0" y2="461.0" stroke="#333" stroke-width="1.3"/><line x1="988.0" y1="468.0" x2="1000.0" y2="475.0" stroke="#333" stroke-width="1.3"/><line x1="988.0" y1="468.0" x2="1000.0" y2="468.0" stroke="#333" stroke-width="1.3"/>
 <line x1="808.0" y1="480.0" x2="808.0" y2="468.0" stroke="#333" stroke-width="1.3"/><line x1="812.0" y1="480.0" x2="812.0" y2="468.0" stroke="#333" stroke-width="1.3"/>
-<rect x="919.3" y="459.1" width="61.5" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="950.0" y="472.9" font-size="11" text-anchor="middle" fill="#222">FK TARGET</text>
+<rect x="911.3" y="457.1" width="77.5" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="950.0" y="474.9" font-size="14.3" text-anchor="middle" fill="#222">FK TARGET</text>
 </svg>

@@ -1,54 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="860" viewBox="0 0 1500 860" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect width="1500" height="860" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" font-weight="bold" fill="#222">Arsitektur KPI Portal: sebelum (menurut dokumen dan keterangan pengguna) dan sesudah</text>
+<text x="20" y="26" font-size="21" font-weight="bold" fill="#222">Arsitektur KPI Portal: sebelum (menurut dokumen dan keterangan pengguna) dan sesudah</text>
 <rect x="20" y="50" width="420" height="760" fill="#fff" stroke="#b85450"/>
 <rect x="20" y="50" width="420" height="30" fill="#f8cecc" stroke="#b85450"/>
-<text x="230.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Sebelum</text>
+<text x="230.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Sebelum</text>
 <rect x="480" y="50" width="1000" height="760" fill="#fff" stroke="#82b366"/>
 <rect x="480" y="50" width="1000" height="30" fill="#d5e8d4" stroke="#82b366"/>
-<text x="980.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Sesudah: KPI Portal mandiri</text>
+<text x="980.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Sesudah: KPI Portal mandiri</text>
 <rect x="60" y="110" width="340" height="70" rx="13" fill="#ffffff" stroke="#333333"/>
-<text x="230.0" y="142.0" font-size="12" text-anchor="middle" fill="#222">Pengguna di jaringan WiFi kantor</text><text x="230.0" y="157.0" font-size="12" text-anchor="middle" fill="#222">(unggah dan lihat dokumen)</text>
+<text x="230.0" y="141.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Pengguna di jaringan WiFi kantor</text><text x="230.0" y="160.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(unggah dan lihat dokumen)</text>
 <rect x="60" y="230" width="340" height="90" fill="#f8cecc" stroke="#b85450" stroke-dasharray="6 4"/>
-<text x="230.0" y="257.0" font-size="12" text-anchor="middle" fill="#222">Portal KPI 8117 (WAR)</text><text x="230.0" y="272.0" font-size="12" text-anchor="middle" fill="#222">identitas: nomor badge dari field form</text><text x="230.0" y="287.0" font-size="12" text-anchor="middle" fill="#222">(keterangan pengguna: terikat portal, tanpa batas</text><text x="230.0" y="302.0" font-size="12" text-anchor="middle" fill="#222">unggah)</text>
+<text x="230.0" y="251.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">Portal KPI 8117 (WAR)</text><text x="230.0" y="271.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">identitas: nomor badge dari field form</text><text x="230.0" y="290.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(keterangan pengguna: terikat portal,</text><text x="230.0" y="310.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">tanpa batas unggah)</text>
 <rect x="60" y="380" width="340" height="90" fill="#ffffff" stroke="none"/><line x1="60" y1="380" x2="400" y2="380" stroke="#333333"/><line x1="60" y1="470" x2="400" y2="470" stroke="#333333"/>
-<text x="230.0" y="414.5" font-size="12" text-anchor="middle" fill="#222">Oracle 11g XE 10.10.1.187</text><text x="230.0" y="429.5" font-size="12" text-anchor="middle" fill="#222">schema bersama BADAK_UTIL</text><text x="230.0" y="444.5" font-size="12" text-anchor="middle" fill="#222">(MG_*, SPARK_*, SHEQ_*, KPI_*)</text>
+<text x="230.0" y="411.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">Oracle 11g XE 10.10.1.187</text><text x="230.0" y="430.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">schema bersama BADAK_UTIL</text><text x="230.0" y="450.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">(MG_*, SPARK_*, SHEQ_*, KPI_*)</text>
 <rect x="520" y="110" width="200" height="60" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="620.0" y="137.0" font-size="12" text-anchor="middle" fill="#222">Publik</text><text x="620.0" y="152.0" font-size="12" text-anchor="middle" fill="#222">(dashboard, katalog)</text>
+<text x="620.0" y="136.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Publik</text><text x="620.0" y="155.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(dashboard, katalog)</text>
 <rect x="740" y="110" width="200" height="60" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="840.0" y="137.0" font-size="12" text-anchor="middle" fill="#222">Karyawan / PIC</text><text x="840.0" y="152.0" font-size="12" text-anchor="middle" fill="#222">(login LDAP)</text>
+<text x="840.0" y="136.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Karyawan / PIC</text><text x="840.0" y="155.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(login LDAP)</text>
 <rect x="960" y="110" width="200" height="60" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="1060.0" y="144.5" font-size="12" text-anchor="middle" fill="#222">Administrator</text>
+<text x="1060.0" y="145.8" font-size="15.600000000000001" text-anchor="middle" fill="#222">Administrator</text>
 <rect x="520" y="230" width="640" height="300" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="840.0" y="384.5" font-size="12" text-anchor="middle" fill="#222"></text>
-<text x="536.0" y="250.5" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">Aplikasi Spring Boot (parent skeleton, Java 25, Boot 3.5.16, Tomcat tertanam)</text>
+<text x="840.0" y="385.9" font-size="15.600000000000001" text-anchor="middle" fill="#222"></text>
+<text x="536.0" y="242.1" font-size="15.600000000000001" text-anchor="start" fill="#333333" font-weight="bold">Aplikasi Spring Boot (parent skeleton, Java 25, Boot 3.5.16, Tomcat</text><text x="536.0" y="261.6" font-size="15.600000000000001" text-anchor="start" fill="#333333" font-weight="bold">tertanam)</text>
 <rect x="540" y="270" width="190" height="70" fill="#ffffff" stroke="#333333"/>
-<text x="635.0" y="294.5" font-size="12" text-anchor="middle" fill="#222">Controller (9)</text><text x="635.0" y="309.5" font-size="12" text-anchor="middle" fill="#222">Thymeleaf, PDF.js,</text><text x="635.0" y="324.5" font-size="12" text-anchor="middle" fill="#222">kpi-viewer.js</text>
+<text x="635.0" y="291.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">Controller (9)</text><text x="635.0" y="310.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Thymeleaf, PDF.js,</text><text x="635.0" y="330.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">kpi-viewer.js</text>
 <rect x="755" y="270" width="190" height="70" fill="#ffffff" stroke="#333333"/>
-<text x="850.0" y="294.5" font-size="12" text-anchor="middle" fill="#222">Service (13)</text><text x="850.0" y="309.5" font-size="12" text-anchor="middle" fill="#222">akses, dokumen, PIC,</text><text x="850.0" y="324.5" font-size="12" text-anchor="middle" fill="#222">capaian, audit</text>
+<text x="850.0" y="291.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">Service (13)</text><text x="850.0" y="310.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">akses, dokumen, PIC,</text><text x="850.0" y="330.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">capaian, audit</text>
 <rect x="970" y="270" width="170" height="70" fill="#ffffff" stroke="#333333"/>
-<text x="1055.0" y="294.5" font-size="12" text-anchor="middle" fill="#222">DAO (JdbcTemplate)</text><text x="1055.0" y="309.5" font-size="12" text-anchor="middle" fill="#222">KpiDao,</text><text x="1055.0" y="324.5" font-size="12" text-anchor="middle" fill="#222">KpiPicRequestDao</text>
+<text x="1055.0" y="291.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">DAO (JdbcTemplate)</text><text x="1055.0" y="310.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">KpiDao,</text><text x="1055.0" y="330.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">KpiPicRequestDao</text>
 <rect x="540" y="370" width="600" height="60" fill="#fff2cc" stroke="#d6b656"/>
-<text x="840.0" y="397.0" font-size="12" text-anchor="middle" fill="#222">Pustaka platform 2.0.0 (com.badaklng:platform): autentikasi, menu, role, halaman,</text><text x="840.0" y="412.0" font-size="12" text-anchor="middle" fill="#222">parameter, antrean surel, log galat</text>
+<text x="840.0" y="396.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Pustaka platform 2.0.0 (com.badaklng:platform): autentikasi, menu,</text><text x="840.0" y="415.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">role, halaman, parameter, antrean surel, log galat</text>
 <rect x="540" y="450" width="270" height="60" fill="#ffffff" stroke="#333333"/>
-<text x="675.0" y="484.5" font-size="12" text-anchor="middle" fill="#222">Quartz: KpiYearRolloverJob (harian)</text>
+<text x="675.0" y="476.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Quartz: KpiYearRolloverJob</text><text x="675.0" y="495.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">(harian)</text>
 <rect x="830" y="450" width="310" height="60" fill="#ffffff" stroke="#333333"/>
-<text x="985.0" y="477.0" font-size="12" text-anchor="middle" fill="#222">Spring Security: chain publik (GET) + chain</text><text x="985.0" y="492.0" font-size="12" text-anchor="middle" fill="#222">login</text>
+<text x="985.0" y="476.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Spring Security: chain publik (GET)</text><text x="985.0" y="495.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">+ chain login</text>
 <rect x="520" y="600" width="380" height="100" fill="#ffffff" stroke="none"/><line x1="520" y1="600" x2="900" y2="600" stroke="#333333"/><line x1="520" y1="700" x2="900" y2="700" stroke="#333333"/>
-<text x="710.0" y="639.5" font-size="12" text-anchor="middle" fill="#222">Oracle 19c EE 10.10.214.48</text><text x="710.0" y="654.5" font-size="12" text-anchor="middle" fill="#222">schema khusus KPI@ELLDEV</text><text x="710.0" y="669.5" font-size="12" text-anchor="middle" fill="#222">KPI_* dan APP_*</text>
+<text x="710.0" y="636.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">Oracle 19c EE 10.10.214.48</text><text x="710.0" y="655.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">schema khusus KPI@ELLDEV</text><text x="710.0" y="675.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_* dan APP_*</text>
 <ellipse cx="1080.0" cy="650.0" rx="80.0" ry="50.0" fill="#e1d5e7" stroke="#9673a6"/>
-<text x="1080.0" y="647.0" font-size="12" text-anchor="middle" fill="#222">LDAP</text><text x="1080.0" y="662.0" font-size="12" text-anchor="middle" fill="#222">rldapbtg.badaklng.com</text>
-<text x="66.0" y="596.6" font-size="11" text-anchor="start" fill="#333333">Catatan: gambar sisi 'Sebelum' hanya memuat yang</text><text x="66.0" y="610.4" font-size="11" text-anchor="start" fill="#333333">tertulis di dokumen penulis (sql/DATABASE.md, Javadoc</text><text x="66.0" y="624.1" font-size="11" text-anchor="start" fill="#333333">KpiAccessService) dan keterangan pengguna. Bentuk</text><text x="66.0" y="637.9" font-size="11" text-anchor="start" fill="#333333">teknologi portal lama tidak diverifikasi (lihat</text><text x="66.0" y="651.6" font-size="11" text-anchor="start" fill="#333333">Batasan).</text>
+<text x="1080.0" y="646.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">LDAP</text><text x="1080.0" y="665.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">rldapbtg.badaklng.com</text>
+<text x="66.0" y="580.7" font-size="14.3" text-anchor="start" fill="#333333">Catatan: gambar sisi 'Sebelum' hanya</text><text x="66.0" y="598.5" font-size="14.3" text-anchor="start" fill="#333333">memuat yang tertulis di dokumen penulis</text><text x="66.0" y="616.4" font-size="14.3" text-anchor="start" fill="#333333">(sql/DATABASE.md, Javadoc</text><text x="66.0" y="634.3" font-size="14.3" text-anchor="start" fill="#333333">KpiAccessService) dan keterangan pengguna.</text><text x="66.0" y="652.2" font-size="14.3" text-anchor="start" fill="#333333">Bentuk teknologi portal lama tidak</text><text x="66.0" y="670.0" font-size="14.3" text-anchor="start" fill="#333333">diverifikasi (lihat Batasan).</text>
 <path d="M730.0,305.0 L755.0,305.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M945.0,305.0 L970.0,305.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M620.0,170.0 L620.0,200.0 L648.0,200.0 L648.0,230.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M840.0,170.0 L840.0,200.0 L872.0,200.0 L872.0,230.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M1060.0,170.0 L1060.0,200.0 L1096.0,200.0 L1096.0,230.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M680.0,530.0 L680.0,565.0 L710.0,565.0 L710.0,600.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<rect x="667.1" y="538.6" width="25.8" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="680.0" y="552.4" font-size="11" text-anchor="middle" fill="#222">SQL</text>
+<rect x="664.4" y="536.6" width="31.2" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="680.0" y="554.4" font-size="14.3" text-anchor="middle" fill="#222">SQL</text>
 <path d="M1064.0,530.0 L1064.0,565.0 L1080.0,565.0 L1080.0,600.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<rect x="1048.1" y="538.6" width="31.8" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="1064.0" y="552.4" font-size="11" text-anchor="middle" fill="#222">bind</text>
+<rect x="1044.6" y="536.6" width="38.9" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="1064.0" y="554.4" font-size="14.3" text-anchor="middle" fill="#222">bind</text>
 </svg>

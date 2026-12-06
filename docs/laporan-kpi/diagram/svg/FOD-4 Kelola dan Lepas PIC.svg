@@ -1,51 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect width="1500" height="1000" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" font-weight="bold" fill="#222">Flow of document: penambahan dan pelepasan PIC oleh administrator</text>
+<text x="20" y="26" font-size="21" font-weight="bold" fill="#222">Flow of document: penambahan dan pelepasan PIC oleh administrator</text>
 <rect x="20" y="50" width="360" height="920" fill="#fff" stroke="#82b366"/>
 <rect x="20" y="50" width="360" height="30" fill="#d5e8d4" stroke="#82b366"/>
-<text x="200.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
+<text x="200.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Administrator</text>
 <rect x="390" y="50" width="700" height="920" fill="#fff" stroke="#6c8ebf"/>
 <rect x="390" y="50" width="700" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="740.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
+<text x="740.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
 <rect x="1100" y="50" width="380" height="920" fill="#fff" stroke="#666666"/>
 <rect x="1100" y="50" width="380" height="30" fill="#f5f5f5" stroke="#666666"/>
-<text x="1290.0" y="69.9" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
+<text x="1290.0" y="71.3" font-size="16.900000000000002" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
 <ellipse cx="190.0" cy="112.0" rx="80.0" ry="22.0" fill="#ffffff" stroke="#333333"/>
-<text x="190.0" y="116.5" font-size="12" text-anchor="middle" fill="#222">Mulai</text>
+<text x="190.0" y="117.8" font-size="15.600000000000001" text-anchor="middle" fill="#222">Mulai</text>
 <rect x="70" y="160" width="280" height="60" rx="11" fill="#ffffff" stroke="#333333"/>
-<text x="210.0" y="194.5" font-size="12" text-anchor="middle" fill="#222">Buka /admin/pic: daftar PIC aktif</text>
+<text x="210.0" y="186.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Buka /admin/pic: daftar PIC</text><text x="210.0" y="205.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">aktif</text>
 <rect x="430" y="160" width="320" height="60" rx="11" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="590.0" y="194.5" font-size="12" text-anchor="middle" fill="#222">roster: PIC aktif per username, tahun terbaru</text>
+<text x="590.0" y="186.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">roster: PIC aktif per username,</text><text x="590.0" y="205.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">tahun terbaru</text>
 <polygon points="210.0,260 350,305.0 210.0,350 70,305.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="210.0" y="309.5" font-size="12" text-anchor="middle" fill="#222">Aksi?</text>
+<text x="210.0" y="310.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">Aksi?</text>
 <rect x="70" y="400" width="280" height="64" rx="12" fill="#ffffff" stroke="#333333"/>
-<text x="210.0" y="429.0" font-size="12" text-anchor="middle" fill="#222">Cari karyawan; pilih unit kerja; klik</text><text x="210.0" y="444.0" font-size="12" text-anchor="middle" fill="#222">Assign</text>
+<text x="210.0" y="428.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Cari karyawan; pilih unit kerja;</text><text x="210.0" y="447.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">klik Assign</text>
 <rect x="430" y="400" width="320" height="80" rx="14" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="590.0" y="437.0" font-size="12" text-anchor="middle" fill="#222">search: HR (APP_PERSON) + akun terdaftar; hasil</text><text x="590.0" y="452.0" font-size="12" text-anchor="middle" fill="#222">dibatasi di SQL</text>
+<text x="590.0" y="436.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">search: HR (APP_PERSON) + akun</text><text x="590.0" y="455.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">terdaftar; hasil dibatasi di SQL</text>
 <rect x="430" y="520" width="320" height="80" rx="14" fill="#d5e8d4" stroke="#82b366"/>
-<text x="590.0" y="557.0" font-size="12" text-anchor="middle" fill="#222">assign: validasi unit terhadap taksonomi tahun</text><text x="590.0" y="572.0" font-size="12" text-anchor="middle" fill="#222">terbaru; tulis hak ke semua tahun</text>
+<text x="590.0" y="546.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">assign: validasi unit terhadap</text><text x="590.0" y="565.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">taksonomi tahun terbaru; tulis hak</text><text x="590.0" y="585.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">ke semua tahun</text>
 <rect x="1100" y="500" width="340" height="70" fill="#ffffff" stroke="none"/><line x1="1100" y1="500" x2="1440" y2="500" stroke="#333333"/><line x1="1100" y1="570" x2="1440" y2="570" stroke="#333333"/>
-<text x="1270.0" y="532.0" font-size="12" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (UPDATE, lalu INSERT bila belum</text><text x="1270.0" y="547.0" font-size="12" text-anchor="middle" fill="#222">ada)</text>
+<text x="1270.0" y="531.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T (UPDATE, lalu INSERT</text><text x="1270.0" y="550.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">bila belum ada)</text>
 <rect x="70" y="680" width="280" height="64" rx="12" fill="#ffffff" stroke="#333333"/>
-<text x="210.0" y="716.5" font-size="12" text-anchor="middle" fill="#222">Centang pasangan PIC dan unit; klik Cabut</text>
+<text x="210.0" y="708.1" font-size="15.600000000000001" text-anchor="middle" fill="#222">Centang pasangan PIC dan unit;</text><text x="210.0" y="727.6" font-size="15.600000000000001" text-anchor="middle" fill="#222">klik Cabut</text>
 <rect x="430" y="680" width="320" height="90" rx="16" fill="#f8cecc" stroke="#b85450"/>
-<text x="590.0" y="722.0" font-size="12" text-anchor="middle" fill="#222">revoke / revoke-bulk: satu transaksi; ACTIVE</text><text x="590.0" y="737.0" font-size="12" text-anchor="middle" fill="#222">diubah N pada semua tahun (bukan DELETE)</text>
+<text x="590.0" y="711.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">revoke / revoke-bulk: satu</text><text x="590.0" y="730.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">transaksi; ACTIVE diubah N pada</text><text x="590.0" y="750.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">semua tahun (bukan DELETE)</text>
 <rect x="1100" y="690" width="340" height="70" fill="#ffffff" stroke="none"/><line x1="1100" y1="690" x2="1440" y2="690" stroke="#333333"/><line x1="1100" y1="760" x2="1440" y2="760" stroke="#333333"/>
-<text x="1270.0" y="729.5" font-size="12" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T: ACTIVE = N</text>
+<text x="1270.0" y="730.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_ACL_TARGET_T: ACTIVE = N</text>
 <rect x="70" y="840" width="280" height="70" rx="13" fill="#f8cecc" stroke="#b85450"/>
-<text x="210.0" y="872.0" font-size="12" text-anchor="middle" fill="#222">PIC tidak lagi dapat unggah, hapus, atau</text><text x="210.0" y="887.0" font-size="12" text-anchor="middle" fill="#222">isi capaian pada unit tersebut</text>
+<text x="210.0" y="861.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">PIC tidak lagi dapat unggah,</text><text x="210.0" y="880.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">hapus, atau isi capaian pada</text><text x="210.0" y="900.4" font-size="15.600000000000001" text-anchor="middle" fill="#222">unit tersebut</text>
 <rect x="1100" y="410" width="340" height="56" fill="#ffffff" stroke="none"/><line x1="1100" y1="410" x2="1440" y2="410" stroke="#333333"/><line x1="1100" y1="466" x2="1440" y2="466" stroke="#333333"/>
-<text x="1270.0" y="442.5" font-size="12" text-anchor="middle" fill="#222">KPI_HR_EMPLOYEE_T / APP_PERSON</text>
+<text x="1270.0" y="443.9" font-size="15.600000000000001" text-anchor="middle" fill="#222">KPI_HR_EMPLOYEE_T / APP_PERSON</text>
 <path d="M190.0,134.0 L190.0,147.0 L210.0,147.0 L210.0,160.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M350.0,190.0 L430.0,190.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M210.0,220.0 L210.0,260.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M210.0,350.0 L210.0,400.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="188.2" y="366.1" width="43.6" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="210.0" y="379.9" font-size="11" text-anchor="middle" fill="#222">tambah</text>
+<rect x="182.8" y="364.1" width="54.3" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="210.0" y="381.9" font-size="14.3" text-anchor="middle" fill="#222">tambah</text>
 <path d="M70.0,305.0 L40.0,305.0 L40.0,712.0 L70.0,712.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="21.1" y="499.6" width="37.7" height="17.8" fill="#fff" opacity="0.92"/>
-<text x="40.0" y="513.4" font-size="11" text-anchor="middle" fill="#222">cabut</text>
+<rect x="16.7" y="497.6" width="46.6" height="21.9" fill="#fff" opacity="0.92"/>
+<text x="40.0" y="515.4" font-size="14.3" text-anchor="middle" fill="#222">cabut</text>
 <path d="M350.0,432.0 L390.0,432.0 L390.0,440.0 L430.0,440.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M750.0,440.0 L925.0,440.0 L925.0,438.0 L1100.0,438.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <path d="M590.0,480.0 L590.0,520.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
