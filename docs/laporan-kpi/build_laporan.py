@@ -420,7 +420,7 @@ def sisip_gambar(p, spek, tmp):
     nama, _, opsi = spek.partition("#")
     berkas = nama.split("+")
     lebar = float(opsi) if opsi and opsi != "putar" else (14.0 if len(berkas) == 1 else 13.6 / len(berkas))
-    batas_tinggi = 20.0 if len(berkas) == 1 else 14.0
+    batas_tinggi = 21.0 if len(berkas) == 1 else 14.0
     for i, n in enumerate(berkas):
         f = cari_gambar(n)
         if f is None:

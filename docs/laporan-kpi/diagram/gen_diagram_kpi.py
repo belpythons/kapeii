@@ -99,24 +99,24 @@ def erd3():
 
 
 def erd4():
-    p = Page("ERD-4 Audit dan Platform", "ERD-4. Audit KPI dan tabel platform (relasi logis, tanpa FK fisik)", 1700, 860)
+    p = Page("ERD-4 Audit dan Platform", "ERD-4. Audit KPI dan tabel platform (relasi logis, tanpa FK fisik)", 1400, 860)
     au = tb(p, 30, 60, "KPI_AUDIT_LOG_T", 330, "kuning")
-    sh = tb(p, 30, 500, "KPI_SCHEMA_HISTORY", 330, "abu")
-    us = tb(p, 440, 60, "APP_USER", 280, "ungu")
-    ur = tb(p, 800, 60, "APP_USER_ROLE", 240, "ungu")
-    ro = tb(p, 1110, 60, "APP_ROLE", 260, "ungu")
-    rp = tb(p, 1110, 330, "APP_ROLE_PAGE", 260, "ungu")
-    pg = tb(p, 1440, 330, "APP_PAGE", 240, "ungu")
-    rm = tb(p, 800, 330, "APP_ROLE_MENU", 240, "ungu")
-    mn = tb(p, 800, 520, "APP_MENU", 270, "ungu")
+    sh = tb(p, 30, 470, "KPI_SCHEMA_HISTORY", 330, "abu")
+    us = tb(p, 400, 60, "APP_USER", 280, "ungu")
+    ur = tb(p, 790, 60, "APP_USER_ROLE", 240, "ungu")
+    ro = tb(p, 1090, 60, "APP_ROLE", 260, "ungu")
+    rm = tb(p, 790, 340, "APP_ROLE_MENU", 240, "ungu")
+    rp = tb(p, 1090, 340, "APP_ROLE_PAGE", 260, "ungu")
+    mn = tb(p, 790, 560, "APP_MENU", 270, "ungu")
+    pg = tb(p, 1090, 560, "APP_PAGE", 240, "ungu")
     p.edge(ur, us, "USER_ID", sa="l", ta="r", fa=0.4, fb=0.3, putus=True, er=("N", "1"))
     p.edge(ur, ro, "ROLE_ID", sa="r", ta="l", fa=0.4, fb=0.3, putus=True, er=("N", "1"))
-    p.edge(rp, ro, "ROLE_ID", sa="t", ta="b", fa=0.5, fb=0.5, putus=True, er=("N", "1"))
-    p.edge(rp, pg, "PAGE_ID", sa="r", ta="l", putus=True, er=("N", "1"))
-    p.edge(rm, ro, "ROLE_ID", sa="t", ta="r", via=[(920, 300), (1080, 300), (1080, 230)], putus=True, er=("N", "1"))
+    p.edge(rp, ro, "ROLE_ID", sa="t", ta="b", fa=0.8, fb=0.8, putus=True, er=("N", "1"))
+    p.edge(rp, pg, "PAGE_ID", sa="b", ta="t", putus=True, er=("N", "1"))
+    p.edge(rm, ro, "ROLE_ID", sa="t", ta="b", fa=0.5, fb=0.3, via=[(910, 300), (1168, 300)], putus=True, er=("N", "1"))
     p.edge(rm, mn, "MENU_ID", sa="b", ta="t", fa=0.5, fb=0.5, putus=True, er=("N", "1"))
     p.label(30, 392, 330, 60, "KPI_AUDIT_LOG_T mencatat unggah, hapus, dan perubahan capaian, termasuk yang ditolak (RESULT: OK, DENIED, ERROR). Tanpa FK.", 11, rata="left")
-    p.label(440, 340, 330, 130, "Dump ELLDEV (sql/11, sql/13) tidak memuat satu pun FK pada tabel APP_*. "
+    p.label(400, 340, 290, 190, "Dump ELLDEV (sql/11, sql/13) tidak memuat satu pun FK pada tabel APP_*. "
             "Garis putus-putus adalah relasi logis berdasarkan nama kolom, bukan constraint basis data.", 11, rata="left")
     return p
 
@@ -540,10 +540,10 @@ def status():
 # ============================ BPMN & DFD-2 ===================================
 
 def bpmn():
-    p = Page("BPMN Proses KPI", "BPMN: proses pengelolaan dokumen dan capaian KPI pada KPI Portal", 1700, 860)
-    p.lajur(20, 50, 1660, 240, "Karyawan / PIC", "kuning")
-    p.lajur(20, 300, 1660, 240, "KPI Portal (sistem)", "biru")
-    p.lajur(20, 550, 1660, 280, "Administrator", "hijau")
+    p = Page("BPMN Proses KPI", "BPMN: proses pengelolaan dokumen dan capaian KPI pada KPI Portal", 1330, 860)
+    p.lajur(20, 50, 1290, 240, "Karyawan / PIC", "kuning")
+    p.lajur(20, 300, 1290, 240, "KPI Portal (sistem)", "biru")
+    p.lajur(20, 550, 1290, 280, "Administrator", "hijau")
     s = p.box(50, 150, 50, 50, "", "lingkar", "putih")
     t1 = p.box(140, 140, 170, 70, "Login (LDAP)", "round", "putih")
     g1 = p.box(360, 130, 150, 90, "Sudah menjadi PIC?", "diamond", "kuning")
@@ -551,16 +551,16 @@ def bpmn():
     t3 = p.box(570, 200, 190, 60, "Unggah dokumen KPI", "round", "putih")
     t4 = p.box(820, 200, 190, 60, "Isi capaian TW1-TW4", "round", "putih")
     t5 = p.box(1060, 200, 190, 60, "Hapus / ganti dokumen", "round", "putih")
-    e1 = p.box(1330, 205, 50, 50, "", "lingkar", "putih", tebal=True)
+    e1 = p.box(1250, 205, 50, 50, "", "lingkar", "putih", tebal=True)
     st = p.box(570, 360, 190, 80, "Simpan ajuan (PENDING)", "round", "biru")
     sa = p.box(820, 360, 190, 80, "Periksa hak dan catat audit", "round", "biru")
     sb = p.box(1060, 360, 190, 80, "Simpan dokumen, arsipkan versi lama", "round", "biru")
-    sr = p.box(1330, 360, 280, 80, "Rollover tahun harian (Quartz): salin target dan PIC aktif", "round", "putih")
+    sr = p.box(80, 360, 300, 80, "Rollover tahun harian (Quartz): salin target dan PIC aktif", "round", "putih")
     a1 = p.box(570, 620, 190, 70, "Tinjau ajuan PENDING", "round", "putih")
     g2 = p.box(820, 610, 150, 90, "Setujui?", "diamond", "kuning")
     a2 = p.box(1030, 595, 190, 60, "Setujui: tulis hak PIC", "round", "hijau")
     a3 = p.box(1030, 690, 190, 60, "Tolak dengan alasan", "round", "merah")
-    a4 = p.box(1330, 630, 190, 70, "Cabut PIC (ACTIVE = N)", "round", "putih")
+    a4 = p.box(80, 630, 190, 70, "Cabut PIC (ACTIVE = N)", "round", "putih")
     p.edge(s, t1, "", sa="r", ta="l")
     p.edge(t1, g1, "", sa="r", ta="l")
     p.edge(g1, t2, "tidak", sa="t", ta="l", via=[(435, 120)])
@@ -575,7 +575,7 @@ def bpmn():
     p.edge(a1, g2, "", sa="r", ta="l")
     p.edge(g2, a2, "ya", sa="r", ta="l", fa=0.3, fb=0.5)
     p.edge(g2, a3, "tidak", sa="r", ta="l", fa=0.8, fb=0.5)
-    p.label(1030, 770, 420, 40, "Pencabutan oleh administrator berlaku pada semua tahun; baris tidak dihapus.", 11, rata="left")
+    p.label(1030, 770, 260, 60, "Pencabutan oleh administrator berlaku pada semua tahun; baris tidak dihapus.", 11, rata="left")
     return p
 
 
@@ -643,6 +643,8 @@ BADAN = {"ERD-1 Target dan Dokumen", "ERD-2 PIC dan Capaian", "ERD-3 Pengajuan P
 
 def main():
     hal = semua()
+    for p in hal:
+        p.kompak()
     indeks = Page("00 Indeks", "Indeks halaman KPI-LENGKAP.drawio", 900, 80 + 24 * len(hal))
     for i, p in enumerate(hal):
         indeks.label(30, 50 + i * 24, 800, 22, f"{i + 1:02d}  {p.nama}   -   {p.judul}", 12)

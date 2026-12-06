@@ -133,6 +133,66 @@ class Page:
         self.items.append(dict(t="edge", id=self._id(), a=a, b=b, sa=sa, ta=ta, fa=fa, fb=fb, pts=pts, teks=teks,
                                putus=putus, panah=panah, er=er, warna=warna, ukuran=ukuran, off=offset_label))
 
+    # ---- pemadatan ruang kosong ------------------------------------------
+    def kompak(self, gap=30):
+        """Kecilkan pita kosong (tanpa bentuk/teks) pada sumbu x dan y menjadi `gap`; ukuran huruf tetap."""
+        rect = []
+        for it in self.items:
+            if it["t"] in ("box", "label", "tabel"):
+                rect.append((it["x"], it["y"], it["x"] + it["w"], it["y"] + it["h"]))
+            elif it["t"] == "aktor":
+                rect.append((it["x"] - 30, it["y"], it["x"] + 70, it["y"] + 95))
+            elif it["t"] == "lajur":
+                rect.append((it["x"], it["y"], it["x"] + it["w"], it["y"] + it["th"], "lajur"))
+            elif it["t"] == "edge" and it["teks"]:
+                pts = it["pts"]
+                best, bl = 0, 0
+                for i in range(len(pts) - 1):
+                    l = abs(pts[i + 1][0] - pts[i][0]) + abs(pts[i + 1][1] - pts[i][1])
+                    if l > bl:
+                        best, bl = i, l
+                mx = (pts[best][0] + pts[best + 1][0]) / 2 + it["off"][0]
+                my = (pts[best][1] + pts[best + 1][1]) / 2 + it["off"][1]
+                baris = bungkus(it["teks"], 150, it["ukuran"] * FS)
+                wl = max(len(b) for b in baris) * it["ukuran"] * FS * LEBAR_HURUF + 8
+                hl = len(baris) * it["ukuran"] * FS * 1.25 + 4
+                rect.append((mx - wl / 2, my - hl / 2, mx + wl / 2, my + hl / 2))
+
+        def peta(ax):
+            iv = sorted((r[ax], r[ax + 2]) for r in rect if not (ax == 0 and len(r) == 5))
+            gaps, cur = [], None
+            for a, b in iv:
+                if cur is None:
+                    cur = [a, b]
+                elif a > cur[1]:
+                    gaps.append((cur[1], a)); cur = [a, b]
+                else:
+                    cur[1] = max(cur[1], b)
+            gaps = [(a, b) for a, b in gaps if b - a > gap]
+            def f(v):
+                s = 0.0
+                for a, b in gaps:
+                    if v >= b:
+                        s += (b - a) - gap
+                    elif v > a:
+                        s += (v - a) * (1 - gap / (b - a))
+                return v - s
+            return f
+        fx, fy = peta(0), peta(1)
+        for it in self.items:
+            if it["t"] == "edge":
+                it["pts"] = [(fx(px), fy(py)) for px, py in it["pts"]]
+                continue
+            x0, y0 = it["x"], it["y"]
+            if "w" in it:
+                it["w"] = fx(x0 + it["w"]) - fx(x0)
+            if "h" in it:
+                it["h"] = fy(y0 + it["h"]) - fy(y0)
+            it["x"], it["y"] = fx(x0), fy(y0)
+        for k, (x, y, w, h, b) in list(self.geo.items()):
+            self.geo[k] = (fx(x), fy(y), fx(x + w) - fx(x), fy(y + h) - fy(y), b)
+        self.w, self.h = int(fx(self.w)) + 1, int(fy(self.h)) + 1
+
     # ---- keluaran ---------------------------------------------------------
     def ke_drawio(self, idx):
         c = [f'<mxCell id="0"/>', f'<mxCell id="1" parent="0"/>']

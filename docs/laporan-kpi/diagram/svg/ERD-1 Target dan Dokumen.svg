@@ -1,190 +1,190 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1421" height="901" viewBox="0 0 1421 901" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect width="1420" height="900" fill="#ffffff"/>
+<rect width="1421" height="901" fill="#ffffff"/>
 <text x="20" y="26" font-size="22" font-weight="bold" fill="#222">ERD-1. Target unit kerja, dokumen KPI, dan riwayat dokumen</text>
-<rect x="30" y="60" width="300" height="188" fill="#fff" stroke="#666666"/>
-<rect x="30" y="60" width="300" height="26" fill="#f5f5f5" stroke="#666666"/>
+<rect x="30.0" y="60.0" width="300.0" height="188.0" fill="#fff" stroke="#666666"/>
+<rect x="30.0" y="60.0" width="300.0" height="26" fill="#f5f5f5" stroke="#666666"/>
 <text x="180.0" y="79.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_YEAR_T</text>
-<text x="35" y="99" font-size="13" fill="#222" font-weight="bold">PK  KPI_YEAR</text>
-<text x="325" y="99" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
-<rect x="30" y="104" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="117" font-size="13" fill="#222">YEAR_LABEL</text>
-<text x="325" y="117" font-size="12" fill="#666" text-anchor="end">VARCHAR2(60)</text>
-<text x="35" y="135" font-size="13" fill="#222">IS_ACTIVE</text>
-<text x="325" y="135" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<rect x="30" y="140" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="153" font-size="13" fill="#222">IS_CURRENT</text>
-<text x="325" y="153" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="35" y="171" font-size="13" fill="#222">SOURCE</text>
-<text x="325" y="171" font-size="12" fill="#666" text-anchor="end">VARCHAR2(16)</text>
-<rect x="30" y="176" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="189" font-size="13" fill="#222">CREATED_BY</text>
-<text x="325" y="189" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<text x="35" y="207" font-size="13" fill="#222">CREATED_DATE</text>
-<text x="325" y="207" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="30" y="212" width="300" height="18" fill="#f7f7f7"/>
-<text x="35" y="225" font-size="13" fill="#222">UPDATED_BY</text>
-<text x="325" y="225" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<text x="35" y="243" font-size="13" fill="#222">UPDATED_DATE</text>
-<text x="325" y="243" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="30" y="60" width="300" height="188" fill="none" stroke="#666666"/>
-<rect x="30" y="330" width="320" height="224" fill="#fff" stroke="#6c8ebf"/>
-<rect x="30" y="330" width="320" height="26" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="35.0" y="99.0" font-size="13" fill="#222" font-weight="bold">PK  KPI_YEAR</text>
+<text x="325.0" y="99.0" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<rect x="30.0" y="104.0" width="300.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="117.0" font-size="13" fill="#222">YEAR_LABEL</text>
+<text x="325.0" y="117.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(60)</text>
+<text x="35.0" y="135.0" font-size="13" fill="#222">IS_ACTIVE</text>
+<text x="325.0" y="135.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<rect x="30.0" y="140.0" width="300.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="153.0" font-size="13" fill="#222">IS_CURRENT</text>
+<text x="325.0" y="153.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="35.0" y="171.0" font-size="13" fill="#222">SOURCE</text>
+<text x="325.0" y="171.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(16)</text>
+<rect x="30.0" y="176.0" width="300.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="189.0" font-size="13" fill="#222">CREATED_BY</text>
+<text x="325.0" y="189.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35.0" y="207.0" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="325.0" y="207.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="30.0" y="212.0" width="300.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="225.0" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="325.0" y="225.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35.0" y="243.0" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="325.0" y="243.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="30.0" y="60.0" width="300.0" height="188.0" fill="none" stroke="#666666"/>
+<rect x="30.0" y="330.0" width="320.0" height="224.0" fill="#fff" stroke="#6c8ebf"/>
+<rect x="30.0" y="330.0" width="320.0" height="26" fill="#dae8fc" stroke="#6c8ebf"/>
 <text x="190.0" y="349.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_TARGET_T</text>
-<text x="35" y="369" font-size="13" fill="#222" font-weight="bold">PK  KPI_YEAR</text>
-<text x="345" y="369" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
-<rect x="30" y="374" width="320" height="18" fill="#f7f7f7"/>
-<text x="35" y="387" font-size="13" fill="#222" font-weight="bold">PK  TARGET_NAME</text>
-<text x="345" y="387" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<text x="35" y="405" font-size="13" fill="#222">ROW_LEVEL</text>
-<text x="345" y="405" font-size="12" fill="#666" text-anchor="end">VARCHAR2(10)</text>
-<rect x="30" y="410" width="320" height="18" fill="#f7f7f7"/>
-<text x="35" y="423" font-size="13" fill="#222">PARENT_TARGET</text>
-<text x="345" y="423" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<text x="35" y="441" font-size="13" fill="#222">DIVISION</text>
-<text x="345" y="441" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<rect x="30" y="446" width="320" height="18" fill="#f7f7f7"/>
-<text x="35" y="459" font-size="13" fill="#222">DISPLAY_ORDER</text>
-<text x="345" y="459" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
-<text x="35" y="477" font-size="13" fill="#222">ACTIVE</text>
-<text x="345" y="477" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<rect x="30" y="482" width="320" height="18" fill="#f7f7f7"/>
-<text x="35" y="495" font-size="13" fill="#222">CREATED_BY</text>
-<text x="345" y="495" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<text x="35" y="513" font-size="13" fill="#222">CREATED_DATE</text>
-<text x="345" y="513" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="30" y="518" width="320" height="18" fill="#f7f7f7"/>
-<text x="35" y="531" font-size="13" fill="#222">UPDATED_BY</text>
-<text x="345" y="531" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<text x="35" y="549" font-size="13" fill="#222">UPDATED_DATE</text>
-<text x="345" y="549" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="30" y="330" width="320" height="224" fill="none" stroke="#6c8ebf"/>
-<rect x="500" y="60" width="340" height="332" fill="#fff" stroke="#82b366"/>
-<rect x="500" y="60" width="340" height="26" fill="#d5e8d4" stroke="#82b366"/>
+<text x="35.0" y="369.0" font-size="13" fill="#222" font-weight="bold">PK  KPI_YEAR</text>
+<text x="345.0" y="369.0" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<rect x="30.0" y="374.0" width="320.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="387.0" font-size="13" fill="#222" font-weight="bold">PK  TARGET_NAME</text>
+<text x="345.0" y="387.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="35.0" y="405.0" font-size="13" fill="#222">ROW_LEVEL</text>
+<text x="345.0" y="405.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(10)</text>
+<rect x="30.0" y="410.0" width="320.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="423.0" font-size="13" fill="#222">PARENT_TARGET</text>
+<text x="345.0" y="423.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="35.0" y="441.0" font-size="13" fill="#222">DIVISION</text>
+<text x="345.0" y="441.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<rect x="30.0" y="446.0" width="320.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="459.0" font-size="13" fill="#222">DISPLAY_ORDER</text>
+<text x="345.0" y="459.0" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="35.0" y="477.0" font-size="13" fill="#222">ACTIVE</text>
+<text x="345.0" y="477.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<rect x="30.0" y="482.0" width="320.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="495.0" font-size="13" fill="#222">CREATED_BY</text>
+<text x="345.0" y="495.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35.0" y="513.0" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="345.0" y="513.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="30.0" y="518.0" width="320.0" height="18" fill="#f7f7f7"/>
+<text x="35.0" y="531.0" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="345.0" y="531.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="35.0" y="549.0" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="345.0" y="549.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="30.0" y="330.0" width="320.0" height="224.0" fill="none" stroke="#6c8ebf"/>
+<rect x="500.0" y="60.0" width="340.0" height="332.0" fill="#fff" stroke="#82b366"/>
+<rect x="500.0" y="60.0" width="340.0" height="26" fill="#d5e8d4" stroke="#82b366"/>
 <text x="670.0" y="79.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_DOC_T</text>
-<text x="505" y="99" font-size="13" fill="#222" font-weight="bold">PK  DOC_ID</text>
-<text x="835" y="99" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
-<rect x="500" y="104" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="117" font-size="13" fill="#222">FK  KPI_YEAR</text>
-<text x="835" y="117" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
-<text x="505" y="135" font-size="13" fill="#222">FK  TARGET_NAME</text>
-<text x="835" y="135" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<rect x="500" y="140" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="153" font-size="13" fill="#222">PERIOD_INDEX</text>
-<text x="835" y="153" font-size="12" fill="#666" text-anchor="end">NUMBER(2,0)</text>
-<text x="505" y="171" font-size="13" fill="#222">PERIOD_LABEL</text>
-<text x="835" y="171" font-size="12" fill="#666" text-anchor="end">VARCHAR2(60)</text>
-<rect x="500" y="176" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="189" font-size="13" fill="#222">DOC_NAME</text>
-<text x="835" y="189" font-size="12" fill="#666" text-anchor="end">VARCHAR2(255)</text>
-<text x="505" y="207" font-size="13" fill="#222">CONTENT_TYPE</text>
-<text x="835" y="207" font-size="12" fill="#666" text-anchor="end">VARCHAR2(128)</text>
-<rect x="500" y="212" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="225" font-size="13" fill="#222">DOC_SIZE</text>
-<text x="835" y="225" font-size="12" fill="#666" text-anchor="end">NUMBER</text>
-<text x="505" y="243" font-size="13" fill="#222">DOC_SHA256</text>
-<text x="835" y="243" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
-<rect x="500" y="248" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="261" font-size="13" fill="#222">FK  APP_FILE_ID</text>
-<text x="835" y="261" font-size="12" fill="#666" text-anchor="end">VARCHAR2(36)</text>
-<text x="505" y="279" font-size="13" fill="#222">DOC_FILE</text>
-<text x="835" y="279" font-size="12" fill="#666" text-anchor="end">BLOB</text>
-<rect x="500" y="284" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="297" font-size="13" fill="#222">SOURCE_PATH</text>
-<text x="835" y="297" font-size="12" fill="#666" text-anchor="end">VARCHAR2(500)</text>
-<text x="505" y="315" font-size="13" fill="#222">STATUS</text>
-<text x="835" y="315" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<rect x="500" y="320" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="333" font-size="13" fill="#222">CREATED_BY</text>
-<text x="835" y="333" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<text x="505" y="351" font-size="13" fill="#222">CREATED_DATE</text>
-<text x="835" y="351" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="500" y="356" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="369" font-size="13" fill="#222">UPDATED_BY</text>
-<text x="835" y="369" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<text x="505" y="387" font-size="13" fill="#222">UPDATED_DATE</text>
-<text x="835" y="387" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="500" y="60" width="340" height="332" fill="none" stroke="#82b366"/>
-<rect x="1010" y="60" width="330" height="224" fill="#fff" stroke="#666666"/>
-<rect x="1010" y="60" width="330" height="26" fill="#f5f5f5" stroke="#666666"/>
+<text x="505.0" y="99.0" font-size="13" fill="#222" font-weight="bold">PK  DOC_ID</text>
+<text x="835.0" y="99.0" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
+<rect x="500.0" y="104.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="117.0" font-size="13" fill="#222">FK  KPI_YEAR</text>
+<text x="835.0" y="117.0" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="505.0" y="135.0" font-size="13" fill="#222">FK  TARGET_NAME</text>
+<text x="835.0" y="135.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<rect x="500.0" y="140.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="153.0" font-size="13" fill="#222">PERIOD_INDEX</text>
+<text x="835.0" y="153.0" font-size="12" fill="#666" text-anchor="end">NUMBER(2,0)</text>
+<text x="505.0" y="171.0" font-size="13" fill="#222">PERIOD_LABEL</text>
+<text x="835.0" y="171.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(60)</text>
+<rect x="500.0" y="176.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="189.0" font-size="13" fill="#222">DOC_NAME</text>
+<text x="835.0" y="189.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(255)</text>
+<text x="505.0" y="207.0" font-size="13" fill="#222">CONTENT_TYPE</text>
+<text x="835.0" y="207.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(128)</text>
+<rect x="500.0" y="212.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="225.0" font-size="13" fill="#222">DOC_SIZE</text>
+<text x="835.0" y="225.0" font-size="12" fill="#666" text-anchor="end">NUMBER</text>
+<text x="505.0" y="243.0" font-size="13" fill="#222">DOC_SHA256</text>
+<text x="835.0" y="243.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<rect x="500.0" y="248.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="261.0" font-size="13" fill="#222">FK  APP_FILE_ID</text>
+<text x="835.0" y="261.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(36)</text>
+<text x="505.0" y="279.0" font-size="13" fill="#222">DOC_FILE</text>
+<text x="835.0" y="279.0" font-size="12" fill="#666" text-anchor="end">BLOB</text>
+<rect x="500.0" y="284.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="297.0" font-size="13" fill="#222">SOURCE_PATH</text>
+<text x="835.0" y="297.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(500)</text>
+<text x="505.0" y="315.0" font-size="13" fill="#222">STATUS</text>
+<text x="835.0" y="315.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<rect x="500.0" y="320.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="333.0" font-size="13" fill="#222">CREATED_BY</text>
+<text x="835.0" y="333.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="505.0" y="351.0" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="835.0" y="351.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="500.0" y="356.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="369.0" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="835.0" y="369.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<text x="505.0" y="387.0" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="835.0" y="387.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="500.0" y="60.0" width="340.0" height="332.0" fill="none" stroke="#82b366"/>
+<rect x="1010.0" y="60.0" width="330.0" height="224.0" fill="#fff" stroke="#666666"/>
+<rect x="1010.0" y="60.0" width="330.0" height="26" fill="#f5f5f5" stroke="#666666"/>
 <text x="1175.0" y="79.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">APP_FILE</text>
-<text x="1015" y="99" font-size="13" fill="#222" font-weight="bold">PK  FILE_ID</text>
-<text x="1335" y="99" font-size="12" fill="#666" text-anchor="end">VARCHAR2(36)</text>
-<rect x="1010" y="104" width="330" height="18" fill="#f7f7f7"/>
-<text x="1015" y="117" font-size="13" fill="#222">REF_ID</text>
-<text x="1335" y="117" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<text x="1015" y="135" font-size="13" fill="#222">FILE_NAME</text>
-<text x="1335" y="135" font-size="12" fill="#666" text-anchor="end">VARCHAR2(255)</text>
-<rect x="1010" y="140" width="330" height="18" fill="#f7f7f7"/>
-<text x="1015" y="153" font-size="13" fill="#222">FILE_TYPE</text>
-<text x="1335" y="153" font-size="12" fill="#666" text-anchor="end">VARCHAR2(128)</text>
-<text x="1015" y="171" font-size="13" fill="#222">FILE_DATA</text>
-<text x="1335" y="171" font-size="12" fill="#666" text-anchor="end">BLOB</text>
-<rect x="1010" y="176" width="330" height="18" fill="#f7f7f7"/>
-<text x="1015" y="189" font-size="13" fill="#222">FILE_SIZE</text>
-<text x="1335" y="189" font-size="12" fill="#666" text-anchor="end">NUMBER</text>
-<text x="1015" y="207" font-size="13" fill="#222">CREATED_BY</text>
-<text x="1335" y="207" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<rect x="1010" y="212" width="330" height="18" fill="#f7f7f7"/>
-<text x="1015" y="225" font-size="13" fill="#222">CREATED_DATE</text>
-<text x="1335" y="225" font-size="12" fill="#666" text-anchor="end">TIMESTAMP</text>
-<text x="1015" y="243" font-size="13" fill="#222">UPDATED_BY</text>
-<text x="1335" y="243" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<rect x="1010" y="248" width="330" height="18" fill="#f7f7f7"/>
-<text x="1015" y="261" font-size="13" fill="#222">UPDATED_DATE</text>
-<text x="1335" y="261" font-size="12" fill="#666" text-anchor="end">TIMESTAMP</text>
-<text x="1015" y="279" font-size="13" fill="#222">FILE_SHA256</text>
-<text x="1335" y="279" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
-<rect x="1010" y="60" width="330" height="224" fill="none" stroke="#666666"/>
-<rect x="500" y="470" width="340" height="350" fill="#fff" stroke="#d6b656"/>
-<rect x="500" y="470" width="340" height="26" fill="#fff2cc" stroke="#d6b656"/>
+<text x="1015.0" y="99.0" font-size="13" fill="#222" font-weight="bold">PK  FILE_ID</text>
+<text x="1335.0" y="99.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(36)</text>
+<rect x="1010.0" y="104.0" width="330.0" height="18" fill="#f7f7f7"/>
+<text x="1015.0" y="117.0" font-size="13" fill="#222">REF_ID</text>
+<text x="1335.0" y="117.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<text x="1015.0" y="135.0" font-size="13" fill="#222">FILE_NAME</text>
+<text x="1335.0" y="135.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(255)</text>
+<rect x="1010.0" y="140.0" width="330.0" height="18" fill="#f7f7f7"/>
+<text x="1015.0" y="153.0" font-size="13" fill="#222">FILE_TYPE</text>
+<text x="1335.0" y="153.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(128)</text>
+<text x="1015.0" y="171.0" font-size="13" fill="#222">FILE_DATA</text>
+<text x="1335.0" y="171.0" font-size="12" fill="#666" text-anchor="end">BLOB</text>
+<rect x="1010.0" y="176.0" width="330.0" height="18" fill="#f7f7f7"/>
+<text x="1015.0" y="189.0" font-size="13" fill="#222">FILE_SIZE</text>
+<text x="1335.0" y="189.0" font-size="12" fill="#666" text-anchor="end">NUMBER</text>
+<text x="1015.0" y="207.0" font-size="13" fill="#222">CREATED_BY</text>
+<text x="1335.0" y="207.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<rect x="1010.0" y="212.0" width="330.0" height="18" fill="#f7f7f7"/>
+<text x="1015.0" y="225.0" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="1335.0" y="225.0" font-size="12" fill="#666" text-anchor="end">TIMESTAMP</text>
+<text x="1015.0" y="243.0" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="1335.0" y="243.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<rect x="1010.0" y="248.0" width="330.0" height="18" fill="#f7f7f7"/>
+<text x="1015.0" y="261.0" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="1335.0" y="261.0" font-size="12" fill="#666" text-anchor="end">TIMESTAMP</text>
+<text x="1015.0" y="279.0" font-size="13" fill="#222">FILE_SHA256</text>
+<text x="1335.0" y="279.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<rect x="1010.0" y="60.0" width="330.0" height="224.0" fill="none" stroke="#666666"/>
+<rect x="500.0" y="470.0" width="340.0" height="350.0" fill="#fff" stroke="#d6b656"/>
+<rect x="500.0" y="470.0" width="340.0" height="26" fill="#fff2cc" stroke="#d6b656"/>
 <text x="670.0" y="489.3" font-size="16.799999999999997" text-anchor="middle" fill="#222" font-weight="bold">KPI_DOC_HISTORY_T</text>
-<text x="505" y="509" font-size="13" fill="#222" font-weight="bold">PK  HIST_ID</text>
-<text x="835" y="509" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
-<rect x="500" y="514" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="527" font-size="13" fill="#222">HIST_ACTION</text>
-<text x="835" y="527" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="505" y="545" font-size="13" fill="#222">DOC_ID</text>
-<text x="835" y="545" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
-<rect x="500" y="550" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="563" font-size="13" fill="#222">KPI_YEAR</text>
-<text x="835" y="563" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
-<text x="505" y="581" font-size="13" fill="#222">TARGET_NAME</text>
-<text x="835" y="581" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
-<rect x="500" y="586" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="599" font-size="13" fill="#222">PERIOD_INDEX</text>
-<text x="835" y="599" font-size="12" fill="#666" text-anchor="end">NUMBER(2,0)</text>
-<text x="505" y="617" font-size="13" fill="#222">PERIOD_LABEL</text>
-<text x="835" y="617" font-size="12" fill="#666" text-anchor="end">VARCHAR2(60)</text>
-<rect x="500" y="622" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="635" font-size="13" fill="#222">DOC_NAME</text>
-<text x="835" y="635" font-size="12" fill="#666" text-anchor="end">VARCHAR2(255)</text>
-<text x="505" y="653" font-size="13" fill="#222">CONTENT_TYPE</text>
-<text x="835" y="653" font-size="12" fill="#666" text-anchor="end">VARCHAR2(128)</text>
-<rect x="500" y="658" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="671" font-size="13" fill="#222">DOC_SIZE</text>
-<text x="835" y="671" font-size="12" fill="#666" text-anchor="end">NUMBER</text>
-<text x="505" y="689" font-size="13" fill="#222">DOC_SHA256</text>
-<text x="835" y="689" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
-<rect x="500" y="694" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="707" font-size="13" fill="#222">DOC_FILE</text>
-<text x="835" y="707" font-size="12" fill="#666" text-anchor="end">BLOB</text>
-<text x="505" y="725" font-size="13" fill="#222">SOURCE_PATH</text>
-<text x="835" y="725" font-size="12" fill="#666" text-anchor="end">VARCHAR2(500)</text>
-<rect x="500" y="730" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="743" font-size="13" fill="#222">STATUS</text>
-<text x="835" y="743" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
-<text x="505" y="761" font-size="13" fill="#222">CREATED_BY</text>
-<text x="835" y="761" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<rect x="500" y="766" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="779" font-size="13" fill="#222">CREATED_DATE</text>
-<text x="835" y="779" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<text x="505" y="797" font-size="13" fill="#222">UPDATED_BY</text>
-<text x="835" y="797" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
-<rect x="500" y="802" width="340" height="18" fill="#f7f7f7"/>
-<text x="505" y="815" font-size="13" fill="#222">UPDATED_DATE</text>
-<text x="835" y="815" font-size="12" fill="#666" text-anchor="end">DATE</text>
-<rect x="500" y="470" width="340" height="350" fill="none" stroke="#d6b656"/>
+<text x="505.0" y="509.0" font-size="13" fill="#222" font-weight="bold">PK  HIST_ID</text>
+<text x="835.0" y="509.0" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
+<rect x="500.0" y="514.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="527.0" font-size="13" fill="#222">HIST_ACTION</text>
+<text x="835.0" y="527.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="505.0" y="545.0" font-size="13" fill="#222">DOC_ID</text>
+<text x="835.0" y="545.0" font-size="12" fill="#666" text-anchor="end">NUMBER(12)</text>
+<rect x="500.0" y="550.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="563.0" font-size="13" fill="#222">KPI_YEAR</text>
+<text x="835.0" y="563.0" font-size="12" fill="#666" text-anchor="end">NUMBER(4)</text>
+<text x="505.0" y="581.0" font-size="13" fill="#222">TARGET_NAME</text>
+<text x="835.0" y="581.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(100)</text>
+<rect x="500.0" y="586.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="599.0" font-size="13" fill="#222">PERIOD_INDEX</text>
+<text x="835.0" y="599.0" font-size="12" fill="#666" text-anchor="end">NUMBER(2,0)</text>
+<text x="505.0" y="617.0" font-size="13" fill="#222">PERIOD_LABEL</text>
+<text x="835.0" y="617.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(60)</text>
+<rect x="500.0" y="622.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="635.0" font-size="13" fill="#222">DOC_NAME</text>
+<text x="835.0" y="635.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(255)</text>
+<text x="505.0" y="653.0" font-size="13" fill="#222">CONTENT_TYPE</text>
+<text x="835.0" y="653.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(128)</text>
+<rect x="500.0" y="658.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="671.0" font-size="13" fill="#222">DOC_SIZE</text>
+<text x="835.0" y="671.0" font-size="12" fill="#666" text-anchor="end">NUMBER</text>
+<text x="505.0" y="689.0" font-size="13" fill="#222">DOC_SHA256</text>
+<text x="835.0" y="689.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(64)</text>
+<rect x="500.0" y="694.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="707.0" font-size="13" fill="#222">DOC_FILE</text>
+<text x="835.0" y="707.0" font-size="12" fill="#666" text-anchor="end">BLOB</text>
+<text x="505.0" y="725.0" font-size="13" fill="#222">SOURCE_PATH</text>
+<text x="835.0" y="725.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(500)</text>
+<rect x="500.0" y="730.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="743.0" font-size="13" fill="#222">STATUS</text>
+<text x="835.0" y="743.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(1)</text>
+<text x="505.0" y="761.0" font-size="13" fill="#222">CREATED_BY</text>
+<text x="835.0" y="761.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<rect x="500.0" y="766.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="779.0" font-size="13" fill="#222">CREATED_DATE</text>
+<text x="835.0" y="779.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<text x="505.0" y="797.0" font-size="13" fill="#222">UPDATED_BY</text>
+<text x="835.0" y="797.0" font-size="12" fill="#666" text-anchor="end">VARCHAR2(32)</text>
+<rect x="500.0" y="802.0" width="340.0" height="18" fill="#f7f7f7"/>
+<text x="505.0" y="815.0" font-size="13" fill="#222">UPDATED_DATE</text>
+<text x="835.0" y="815.0" font-size="12" fill="#666" text-anchor="end">DATE</text>
+<rect x="500.0" y="470.0" width="340.0" height="350.0" fill="none" stroke="#d6b656"/>
 <text x="36.0" y="607.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">KPI_YEAR_T tidak direferensikan FK dan tidak</text><text x="36.0" y="626.5" font-size="15.399999999999999" text-anchor="start" fill="#333333">dibaca kode mana pun (sql/DATABASE.md). Slot</text><text x="36.0" y="645.8" font-size="15.399999999999999" text-anchor="start" fill="#333333">dokumen dijaga UNIQUE (KPI_YEAR, TARGET_NAME,</text><text x="36.0" y="665.0" font-size="15.399999999999999" text-anchor="start" fill="#333333">PERIOD_INDEX): satu dokumen aktif per unit</text><text x="36.0" y="684.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">kerja per periode.</text>
 <text x="1016.0" y="362.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">STATUS 'A' aktif, 'D' terhapus (soft</text><text x="1016.0" y="381.5" font-size="15.399999999999999" text-anchor="start" fill="#333333">delete). Penggantian atau penghapusan</text><text x="1016.0" y="400.8" font-size="15.399999999999999" text-anchor="start" fill="#333333">mengarsipkan versi lama ke</text><text x="1016.0" y="420.0" font-size="15.399999999999999" text-anchor="start" fill="#333333">KPI_DOC_HISTORY_T (HIST_ACTION 'U'</text><text x="1016.0" y="439.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">diganti, 'D' dihapus).</text>
 <path d="M500.0,176.2 L425.0,176.2 L425.0,397.2 L350.0,397.2" fill="none" stroke="#333333" stroke-width="1.3"/>

@@ -1,60 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="860" viewBox="0 0 1500 860" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1491" height="821" viewBox="0 0 1491 821" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect width="1500" height="860" fill="#ffffff"/>
+<rect width="1491" height="821" fill="#ffffff"/>
 <text x="20" y="26" font-size="22" font-weight="bold" fill="#222">DFD level 2 proses 5.0 (ajuan PIC) dan 6.0 (penanggungan oleh administrator)</text>
-<rect x="30" y="90" width="170" height="70" fill="#ffffff" stroke="#333333"/>
+<rect x="30.0" y="90.0" width="170.0" height="70.0" fill="#ffffff" stroke="#333333"/>
 <text x="115.0" y="131.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Karyawan</text>
-<rect x="30" y="520" width="170" height="70" fill="#ffffff" stroke="#333333"/>
-<text x="115.0" y="561.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Administrator</text>
+<rect x="30.0" y="500.0" width="170.0" height="70.0" fill="#ffffff" stroke="#333333"/>
+<text x="115.0" y="541.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Administrator</text>
 <ellipse cx="405.0" cy="110.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
 <text x="405.0" y="95.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">5.1</text><text x="405.0" y="116.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ajukan</text><text x="405.0" y="137.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">penanggungan</text>
 <ellipse cx="405.0" cy="260.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
 <text x="405.0" y="255.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">5.2</text><text x="405.0" y="276.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Setujui ajuan</text>
-<ellipse cx="405.0" cy="410.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="405.0" y="405.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">5.3</text><text x="405.0" y="426.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tolak ajuan</text>
-<ellipse cx="405.0" cy="560.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="405.0" y="555.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">6.1</text><text x="405.0" y="576.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Cari karyawan</text>
-<ellipse cx="405.0" cy="710.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="405.0" y="695.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">6.2</text><text x="405.0" y="716.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tambah / cabut</text><text x="405.0" y="737.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">PIC</text>
-<rect x="820" y="90" width="280" height="60" fill="#ffffff" stroke="none"/><line x1="820" y1="90" x2="1100" y2="90" stroke="#333333"/><line x1="820" y1="150" x2="1100" y2="150" stroke="#333333"/>
+<ellipse cx="405.0" cy="390.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="405.0" y="385.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">5.3</text><text x="405.0" y="406.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tolak ajuan</text>
+<ellipse cx="405.0" cy="540.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="405.0" y="535.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">6.1</text><text x="405.0" y="556.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Cari karyawan</text>
+<ellipse cx="405.0" cy="670.0" rx="105.0" ry="50.0" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="405.0" y="655.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">6.2</text><text x="405.0" y="676.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Tambah / cabut</text><text x="405.0" y="697.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">PIC</text>
+<rect x="820.0" y="90.0" width="280.0" height="60.0" fill="#ffffff" stroke="none"/><line x1="820.0" y1="90.0" x2="1100.0" y2="90.0" stroke="#333333"/><line x1="820.0" y1="150.0" x2="1100.0" y2="150.0" stroke="#333333"/>
 <text x="826.0" y="126.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D6 KPI_PIC_REQUEST_T/_D_T</text>
-<rect x="820" y="360" width="280" height="60" fill="#ffffff" stroke="none"/><line x1="820" y1="360" x2="1100" y2="360" stroke="#333333"/><line x1="820" y1="420" x2="1100" y2="420" stroke="#333333"/>
-<text x="826.0" y="396.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D4 KPI_ACL_TARGET_T</text>
-<rect x="820" y="540" width="280" height="60" fill="#ffffff" stroke="none"/><line x1="820" y1="540" x2="1100" y2="540" stroke="#333333"/><line x1="820" y1="600" x2="1100" y2="600" stroke="#333333"/>
-<text x="826.0" y="576.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D8 KPI_HR_EMPLOYEE_T</text>
-<text x="1146.0" y="112.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">Penolakan (5.3) menulis status REJECTED</text><text x="1146.0" y="131.5" font-size="15.399999999999999" text-anchor="start" fill="#333333">dan alasan ke D6 serta NOTIFIED = N;</text><text x="1146.0" y="150.8" font-size="15.399999999999999" text-anchor="start" fill="#333333">pengaju mengonfirmasi lewat</text><text x="1146.0" y="170.0" font-size="15.399999999999999" text-anchor="start" fill="#333333">/pic-request/ack (NOTIFIED = Y), hanya</text><text x="1146.0" y="189.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">bila ia pemilik ajuan.</text>
+<rect x="820.0" y="340.0" width="280.0" height="60.0" fill="#ffffff" stroke="none"/><line x1="820.0" y1="340.0" x2="1100.0" y2="340.0" stroke="#333333"/><line x1="820.0" y1="400.0" x2="1100.0" y2="400.0" stroke="#333333"/>
+<text x="826.0" y="376.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D4 KPI_ACL_TARGET_T</text>
+<rect x="820.0" y="520.0" width="280.0" height="60.0" fill="#ffffff" stroke="none"/><line x1="820.0" y1="520.0" x2="1100.0" y2="520.0" stroke="#333333"/><line x1="820.0" y1="580.0" x2="1100.0" y2="580.0" stroke="#333333"/>
+<text x="826.0" y="556.3" font-size="16.799999999999997" text-anchor="start" fill="#222">D8 KPI_HR_EMPLOYEE_T</text>
+<text x="1136.0" y="112.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">Penolakan (5.3) menulis status REJECTED</text><text x="1136.0" y="131.5" font-size="15.399999999999999" text-anchor="start" fill="#333333">dan alasan ke D6 serta NOTIFIED = N;</text><text x="1136.0" y="150.8" font-size="15.399999999999999" text-anchor="start" fill="#333333">pengaju mengonfirmasi lewat</text><text x="1136.0" y="170.0" font-size="15.399999999999999" text-anchor="start" fill="#333333">/pic-request/ack (NOTIFIED = Y), hanya</text><text x="1136.0" y="189.3" font-size="15.399999999999999" text-anchor="start" fill="#333333">bila ia pemilik ajuan.</text>
 <path d="M200.0,125.0 L250.0,125.0 L250.0,110.0 L300.0,110.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <rect x="146.2" y="113.4" width="157.7" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="225.0" y="132.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">pilihan unit kerja</text>
 <path d="M510.0,110.0 L665.0,110.0 L665.0,120.0 L820.0,120.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <rect x="525.3" y="98.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="587.5" y="117.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">simpan PENDING</text>
-<path d="M115.0,520.0 L115.0,260.0 L300.0,260.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="81.9" y="378.4" width="66.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="115.0" y="397.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">setujui</text>
-<path d="M200.0,530.5 L250.0,534.0 L250.0,410.0 L300.0,410.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="187.8" y="460.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="250.0" y="479.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tolak + alasan</text>
-<path d="M510.0,410.0 L760.0,410.0 L760.0,99.0 L820.0,99.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="685.3" y="242.9" width="149.4" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="760.0" y="262.1" font-size="15.399999999999999" text-anchor="middle" fill="#222">REJECTED + alasan</text>
+<path d="M115.0,500.0 L115.0,260.0 L300.0,260.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="81.9" y="368.4" width="66.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="115.0" y="387.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">setujui</text>
+<path d="M200.0,510.5 L250.0,514.0 L250.0,390.0 L300.0,390.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="187.8" y="440.4" width="124.4" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="250.0" y="459.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tolak + alasan</text>
+<path d="M510.0,390.0 L760.0,390.0 L760.0,99.0 L820.0,99.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="685.3" y="232.9" width="149.4" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="760.0" y="252.1" font-size="15.399999999999999" text-anchor="middle" fill="#222">REJECTED + alasan</text>
 <path d="M510.0,260.0 L700.0,260.0 L960.0,260.0 L960.0,150.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 <rect x="763.6" y="248.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
 <text x="830.0" y="267.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">status APPROVED</text>
-<path d="M405.0,310.0 L600.0,290.0 L600.0,390.0 L820.0,390.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="668.6" y="378.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="710.0" y="397.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis hak</text>
-<path d="M200.0,555.0 L250.0,555.0 L250.0,560.0 L300.0,560.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="179.4" y="543.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="225.0" y="562.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">kata kunci</text>
-<path d="M510.0,560.0 L665.0,560.0 L665.0,570.0 L820.0,570.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="566.9" y="548.4" width="41.3" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="587.5" y="567.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">baca</text>
-<path d="M115.0,590.0 L115.0,710.0 L300.0,710.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="141.1" y="698.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="207.5" y="717.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">assign / revoke</text>
-<path d="M510.0,710.0 L960.0,710.0 L960.0,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="685.3" y="688.8" width="99.5" height="42.5" fill="#fff" opacity="0.92"/>
-<text x="735.0" y="708.0" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis /</text>
-<text x="735.0" y="727.2" font-size="15.399999999999999" text-anchor="middle" fill="#222">nonaktifkan</text>
+<path d="M405.0,310.0 L600.0,290.0 L600.0,370.0 L820.0,370.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="668.6" y="358.4" width="82.8" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="710.0" y="377.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis hak</text>
+<path d="M200.0,535.0 L250.0,535.0 L250.0,540.0 L300.0,540.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="179.4" y="523.4" width="91.2" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="225.0" y="542.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">kata kunci</text>
+<path d="M510.0,540.0 L665.0,540.0 L665.0,550.0 L820.0,550.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="566.9" y="528.4" width="41.3" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="587.5" y="547.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">baca</text>
+<path d="M115.0,570.0 L115.0,670.0 L300.0,670.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="141.1" y="658.4" width="132.7" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="207.5" y="677.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">assign / revoke</text>
+<path d="M510.0,670.0 L960.0,670.0 L960.0,400.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="685.3" y="648.8" width="99.5" height="42.5" fill="#fff" opacity="0.92"/>
+<text x="735.0" y="668.0" font-size="15.399999999999999" text-anchor="middle" fill="#222">tulis /</text>
+<text x="735.0" y="687.2" font-size="15.399999999999999" text-anchor="middle" fill="#222">nonaktifkan</text>
 </svg>
