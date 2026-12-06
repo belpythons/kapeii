@@ -1,56 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1267" height="722" viewBox="0 0 1267 722" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1163" height="771" viewBox="0 0 1163 771" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
 <defs><marker id="pn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker><marker id="pm" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect width="1267" height="722" fill="#ffffff"/>
-<rect x="20.0" y="50.0" width="297.875" height="631.0" fill="#fff" stroke="#d6b656"/>
-<rect x="20.0" y="50.0" width="297.875" height="30" fill="#fff2cc" stroke="#d6b656"/>
-<text x="168.9" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">PIC</text>
-<rect x="321.15625" y="50.0" width="611.2982954545455" height="631.0" fill="#fff" stroke="#6c8ebf"/>
-<rect x="321.15625" y="50.0" width="611.2982954545455" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="626.8" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
-<rect x="937.2272727272727" y="50.0" width="338.77272727272725" height="631.0" fill="#fff" stroke="#666666"/>
-<rect x="937.2272727272727" y="50.0" width="338.77272727272725" height="30" fill="#f5f5f5" stroke="#666666"/>
-<text x="1106.6" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
-<ellipse cx="190.0" cy="112.0" rx="80.0" ry="22.0" fill="#ffffff" stroke="#333333"/>
-<text x="190.0" y="118.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Mulai</text>
-<rect x="70.0" y="155.0" width="240.0" height="56.0" rx="10" fill="#ffffff" stroke="#333333"/>
-<text x="190.0" y="178.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Klik hapus pada dokumen</text><text x="190.0" y="199.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">di Dashboard atau Upload</text>
-<rect x="331.0" y="155.0" width="300.0" height="56.0" rx="10" fill="#dae8fc" stroke="#6c8ebf"/>
-<text x="481.0" y="178.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">POST /doc/delete: baca metadata</text><text x="481.0" y="199.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">dokumen</text>
-<polygon points="481.0,232.0 631.0,272.0 481.0,312.0 331.0,272.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="481.0" y="267.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ada dan STATUS bukan</text><text x="481.0" y="288.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">D?</text>
-<rect x="671.0" y="240.0" width="250.0" height="64.0" rx="12" fill="#f8cecc" stroke="#b85450"/>
-<text x="796.0" y="267.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Pesan 'dokumen tidak</text><text x="796.0" y="288.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">ditemukan'</text>
-<polygon points="481.0,352.0 631.0,397.0 481.0,442.0 331.0,397.0" fill="#fff2cc" stroke="#d6b656"/>
-<text x="481.0" y="382.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">canDelete(unit,</text><text x="481.0" y="403.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">tahun)?</text><text x="481.0" y="424.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">ADMIN atau ACL aktif</text>
-<rect x="671.0" y="362.0" width="250.0" height="70.0" rx="13" fill="#f8cecc" stroke="#b85450"/>
-<text x="796.0" y="392.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Audit DENIED / NO_ACL;</text><text x="796.0" y="413.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">pesan tidak punya akses</text>
-<rect x="331.0" y="492.0" width="300.0" height="64.0" rx="12" fill="#d5e8d4" stroke="#82b366"/>
-<text x="481.0" y="519.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">softDeleteDoc: tandai terhapus,</text><text x="481.0" y="540.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">arsipkan isi ke riwayat</text>
-<rect x="942.0" y="472.0" width="310.0" height="100.0" fill="#ffffff" stroke="none"/><line x1="942.0" y1="472.0" x2="1252.0" y2="472.0" stroke="#333333"/><line x1="942.0" y1="572.0" x2="1252.0" y2="572.0" stroke="#333333"/>
-<text x="1097.0" y="507.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_T: STATUS = D</text><text x="1097.0" y="528.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_HISTORY_T: HIST_ACTION =</text><text x="1097.0" y="549.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">D</text>
-<rect x="331.0" y="593.0" width="300.0" height="64.0" rx="12" fill="#d5e8d4" stroke="#82b366"/>
-<text x="481.0" y="620.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Audit OK, bersihkan cache,</text><text x="481.0" y="641.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">notifikasi 'dokumen dihapus'</text>
-<rect x="942.0" y="593.0" width="310.0" height="60.0" fill="#ffffff" stroke="none"/><line x1="942.0" y1="593.0" x2="1252.0" y2="593.0" stroke="#333333"/><line x1="942.0" y1="653.0" x2="1252.0" y2="653.0" stroke="#333333"/>
-<text x="1097.0" y="629.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_AUDIT_LOG_T</text>
-<rect x="70.0" y="593.0" width="240.0" height="64.0" rx="12" fill="#ffffff" stroke="#333333"/>
-<text x="190.0" y="631.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Terima notifikasi hasil</text>
-<path d="M190.0,134.0 L190.0,155.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M310.0,183.0 L331.0,183.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M481.0,211.0 L481.0,232.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M631.0,272.0 L671.0,272.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="626.2" y="260.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="651.0" y="279.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
-<path d="M481.0,312.0 L481.0,352.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="468.7" y="320.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="481.0" y="339.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
-<path d="M631.0,397.0 L671.0,397.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="626.2" y="385.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="651.0" y="404.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
-<path d="M481.0,442.0 L481.0,492.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<rect x="468.7" y="455.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
-<text x="481.0" y="474.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
-<path d="M631.0,524.0 L816.0,524.0 L816.0,522.0 L942.0,522.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
-<path d="M481.0,556.0 L481.0,593.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M631.0,625.0 L816.0,625.0 L816.0,623.0 L942.0,623.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
-<path d="M331.0,625.0 L310.0,625.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect width="1163" height="771" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="244.8235294117647" height="660.0" fill="#fff" stroke="#d6b656"/>
+<rect x="20.0" y="50.0" width="244.8235294117647" height="30" fill="#fff2cc" stroke="#d6b656"/>
+<text x="142.4" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">PIC</text>
+<rect x="271.0" y="50.0" width="554.0" height="660.0" fill="#fff" stroke="#6c8ebf"/>
+<rect x="271.0" y="50.0" width="554.0" height="30" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="548.0" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Aplikasi KPI Portal</text>
+<rect x="830.8333333333334" y="50.0" width="321.16666666666663" height="660.0" fill="#fff" stroke="#666666"/>
+<rect x="830.8333333333334" y="50.0" width="321.16666666666663" height="30" fill="#f5f5f5" stroke="#666666"/>
+<text x="991.4" y="71.8" font-size="18.2" text-anchor="middle" fill="#222" font-weight="bold">Basis data Oracle</text>
+<ellipse cx="140.0" cy="112.0" rx="65.0" ry="22.0" fill="#ffffff" stroke="#333333"/>
+<text x="140.0" y="118.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Mulai</text>
+<rect x="30.0" y="155.0" width="220.0" height="76.0" rx="14" fill="#ffffff" stroke="#333333"/>
+<text x="140.0" y="178.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Klik hapus pada dokumen</text><text x="140.0" y="199.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">di Dashboard atau</text><text x="140.0" y="220.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Upload</text>
+<rect x="271.0" y="165.0" width="280.0" height="56.0" rx="10" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="411.0" y="188.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">POST /doc/delete: baca</text><text x="411.0" y="209.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">metadata dokumen</text>
+<polygon points="411.0,252.0 551.0,292.0 411.0,332.0 271.0,292.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="411.0" y="287.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Ada dan STATUS bukan</text><text x="411.0" y="308.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">D?</text>
+<rect x="581.0" y="260.0" width="230.0" height="64.0" rx="12" fill="#f8cecc" stroke="#b85450"/>
+<text x="696.0" y="287.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Pesan 'dokumen tidak</text><text x="696.0" y="308.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">ditemukan'</text>
+<polygon points="411.0,362.0 551.0,417.0 411.0,472.0 271.0,417.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="411.0" y="402.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">canDelete(unit,</text><text x="411.0" y="423.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">tahun)?</text><text x="411.0" y="444.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">ADMIN atau ACL aktif</text>
+<rect x="581.0" y="382.0" width="230.0" height="70.0" rx="13" fill="#f8cecc" stroke="#b85450"/>
+<text x="696.0" y="412.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Audit DENIED / NO_ACL;</text><text x="696.0" y="433.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">pesan tidak punya akses</text>
+<rect x="271.0" y="512.0" width="280.0" height="76.0" rx="14" fill="#d5e8d4" stroke="#82b366"/>
+<text x="411.0" y="535.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">softDeleteDoc: tandai</text><text x="411.0" y="556.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">terhapus, arsipkan isi ke</text><text x="411.0" y="577.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">riwayat</text>
+<rect x="832.0" y="482.0" width="296.0" height="120.0" fill="#ffffff" stroke="none"/><line x1="832.0" y1="482.0" x2="1128.0" y2="482.0" stroke="#333333"/><line x1="832.0" y1="602.0" x2="1128.0" y2="602.0" stroke="#333333"/>
+<text x="980.0" y="527.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_T: STATUS = D</text><text x="980.0" y="548.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_DOC_HISTORY_T:</text><text x="980.0" y="569.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">HIST_ACTION = D</text>
+<rect x="271.0" y="622.0" width="280.0" height="64.0" rx="12" fill="#d5e8d4" stroke="#82b366"/>
+<text x="411.0" y="649.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">Audit OK, bersihkan cache,</text><text x="411.0" y="670.8" font-size="16.799999999999997" text-anchor="middle" fill="#222">notifikasi 'dokumen dihapus'</text>
+<rect x="832.0" y="622.0" width="296.0" height="60.0" fill="#ffffff" stroke="none"/><line x1="832.0" y1="622.0" x2="1128.0" y2="622.0" stroke="#333333"/><line x1="832.0" y1="682.0" x2="1128.0" y2="682.0" stroke="#333333"/>
+<text x="980.0" y="658.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">KPI_AUDIT_LOG_T</text>
+<rect x="30.0" y="622.0" width="220.0" height="64.0" rx="12" fill="#ffffff" stroke="#333333"/>
+<text x="140.0" y="660.3" font-size="16.799999999999997" text-anchor="middle" fill="#222">Terima notifikasi hasil</text>
+<path d="M140.0,134.0 L140.0,155.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M250.0,193.0 L271.0,193.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M411.0,221.0 L411.0,252.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M551.0,292.0 L581.0,292.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="541.2" y="280.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="566.0" y="299.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
+<path d="M411.0,332.0 L411.0,362.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="398.7" y="335.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="411.0" y="354.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
+<path d="M551.0,417.0 L581.0,417.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="541.2" y="405.4" width="49.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="566.0" y="424.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">tidak</text>
+<path d="M411.0,472.0 L411.0,512.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<rect x="398.7" y="480.4" width="24.6" height="23.2" fill="#fff" opacity="0.92"/>
+<text x="411.0" y="499.6" font-size="15.399999999999999" text-anchor="middle" fill="#222">ya</text>
+<path d="M551.0,550.0 L717.0,550.0 L717.0,542.0 L832.0,542.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)" marker-start="url(#pm)"/>
+<path d="M411.0,588.0 L411.0,622.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M551.0,654.0 L717.0,654.0 L717.0,652.0 L832.0,652.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
+<path d="M271.0,654.0 L250.0,654.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#pn)"/>
 </svg>
