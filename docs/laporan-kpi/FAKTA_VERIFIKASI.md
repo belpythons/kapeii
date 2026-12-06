@@ -94,3 +94,12 @@ Baris: ±438.746 sisipan / 32.396 hapusan (termasuk berkas biner/log/vendor PDF.
 | Kondisi portal lama (8117, portal utama) | Hanya dari jaringan kantor; sumber = keterangan pengguna & dokumen penulis |
 | Pengukuran waktu muat, jumlah pengguna | Tidak ada pengukuran di repo; tidak boleh dikarang |
 | Pengujian | Tidak ada test suite; harus dibuat dan dijalankan |
+
+## 7. Tambahan (Fase penulisan)
+| Fakta | Nilai | Sumber |
+|---|---|---|
+| Aplikasi baru meniru `pic.html` portal 8117 persis | Javadoc kode KPI menyebut tampilan setara portal 8117 | Javadoc (K2/K5) |
+| Rollover | Menyalin `KPI_TARGET_T` dan ACL `ACTIVE='Y'`, tidak menyalin `KPI_DOC_T`; idempoten | `KpiYearRolloverJob` |
+| `aclCan` | Mensyaratkan `ACTIVE='Y'`, kolom dari daftar putih | `KpiDao` |
+| Pemeriksaan data H2 | Slot ganda 0, yatim 0, ACL 511 aktif/0 nonaktif, 24 PIC unik, capaian >100: 9 dari 10, audit 231, riwayat U 100 / D 4 | `cek_data_h2.sql` |
+| Pustaka jurnal | 0 terverifikasi | `referensi/CATATAN_PENCARIAN.md` |
