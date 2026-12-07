@@ -10,16 +10,16 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Comparator;
 
-/** Menyalin snapshot data lokal (local/data/kpi.mv.db.clean) ke direktori sementara; berkas asli tidak disentuh. */
+/**
+ * Menyalin snapshot data lokal (local/data/kpi.mv.db.clean) ke direktori sementara;
+ * berkas asli tidak disentuh.
+ */
 public final class H2Fixture implements AutoCloseable {
     public final Path dir;
     public final JdbcTemplate jdbc;
 
     public H2Fixture() throws IOException {
-        Path snapshot = Paths.get(System.getProperty("kpi.snapshot", "../../../local/data/kpi.mv.db.clean")).toAbsolutePath().normalize();
-        if (!Files.exists(snapshot)) {
-            throw new IllegalStateException("snapshot tidak ada: " + snapshot);
-        }
+        Path snapshot = resolveSnapshot();
         dir = Files.createTempDirectory("kpi-uji-");
         Files.copy(snapshot, dir.resolve("kpi.mv.db"), StandardCopyOption.REPLACE_EXISTING);
         DriverManagerDataSource ds = new DriverManagerDataSource(
@@ -28,6 +28,24 @@ public final class H2Fixture implements AutoCloseable {
         ds.setUsername("sa");
         ds.setPassword("");
         jdbc = new JdbcTemplate(ds);
+    }
+
+    private static Path resolveSnapshot() {
+        String custom = System.getProperty("kpi.snapshot");
+        if (custom != null && !custom.isBlank()) {
+            Path p = Paths.get(custom).toAbsolutePath().normalize();
+            if (Files.exists(p)) return p;
+        }
+        Path[] candidates = {
+                Paths.get("local/data/kpi.mv.db.clean"),
+                Paths.get("../local/data/kpi.mv.db.clean"),
+                Paths.get("../../../local/data/kpi.mv.db.clean")
+        };
+        for (Path c : candidates) {
+            Path norm = c.toAbsolutePath().normalize();
+            if (Files.exists(norm)) return norm;
+        }
+        throw new IllegalStateException("Snapshot kpi.mv.db.clean tidak ditemukan.");
     }
 
     @Override

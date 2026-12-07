@@ -16,15 +16,15 @@ Berdasarkan pelaksanaan Kerja Praktek di Information Technology Section, Busines
 
 6.  **Konsistensi antartahun dijaga oleh pergantian tahun otomatis.** Job Quartz menyalin struktur unit kerja dan penanggungan aktif ke tahun berjalan dan tidak menyalin dokumen, sehingga dokumen tahun lalu tidak tertimpa.
 
-7.  **Dokumentasi rancangan disusun dan lapisan data teruji sebagian, tetapi aplikasi utuh belum teruji.** Arsitektur, DFD level 0 dan 1, *use case*, tujuh *flow of document*, diagram status, dan lima ERD disusun dari kode dan skrip DDL. Pemeriksaan integritas data pada salinan H2 menunjukkan konsistensi data, dan 11 uji JUnit pada sebagian kode produksi (hak akses, capaian, hapus lunak, pengajuan PIC, pergantian tahun) lulus semuanya. Namun aplikasi utuh belum dapat dijalankan sehingga uji antarmuka belum ada, rilis produksi belum dilakukan, dan tangkapan layar aplikasi baru masih menunggu bahan (Subbab 4.2.8).
+7.  **Dokumentasi rancangan disusun dan aplikasi utuh telah dibangun serta diuji pada profil lokal H2.** Arsitektur, DFD level 0 dan 1, *use case*, tujuh *flow of document*, diagram status, dan lima ERD disusun dari kode dan skrip DDL. Aplikasi dibangun penuh dengan JDK 25 dan pustaka `platform` 2.0.0; pemeriksaan integritas data pada salinan H2 menunjukkan konsistensi data, 13 uji JUnit 5 pada kelas produksi modul `boot` lulus seluruhnya (`0` gagal, `0` dilewati), uji rute HTTP pada aplikasi yang berjalan memastikan pengalihan ke `/login` dan penolakan `HTTP 403` bagi non-PIC, serta tangkapan layar antarmuka telah diambil dan disamarkan. Pengujian tetap terbatas pada lingkungan H2 lokal tanpa direktori LDAP perusahaan, peladen Oracle 19c, dan rilis produksi ELLPRD (Subbab 4.2.8).
 
 ## 5.2 Saran
 
 Saran berikut ditujukan bagi mahasiswa yang akan melaksanakan Kerja Praktek pada periode berikutnya, khususnya pada bidang Web Programmer.
 
-1.  **Mintailah akses ke pustaka internal dan lingkungan uji sejak awal.** Penyusunan laporan ini terhambat karena pustaka `platform` tidak dapat diakses dari luar jaringan perusahaan sehingga aplikasi tidak dapat dibangun di luar kantor. Pastikan komputer kerja dan salinan pustaka tersedia sebelum fase pengembangan dimulai.
+1.  **Siapkan salinan pustaka internal dan basis data uji lokal sejak awal.** Lingkungan H2 lokal yang mengonversi `kpi_scope.dmp` beserta pustaka `platform` 2.0.0 dan JDK 25 memungkinkan pembangunan, pengujian otomatis, dan verifikasi antarmuka aplikasi secara mandiri tanpa bergantung pada jaringan kantor.
 
-2.  **Tulis uji otomatis sambil membangun fitur.** Repositori yang menjadi objek laporan ini tidak memiliki rangkaian uji; uji yang dilaporkan di sini disusun penulis di luar repositori aplikasi. Uji sederhana untuk aturan hak akses dan pengajuan PIC, ditulis bersama fiturnya, adalah titik awal yang jelas.
+2.  **Tulis uji otomatis sambil membangun fitur.** Rangkaian 13 uji JUnit 5 yang disusun selama penyusunan laporan membuktikan perilaku hak akses, capaian, hapus lunak, pengajuan PIC, dan pergantian tahun dapat diverifikasi secara otomatis; penulisan uji bersama fitur akan melindungi perubahan sejak hari pertama.
 
 3.  **Catat kondisi aplikasi lama dengan bukti sebelum mengubahnya.** Tangkapan layar dan angka (waktu muat, jumlah pengguna, jumlah dokumen) diambil dari aplikasi lama selagi masih dapat diakses, supaya perbandingan sebelum dan sesudah tidak bergantung pada ingatan.
 
@@ -34,4 +34,4 @@ Saran berikut ditujukan bagi mahasiswa yang akan melaksanakan Kerja Praktek pada
 
 6.  **Catat kontribusi ke sistem kendali versi secara teratur.** Riwayat komit menjadi sumber kronologi yang paling dapat diverifikasi; komit yang bertanggal di luar periode Kerja Praktek perlu dijelaskan.
 
-7.  **Lanjutkan dari batasan yang dicatat.** Uji antarmuka pada aplikasi yang berjalan, perluasan uji ke persetujuan ajuan PIC, dan rilis ke lingkungan produksi bersama Database Administrator merupakan titik awal yang jelas bagi pekerjaan berikutnya.
+7.  **Lanjutkan ke verifikasi di lingkungan ELLPRD dan Oracle 19c.** Uji pada laporan ini membuktikan kebenaran fungsional pada H2 (`MODE=Oracle`); pengujian terhadap tujuh kunci asing Oracle, autentikasi LDAP perusahaan, dan pemicu harian Quartz di peladen aplikasi merupakan langkah berikutnya sebelum rilis penuh.

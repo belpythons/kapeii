@@ -85,21 +85,24 @@ Baris: ±438.746 sisipan / 32.396 hapusan (termasuk berkas biner/log/vendor PDF.
 
 > Catatan jujur: `8c20661` (7 Des) berautor `belpythons` dan mengubah banyak berkas (DDL_*.sql, `INSERT_TABLE.sql`, log) — DDL_*/INSERT_* di akar repo **bukan** bagian KPI (perlu diperiksa sebelum dikutip). Selisih tanggal 1 Sep vs awal KP (3 Agu) menunjukkan Agu belum menghasilkan commit di repo ini — samakan narasi fase dengan SES.
 
-## 6. Hal yang tidak dapat diverifikasi dari lingkungan ini
+## 6. Hal yang belum terverifikasi di lingkungan lokal (non-H2)
 
 | Hal | Alasan |
 |---|---|
-| Build aplikasi (`mvn package`) | `com.badaklng:platform` 2.0.0 hanya ada di `gitea.badaklng.com` (tidak terjangkau: HTTP 000); `~/.m2` kosong; `boot/target/kpi.war` hanya penunjuk LFS (133 B) |
-| Screenshot aplikasi berjalan (Fase 4) | Akibat baris di atas — butuh jar `platform` (atau repo Gitea) dari komputer penulis |
 | Kondisi portal lama (8117, portal utama) | Hanya dari jaringan kantor; sumber = keterangan pengguna & dokumen penulis |
 | Pengukuran waktu muat, jumlah pengguna | Tidak ada pengukuran di repo; tidak boleh dikarang |
-| Pengujian | Tidak ada test suite; harus dibuat dan dijalankan |
+| Oracle 19c penuh, LDAP perusahaan, Quartz 01.00 | Lingkungan lokal memakai H2 (`MODE=Oracle`) dengan 2 FK (dari 7 FK Oracle) dan autentikasi lokal |
 
-## 7. Tambahan (Fase penulisan)
+## 7. Tambahan (Fase penulisan & verifikasi lanjutan — 7 Des 2026)
 | Fakta | Nilai | Sumber |
 |---|---|---|
 | Aplikasi baru meniru `pic.html` portal 8117 persis | Javadoc kode KPI menyebut tampilan setara portal 8117 | Javadoc (K2/K5) |
 | Rollover | Menyalin `KPI_TARGET_T` dan ACL `ACTIVE='Y'`, tidak menyalin `KPI_DOC_T`; idempoten | `KpiYearRolloverJob` |
 | `aclCan` | Mensyaratkan `ACTIVE='Y'`, kolom dari daftar putih | `KpiDao` |
 | Pemeriksaan data H2 | Slot ganda 0, yatim 0, ACL 511 aktif/0 nonaktif, 24 PIC unik, capaian >100: 9 dari 10, audit 231, riwayat U 100 / D 4 | `cek_data_h2.sql` |
-| Pustaka jurnal | 18 terverifikasi (Crossref + OpenAlex) | `referensi/terverifikasi.json`, `JURNAL_DIPAKAI.md` |
+| Lingkungan build & uji | OpenJDK `25.0.2` (`temurin25-jdk`), Apache Maven `3.9.16`, `com.badaklng:platform:2.0.0` di `~/.m2` | `java -version`, `mvn -version` |
+| Kompilasi & uji JUnit 5 | `mvn -Ph2 clean compile` (sukses); `mvn -Ph2 test`: **13 lulus, 0 gagal, 0 galat, 0 dilewati** (13,32 s; total 24,794 s) | `bukti/mvn-test.txt` |
+| Uji rute HTTP aplikasi berjalan | `GET /dashboard` & `/login` = 200; `/` -> 302; rute tulis tanpa login -> 302 `/login`; `POST /doc/upload` non-PIC = 403; `GET /admin/pic` non-admin = 403 | `bukti/uji-rute.txt` |
+| Tangkapan layar aplikasi | 15 tangkapan layar Playwright (`1366x768` skala 2, `390x844`, galat `403`); PII & nama berkas disamarkan Pillow | `tangkap_layar.js`, `gambar/ss-*.png` |
+| Pustaka jurnal *open access* | 18 terverifikasi (`is_oa = true` di OpenAlex + Crossref + `periksa_sitasi.py` 0 galat; 2 entri tertutup sebelumnya diganti) | `bukti/periksa-sitasi.txt`, `referensi/terverifikasi.json` |
+| Kepatuhan & halaman PDF | `cek_kepatuhan.py`: **37/37 lulus**; Word PDF: **135 halaman** (58 gambar, 21 tabel, 9 modul program, 3 `[BUTUH INPUT]`) | `bukti/cek-kepatuhan.txt` |

@@ -1,0 +1,17 @@
+=== 1. Halaman Publik (tanpa login) ===
+GET / -> 302 (Location: http://localhost:8119/kpi/dashboard)
+GET /dashboard -> 200
+GET /login -> 200
+GET /api/kpi/file?id=1 -> 200
+
+=== 2. Rute Tulis/Terproteksi (tanpa login -> diarahkan ke /login) ===
+GET /upload -> 302 (Location: http://localhost:8119/kpi/login)
+GET /capaian -> 302 (Location: http://localhost:8119/kpi/login)
+GET /pic-request -> 302 (Location: http://localhost:8119/kpi/login)
+GET /admin/pic -> 302 (Location: http://localhost:8119/kpi/login)
+GET /admin/request -> 302 (Location: http://localhost:8119/kpi/login)
+
+=== 3. Login sebagai user (non-PIC) & uji penolakan unggah/admin ===
+POST /login (user) -> 200 (URL akhir: http://localhost:8119/kpi/upload)
+POST /doc/upload (user non-PIC ke IT Section) -> HTTP 403 (ditolak)
+GET /admin/pic (user non-admin) -> HTTP 403 (ditolak)

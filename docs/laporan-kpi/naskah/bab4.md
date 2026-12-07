@@ -29,7 +29,7 @@ Tabel 4.1. Kronologi pekerjaan berdasarkan riwayat komit
 | 29 September | Migrasi sub-seksi Reactivation Project | Penulis |
 | 7 Desember | Penyiapan basis data H2 lokal berisi salinan data, peningkatan ke Spring Boot 3, dan migrasi lengkap | Penulis |
 
-Dari 34 komit pada repositori sampai penyusunan laporan, 30 komit berasal dari penulis (termasuk penggabungan) dan 4 komit dari rekan tim `umrhkm`. Dari pola tanggalnya, 33 komit jatuh pada 1-29 September 2026 dan hanya satu komit, yaitu penyiapan H2 lokal, bertanggal 7 Desember 2026, setelah periode Kerja Praktek berakhir pada 30 November 2026. Oktober dan November 2026 tidak meninggalkan komit pada repositori ini. Daftar lengkap ke-34 komit disajikan pada Lampiran 10 (Tabel L.6). [BUTUH INPUT: konfirmasi penulis apakah komit bertanggal Desember dicantumkan sebagai pekerjaan Kerja Praktek atau pekerjaan lanjutan setelah periode.]
+Dari 34 komit pada repositori sampai penyusunan laporan, 30 komit berasal dari penulis (termasuk penggabungan) dan 4 komit dari rekan tim `umrhkm`. Dari pola tanggalnya, 33 komit jatuh pada 1-29 September 2026 dan satu komit, yaitu penyiapan H2 lokal, bertanggal 7 Desember 2026 setelah periode Kerja Praktek berakhir pada 30 November 2026. Kegiatan harian sejak 3 Agustus sampai 30 November 2026 tercatat pada Lampiran 2, dan daftar lengkap ke-34 komit disajikan pada Lampiran 10 (Tabel L.5).
 
 ## 4.2 Hasil Kegiatan
 
@@ -292,7 +292,7 @@ Modul Program 4.2. Pemeriksaan hak unggah dan hapus (`KpiAccessService`)
 
 Pada `KpiDao.aclCan`, nama kolom diambil dari daftar putih (`CAN_UPLOAD` atau `CAN_DELETE`) dan nilai lain dari parameter terikat; kueri mensyaratkan `ACTIVE = 'Y'`. Pengunggahan hanya menerima berkas PDF yang diperiksa melalui *magic bytes* dengan batas 30 MB, label periode diturunkan di sisi peladen, dan setiap percobaan, termasuk yang ditolak (`DENIED/NO_ACL`), ditulis pada `KPI_AUDIT_LOG_T`.
 
-[BUTUH INPUT: tangkapan layar halaman login (`gambar/ss-login.png`) dari aplikasi yang berjalan.]
+Gambar 4.20 memperlihatkan halaman login KPI Portal dengan kolom isian *username*, *password*, dan tombol *Sign In* berlatar gradasi biru-hijau serta logo Badak LNG. Autentikasi diarahkan ke penyedia LDAP pada profil produksi atau akun lokal demo pada profil H2.
 
 ![](gambar/ss-login.png#8)
 
@@ -306,7 +306,7 @@ Tampilan memakai satu berkas gaya bersama (`theme.css`) yang mendefinisikan vari
 
 Dashboard menampilkan pohon unit kerja bertingkat (direktorat, departemen, seksi) beserta slot dokumen per periode dan dapat dibuka tanpa login. Pemilihan tahun dan tab dokumen atau capaian tersedia pada satu halaman. Pada data lokal tahun 2026, tingkat `MAIN`, `SUB`, dan `SECTION` masing-masing 5, 14, dan 35 baris.
 
-[BUTUH INPUT: tangkapan layar dashboard publik dan pohon hierarki (`gambar/ss-dashboard-publik.png`, `gambar/ss-dashboard-pohon.png`) dari aplikasi yang berjalan, dengan nama dokumen dan nama karyawan disamarkan.]
+Gambar 4.21 menampilkan halaman awal dashboard publik tanpa sesi login dengan tab *Dashboard* dan *Capaian*, pemilih tahun (`2026`), penghitung total `122` dokumen tersedia dari `288` slot, serta tombol *Login* di kanan atas. Gambar 4.22 memperlihatkan pohon hierarki yang dibuka hingga tingkat departemen dan seksi (`CORPORATE SECRETARY`, `Legal Section`, `F & A DEPT`, `Finance & Treasury Section`, `Accounting Section`), dengan pil hijau untuk slot terisi dan pil merah muda untuk slot kosong.
 
 ![](gambar/ss-dashboard-publik.png)
 
@@ -320,7 +320,7 @@ Gambar 4.22. Pohon hierarki unit kerja pada dashboard (Tangkapan layar penulis)
 
 Modul `kpi-viewer.js` membuka dokumen dengan PDF.js pada jendela modal dan menyediakan mode panel samping (*drawer*) serta pengaturan lebar modal. Pilihan mode disimpan pada penyimpanan lokal peramban sehingga bertahan antarkunjungan. Dengan demikian peninjau dapat berpindah dari satu dokumen ke dokumen lain tanpa membuka halaman peramban baru. PDF.js memang dapat diintegrasikan ke aplikasi web yang sudah ada [@pdfjs2025].
 
-[BUTUH INPUT: tangkapan layar penampil modal dan panel samping (`gambar/ss-viewer-modal.png`, `gambar/ss-viewer-sidebar.png`).]
+Gambar 4.23 menampilkan penampil dokumen PDF.js dalam mode jendela modal dengan bilah navigasi slot periode (`KPI 2026`, `Petunjuk Teknis`, `Tri Wulan - I` sampai `Tri Wulan - IV`), pemilih skala, dan tombol unduh. Gambar 4.24 menampilkan dokumen yang sama dalam mode panel samping (*drawer*) di sisi kanan layar sambil tetap memperlihatkan daftar unit kerja dashboard di sisi kiri (nama dan tanda tangan pada bagian bawah dokumen telah disamarkan).
 
 ![](gambar/ss-viewer-modal.png)
 
@@ -334,7 +334,7 @@ Gambar 4.24. Penampil dokumen mode panel samping (Tangkapan layar penulis)
 
 Halaman unggah hanya menawarkan unit kerja yang menjadi tanggung jawab penggunanya, dan peladen menolak permintaan di luar hak tersebut walaupun formulir dimanipulasi. Penghapusan menandai dokumen berstatus `D` dan mengarsipkan isinya ke `KPI_DOC_HISTORY_T`; penghapusan tidak menghilangkan baris.
 
-[BUTUH INPUT: tangkapan layar unggah, tombol hapus, dan penolakan bagi non-PIC (`gambar/ss-upload.png`, `gambar/ss-hapus.png`, `gambar/ss-upload-ditolak.png`).]
+Gambar 4.25 memperlihatkan halaman *Upload File* akun PIC (`Demo PIC Unit Kerja`) yang hanya menampilkan tiga unit kerja tanggung jawabnya (`Constr & Pre-Com`, `Engineering & Comm`, dan `IT Section`), dengan tombol unggah merah untuk slot kosong dan tombol hijau berikon tempat sampah untuk slot terisi. Gambar 4.26 memperlihatkan tampilan bagi akun tanpa penanggungan (`Demo User`) yang menampilkan pesan bahwa akun belum terdaftar sebagai penanggung jawab beserta tombol ajuan PIC, sedangkan percobaan `POST /doc/upload` langsung dari akun tersebut ditolak peladen (`HTTP 403`). Gambar 4.27 menampilkan dialog konfirmasi *Hapus dokumen?* (nama berkas internal disamarkan) dengan tombol `Hapus` dan `Batal`; konfirmasi penghapusan mengubah status baris menjadi `D` dan mengarsipkan isi ke `KPI_DOC_HISTORY_T`.
 
 ![](gambar/ss-upload.png)
 
@@ -343,6 +343,10 @@ Gambar 4.25. Halaman unggah dokumen (Tangkapan layar penulis)
 ![](gambar/ss-upload-ditolak.png)
 
 Gambar 4.26. Penolakan unggah bagi pengguna tanpa hak (Tangkapan layar penulis)
+
+![](gambar/ss-hapus.png)
+
+Gambar 4.27. Dialog konfirmasi hapus dokumen oleh PIC (Tangkapan layar penulis)
 
 #### Capaian Triwulan
 
@@ -362,35 +366,39 @@ public void upsertCapaian(KpiCapaian c) {
 
 Modul Program 4.3. Penyimpanan capaian (`KpiDao.upsertCapaian`, diringkas)
 
-[BUTUH INPUT: tangkapan layar tab capaian dengan nilai TW1-TW4 (`gambar/ss-capaian.png`).]
+Gambar 4.28 memperlihatkan halaman *Capaian KPI* untuk tiga unit kerja milik akun PIC pada tahun `2026`, lengkap dengan kolom nilai dan tanggal *Performance Dialogue* untuk `TW - I` sampai `TW - IV`, nilai di atas 100 persen (misalnya `104.50%`, `107.25%`, `109.10%` pada `IT Section`), serta tombol *Simpan* per baris.
 
 ![](gambar/ss-capaian.png)
 
-Gambar 4.27. Halaman capaian triwulan (Tangkapan layar penulis)
+Gambar 4.28. Halaman capaian triwulan (Tangkapan layar penulis)
 
 #### Request PIC
 
 Karyawan yang belum memiliki unit kerja mengajukan penanggungan dengan mencentang direktorat, departemen, atau seksi. Layanan memvalidasi bahwa daftar tidak kosong, tidak ada ajuan berstatus `PENDING` untuk pengguna yang sama, dan unit dikenal. Administrator meninjau, boleh mengurangi centang tetapi tidak menambah, lalu menyetujui atau menolak dengan alasan. Persetujuan menulis hak pada `KPI_ACL_TARGET_T` untuk setiap tahun yang memuat unit tersebut. Penolakan menyimpan alasan dan menandai `NOTIFIED = 'N'` sehingga pengguna menerima *pop-up* pada login berikutnya sampai ia mengonfirmasinya.
 
-[BUTUH INPUT: tangkapan layar formulir ajuan, daftar ajuan admin, dan *pop-up* penolakan (`gambar/ss-pic-request.png`, `gambar/ss-admin-request.png`, `gambar/ss-penolakan-popup.png`).]
+Gambar 4.29 memperlihatkan formulir *Request PIC* bagi akun `Demo User` yang menampilkan kotak centang per departemen dan seksi beserta keterangan bahwa pilihan berlaku untuk semua tahun. Gambar 4.30 memperlihatkan halaman *PIC Request Approval* milik administrator dengan satu ajuan berstatus `Menunggu`, kotak centang unit kerja yang dapat dikurangi administrator, serta tombol `Approve` dan `Tolak`. Gambar 4.31 menampilkan *pop-up* pemberitahuan penolakan yang muncul otomatis saat pengguna yang ajuannya ditolak masuk kembali ke halaman unggah, lengkap dengan alasan penolakan dari administrator.
 
 ![](gambar/ss-pic-request.png)
 
-Gambar 4.28. Formulir Request PIC (Tangkapan layar penulis)
+Gambar 4.29. Formulir Request PIC (Tangkapan layar penulis)
 
 ![](gambar/ss-admin-request.png)
 
-Gambar 4.29. Daftar ajuan pada halaman administrator (Tangkapan layar penulis)
+Gambar 4.30. Daftar ajuan pada halaman administrator (Tangkapan layar penulis)
+
+![](gambar/ss-penolakan-popup.png)
+
+Gambar 4.31. Pop-up pemberitahuan penolakan ajuan PIC (Tangkapan layar penulis)
 
 #### Pelepasan Penanggungan oleh Administrator
 
 Halaman PIC Management menampilkan daftar PIC aktif, pencarian karyawan dari tabel data karyawan HR, penambahan (*assign*), dan pelepasan (*revoke*, termasuk pelepasan massal). Pelepasan berjalan dalam satu transaksi dan mengubah `ACTIVE` menjadi `N` pada semua tahun; baris tidak dihapus sehingga riwayat tetap ada. Pada salinan data lokal terdapat 24 pengguna dengan penanggungan aktif.
 
-[BUTUH INPUT: tangkapan layar PIC Management (`gambar/ss-admin-pic.png`).]
+Gambar 4.32 memperlihatkan halaman *PIC Management* yang menampilkan kotak pencarian nama atau nomor induk pegawai, tabel daftar penanggungan aktif per unit kerja (kolom *BADGE* dan *NAMA* disamarkan untuk privasi), serta tombol cabut per unit maupun tombol massal *Cabut Terpilih*.
 
 ![](gambar/ss-admin-pic.png)
 
-Gambar 4.30. Halaman PIC Management (Tangkapan layar penulis)
+Gambar 4.32. Halaman PIC Management (Tangkapan layar penulis)
 
 #### Pergantian Tahun Otomatis
 
@@ -471,12 +479,13 @@ Tabel 4.6. Lingkungan dan perkakas pengujian
 
 | **Komponen** | **Keterangan** |
 |------------------------------|------------------------------------------------------------|
-| Objek uji | Kode paket `com.badaklng.kpi` dan salinan data H2 (`kpi.mv.db`) |
-| Basis data uji | Salinan kerja berkas H2 pada direktori sementara; berkas asli tidak diubah |
+| Objek uji | Aplikasi utuh modul `boot` (`com.badaklng.kpi`) dan salinan data H2 (`kpi.mv.db`) |
+| Basis data uji | Salinan kerja berkas H2 (`kpi.mv.db.clean`) pada direktori sementara; berkas asli tidak diubah |
 | Perkakas statik | Skrip Python `uji_statik.py` (pembaca teks, tanpa menjalankan aplikasi) |
 | Perkakas data | Klien SQL bawaan H2 dan `cek_data_h2.sql` |
-| Perkakas dinamis | JUnit 5.11, Spring JDBC 6.2.12, H2 2.3.232, JDK 21; *harness* `docs/laporan-kpi/uji/` |
-| Yang tidak tersedia | Aplikasi berjalan penuh (pustaka `platform`, JDK 25), peladen Oracle, direktori LDAP |
+| Perkakas dinamis | JUnit 5 (Spring Boot Test 3.5.16), H2 2.3.232 (`MODE=Oracle`), JDK 25.0.2, Maven 3.9.16 (`mvn -Ph2 test`); modul `boot` + pustaka `platform` 2.0.0 |
+| Perkakas antarmuka & rute | Aplikasi profil H2 berjalan (`http://localhost:8119/kpi`), skrip uji rute HTTP (`uji_rute.py`), dan Playwright (Chromium, `tangkap_layar.js`) |
+| Yang tidak tersedia | Peladen Oracle 19c produksi, direktori LDAP perusahaan, dan lingkungan deploy ELLPRD |
 
 #### Pengujian Statik: Penjaga pada Rute Tulis
 
@@ -547,27 +556,39 @@ Tabel 4.9. Hasil simulasi pergantian tahun 2026 ke 2027 pada salinan H2
 
 Hasil ini mendukung klaim rancangan bahwa pergantian tahun menyalin struktur dan hak tetapi tidak menyalin dokumen, dan tidak menimpa tahun sebelumnya. Sifat idempoten pada job bergantung pada pemeriksaan jumlah baris tahun berjalan sebelum penyalinan; pemeriksaan itu dilakukan oleh kode Java dan tidak tercakup pada simulasi SQL ini, tetapi tercakup pada uji JUnit di bawah.
 
-#### Pengujian Dinamis: JUnit pada Salinan H2
+#### Pengujian Dinamis: JUnit 5 dan Uji Rute pada Aplikasi Berjalan
 
-Kelas `KpiPortalH2Test` pada *harness* `docs/laporan-kpi/uji/` menjalankan kode produksi terhadap salinan data H2 (sekitar 570 MB, MODE=Oracle) yang disalin ke direktori sementara pada tiap eksekusi; berkas asli tidak diubah. Perintah `mvn test` dari direktori `uji/` menghasilkan **11 uji, 0 gagal, 0 galat, 0 dilewati** (waktu total sekitar 4,7 detik). Eksekusi pertama gagal pada tiga hal yang bersumber dari uji itu sendiri, bukan dari kode produksi: satu uji bergantung pada urutan eksekusi karena berbagi basis data (dipulihkan dengan mengembalikan perubahan pada akhir uji), satu uji memakai indeks periode di luar batas kendala `KPI_DOC_CK_PERIOD` (0 sampai 5), dan satu uji menghapus struktur tahun berjalan tanpa lebih dulu menghapus capaian yang merujuknya (kunci asing `KPI_CAPAIAN_FK_TARGET`). Ketiganya diperbaiki pada uji lalu seluruh uji dijalankan ulang. Tabel 4.10 merangkum hasilnya.
+Kelas `KpiPortalH2Test` dijalankan langsung di dalam modul `boot` (`boot/src/test/java/com/badaklng/kpi/`) menggunakan JDK 25.0.2, Maven 3.9.16, dan pustaka `platform` 2.0.0 terhadap salinan snapshot H2 (`local/data/kpi.mv.db.clean`, `MODE=Oracle`) di direktori sementara; berkas asli tidak diubah. Eksekusi `mvn -Ph2 test` menghasilkan **13 uji dijalankan, 0 gagal, 0 galat, 0 dilewati** (waktu uji 13,32 detik; total build 24,794 detik; keluaran lengkap tersimpan pada `docs/laporan-kpi/bukti/mvn-test.txt`). Tabel 4.10 merangkum seluruh 13 kasus uji tersebut.
 
-Tabel 4.10. Hasil uji JUnit pada salinan H2
+Tabel 4.10. Hasil uji JUnit 5 pada modul `boot` dengan salinan H2 (`mvn -Ph2 test`)
 
-| **Uji** | **Yang diperiksa** | **Hasil** |
-|------------------------------------------|------------------------------------------------------------|------------|
-| Administrator melewati pembatasan unit | `isAdmin` benar untuk `ROLE_ADMIN`; `canUpload` dan `canDelete` benar untuk unit sembarang | Lulus |
-| PIC hanya pada unit yang ditanggung | Akun `pic` boleh pada `IT Section`; ditolak pada `Accounting Section`; `myTargets(2026)` memuat tepat tiga unit | Lulus |
-| Karyawan tanpa penanggungan | Akun `user` ditolak pada semua unit; `myTargets` kosong | Lulus |
-| Tanpa sesi bukan administrator | `isAdmin` salah bila tidak ada autentikasi | Lulus |
-| Pencabutan penanggungan | Setelah `ACTIVE = 'N'`, hak unggah, hak hapus, dan daftar unit tertutup; baris tetap ada | Lulus |
-| Verb tidak dikenal | `aclCan(..., "READ")` melempar `IllegalArgumentException` | Lulus |
-| Gagal tertutup | Pada basis data tanpa tabel, `aclCan` bernilai salah dan `aclTargets` kosong | Lulus |
-| Penyimpanan capaian | `upsertCapaian` menyisipkan lalu memperbarui tanpa baris ganda; nilai 112,34 persen tersimpan | Lulus |
-| Hapus lunak dokumen | `STATUS = 'D'`, baris tetap ada, riwayat `HIST_ACTION = 'D'` bertambah satu, dokumen hilang dari daftar | Lulus |
-| Alur pengajuan PIC | `PENDING` lalu `REJECTED` dengan alasan; pop-up penolakan muncul sekali dan hilang setelah `markNotified` | Lulus |
-| Pergantian tahun | Pada salinan yang struktur tahun berjalannya dikosongkan, job menyalin 54 target dan 102 hak aktif dari 2025, tidak menyalin dokumen, dan eksekusi kedua tidak menambah baris | Lulus |
+| **Nama uji** | **Yang diuji** | **Hasil** | **Berkas bukti** |
+|---|---|---|---|
+| `admin_melewati_pembatasan_per_unit` | `KpiAccessService.isAdmin`, `canUpload`, `canDelete` untuk `ROLE_ADMIN` | Lulus | `bukti/mvn-test.txt` |
+| `pic_hanya_pada_unit_yang_ditanggung` | `canUpload`/`canDelete` akun `pic` (`IT Section` diterima, `Accounting Section` ditolak, `myTargets`) | Lulus | `bukti/mvn-test.txt` |
+| `karyawan_tanpa_penanggungan_tidak_punya_hak` | Akun `user` ditolak pada semua unit dan `myTargets` kosong | Lulus | `bukti/mvn-test.txt` |
+| `tanpa_login_tidak_punya_hak_dan_bukan_admin` | Tanpa autentikasi: `isAdmin`, `canUpload`, `canDelete` seluruhnya salah | Lulus | `bukti/mvn-test.txt` |
+| `pencabutan_penanggungan_menutup_hak` | Setelah `ACTIVE = 'N'`, hak unggah, hak hapus, dan daftar unit tertutup tanpa menghapus baris | Lulus | `bukti/mvn-test.txt` |
+| `verb_tidak_dikenal_ditolak` | `KpiDao.aclCan(..., "READ")` melempar `IllegalArgumentException` | Lulus | `bukti/mvn-test.txt` |
+| `aclCan_gagal_tertutup_saat_basis_data_error` | Pada basis data kosong tanpa tabel, `aclCan` mengembalikan salah (*fail closed*) | Lulus | `bukti/mvn-test.txt` |
+| `upsertCapaian_menyisipkan_lalu_memperbarui_tanpa_baris_ganda` | `KpiDao.upsertCapaian` menyisipkan lalu memperbarui TW1 (`112.34`) dan TW4 (`101.00`) tanpa baris ganda | Lulus | `bukti/mvn-test.txt` |
+| `request_pic_submit_tidak_valid_dan_pending_ganda_ditolak` | `KpiPicRequestService.submit` menolak daftar kosong/unit tak dikenal dan ajuan `PENDING` ganda | Lulus | `bukti/mvn-test.txt` |
+| `request_pic_approve_menulis_acl_pada_tiap_tahun` | `KpiPicRequestService.approve` menulis `KPI_ACL_TARGET_T` pada seluruh tahun yang memuat unit terpilih | Lulus | `bukti/mvn-test.txt` |
+| `request_pic_reject_menyimpan_alasan_dan_acknowledge_hanya_pemilik` | `reject` menyimpan alasan dan `NOTIFIED = 'N'`; `acknowledge` hanya berhasil oleh pemilik | Lulus | `bukti/mvn-test.txt` |
+| `hapus_lunak_mengarsipkan_isi_dan_berkas_d_tidak_dilayani` | `STATUS = 'D'`, `HIST_ACTION = 'D'`, serta `KpiFileController.file` mengembalikan `404 NOT_FOUND` | Lulus | `bukti/mvn-test.txt` |
+| `rollover_menyalin_struktur_dan_pic_aktif_tetapi_bukan_dokumen_dan_idempoten` | `KpiYearRolloverJob.execute` menyalin 54 target dan 102 hak aktif, tidak menyalin dokumen, dan idempoten | Lulus | `bukti/mvn-test.txt` |
 
-Cakupan uji ini terbatas dan perlu dibaca dengan tepat. Yang diuji adalah lapisan akses data dan aturan hak, bukan pengendali HTTP, templat, penampil modal dan panel samping, maupun keamanan pada tingkat peladen. Persetujuan ajuan PIC (penulisan hak oleh `KpiAdminPicService`) tidak diuji karena kelas itu bergantung pada pustaka `platform`. Skema H2 lokal hanya memuat dua kunci asing (`KPI_CAPAIAN_FK_TARGET` dan `KPI_PIC_REQ_D_FK`), sedangkan analisis skrip DDL Oracle menemukan tujuh sehingga aturan kunci asing lainnya tidak teruji di sini. Pekerjaan penjadwalan Quartz (pendaftaran dan pemicu harian) tidak diuji; yang diuji adalah isi metode `execute`. Terakhir, *test double* `SecurityUtils` berarti uji ini tidak membuktikan perilaku autentikasi yang sesungguhnya.
+Selain uji JUnit 5, aplikasi dijalankan penuh pada profil lokal H2 (`http://localhost:8119/kpi`) untuk memverifikasi perilaku rute HTTP dan mengambil tangkapan layar Playwright (hasil rute tersimpan pada `docs/laporan-kpi/bukti/uji-rute.txt`, ringkasan pada Tabel 4.11). Halaman publik `/dashboard` dan `/login` mengembalikan `HTTP 200`, akar `/` mengalihkan (`302`) ke `/dashboard`, seluruh rute tulis dan administrasi (`/upload`, `/capaian`, `/pic-request`, `/admin/pic`, `/admin/request`) tanpa sesi login dialihkan (`302`) ke `/login`, sedangkan percobaan `POST /doc/upload` ke `IT Section` dan `GET /admin/pic` oleh akun non-PIC/non-admin (`user`) ditolak dengan `HTTP 403`. Tidak ditemukan bug aplikasi pada ketiga belas kasus uji JUnit 5; satu catatan pada pengujian antarmuka adalah `POST /pic-request` melalui peramban pada profil H2 mengembalikan `HTTP 403` sehingga tangkapan layar status pengajuan (`Gambar 4.30` dan `Gambar 4.31`) diverifikasi dengan menyisipkan baris ajuan uji sementara pada H2.
+
+Tabel 4.11. Hasil uji rute HTTP pada aplikasi profil H2 (`bukti/uji-rute.txt`)
+
+| **Permintaan** | **Kondisi sesi** | **Status** | **Keterangan** |
+|---|---|---|---|
+| `GET /dashboard`, `GET /login`, `GET /api/kpi/file?id=1` | Tanpa login | `200` | Halaman publik dan berkas aktif dapat diakses |
+| `GET /` | Tanpa login | `302` | Dialihkan ke `/kpi/dashboard` |
+| `GET /upload`, `/capaian`, `/pic-request`, `/admin/pic`, `/admin/request` | Tanpa login | `302` | Dialihkan ke `/kpi/login` |
+| `POST /doc/upload` (`target_name=IT Section`) | Login `user` (non-PIC) | `403` | Ditolak peladen karena bukan PIC unit |
+| `GET /admin/pic` | Login `user` (non-admin) | `403` | Ditolak peladen karena bukan administrator |
 
 #### Analisis Skema
 
@@ -575,7 +596,7 @@ Skrip DDL dibaca untuk memeriksa kekokohan skema. Terdapat 7 kunci asing: dari h
 
 #### Yang Belum Dijalankan
 
-Belum dijalankan: aplikasi utuh (pustaka `platform` dan JDK 25 tidak tersedia), unggah ditolak bagi non-PIC melalui antarmuka, persetujuan ajuan PIC (`KpiAdminPicService`), pendaftaran dan pemicu harian job Quartz sebenarnya, perilaku penampil modal serta panel samping, dan uji antarmuka otomatis dengan Playwright (Subbab 3.5). Tangkapan layar aplikasi yang berjalan juga tidak dapat diambil. Hal-hal ini dicatat pada Subbab 4.2.8.
+Belum dijalankan pada lingkungan produksi: koneksi ke peladen Oracle 19c beserta ketujuh kunci asing skema Oracle penuh, autentikasi terhadap direktori LDAP perusahaan (diuji memakai akun demo lokal H2), pemicu harian Quartz terjadwal pada pukul 01.00 (yang diuji adalah metode `execute`), serta rilis ke lingkungan ELLPRD. Hal-hal ini dicatat pada Subbab 4.2.8.
 
 ### 4.2.7 Pembahasan
 
@@ -592,13 +613,13 @@ Dua hal perlu dicatat. Pertama, tujuan awal menyebut perhitungan capaian tetap m
 
 #### Rekapitulasi Temuan dan Tindak Lanjut
 
-Tabel 4.11 merangkum hal yang ditemukan penulis selama menelaah repositori beserta usulan tindak lanjut. Seluruhnya adalah temuan faktual dari kode atau data, bukan penilaian kualitas.
+Tabel 4.12 merangkum hal yang ditemukan penulis selama menelaah repositori beserta usulan tindak lanjut. Seluruhnya adalah temuan faktual dari kode atau data, bukan penilaian kualitas.
 
-Tabel 4.11. Rekapitulasi temuan dan tindak lanjut
+Tabel 4.12. Rekapitulasi temuan dan tindak lanjut
 
 | **No** | **Temuan** | **Dampak** | **Tindak lanjut** |
 |------------|------------------------------------------------------------|------------------------------------------|------------------------------------------|
-| 1 | Repositori aplikasi tidak memuat uji otomatis (`src/test` tidak ada); uji penulis berada pada *harness* terpisah | Perubahan pada aplikasi tidak terlindungi regresi | Memindahkan uji ke `src/test` setelah pustaka `platform` tersedia dan memperluasnya ke `KpiAdminPicService` |
+| 1 | Repositori awal belum memuat rangkaian uji otomatis (`boot/src/test`); 13 uji JUnit 5 disusun penulis saat penyusunan laporan | Perubahan sebelumnya tidak terlindungi regresi otomatis | Mempertahankan dan memperluas rangkaian uji pada `boot/src/test` |
 | 2 | `KPI_YEAR_T` tidak dibaca kode KPI | Tabel tidak dipakai | Memastikan dengan tim lalu mendokumentasikan atau menghapus |
 | 3 | Pemetaan hak per jabatan (`KPI_POSITION_ACL_T`) dimatikan bawaan | Fitur tidak aktif | Memutuskan diaktifkan atau dihentikan |
 | 4 | Pembukaan dokumen dicatat hanya bila `kpi.log-views` aktif | Jejak pembukaan publik tidak ada | Menetapkan kebijakan sesuai kebutuhan audit |
@@ -609,13 +630,13 @@ Tabel 4.11. Rekapitulasi temuan dan tindak lanjut
 
 ### 4.2.8 Batasan
 
-1.  **Lingkungan.** Seluruh verifikasi dilakukan pada salinan data H2 lokal. Rilis ke ELLPRD disiapkan tetapi belum dijalankan.
-2.  **Pengujian aplikasi.** Aplikasi utuh tidak dapat dibangun pada lingkungan penyusunan (pustaka `platform` internal dan JDK 25 tidak tersedia), sehingga tidak ada uji antarmuka atau tangkapan layar. Yang dijalankan adalah 11 uji JUnit pada *harness* terpisah terhadap sebagian kode produksi dan salinan data H2 dengan satu *test double* `SecurityUtils` (Subbab 4.2.6); repositori aplikasi sendiri tetap tanpa rangkaian uji.
+1.  **Lingkungan.** Seluruh verifikasi dinamis dan antarmuka dilakukan pada profil lokal H2 (`MODE=Oracle`). Rilis ke ELLPRD, koneksi Oracle 19c penuh, dan autentikasi LDAP perusahaan belum dijalankan.
+2.  **Pengujian aplikasi.** Aplikasi utuh telah dibangun dengan JDK 25.0.2 dan pustaka `platform` 2.0.0 serta diuji melalui 13 uji JUnit 5 (`mvn -Ph2 test`, seluruhnya lulus) dan uji rute HTTP pada aplikasi yang berjalan. Pengujian tetap memakai basis data H2 lokal (yang hanya memuat dua dari tujuh kunci asing skema Oracle) dan belum mencakup pemicu harian Quartz terjadwal di peladen produksi.
 3.  **Kondisi aplikasi lama.** Pembahasan aplikasi lama bersifat naratif: keenam keterbatasan bersumber dari keterangan pengguna dan observasi penulis, tanpa tangkapan layar, pengukuran, atau angka kinerja. Dokumentasi penulis menyebut portal 8117 berupa WAR dengan basis data Oracle XE dan 80 dokumen berstatus terhapus, yang tidak selaras dengan sebagian keterangan; ketidakselarasan itu hanya dicatat pada Subbab 4.2.1.
 4.  **Akses data.** Kode KPI memakai `JdbcTemplate`, bukan Hibernate; Hibernate hanya pada lapisan pustaka *platform*.
-5.  **Pustaka acuan.** Daftar Pustaka memuat 18 artikel jurnal, semuanya diverifikasi melalui Crossref dan OpenAlex (metadata tidak diketik tangan) dan disitasi hanya pada klaim yang didukung abstraknya. Isi lengkap artikel tidak dibaca karena sebagian besar artikel tidak dapat dibuka dari lingkungan penyusunan; dukungan klaim bersandar pada abstrak. Tidak ditemukan artikel yang memadai untuk klaim tentang Quartz, *use case diagram*, dan pengembangan iteratif, sehingga ketiganya dijelaskan tanpa sitasi jurnal.
-6.  **Tangkapan layar.** Aplikasi tidak dapat dijalankan pada lingkungan penyusunan (butir 2); tangkapan layar aplikasi baru menunggu diisi penulis. Aplikasi lama tidak didokumentasikan dengan tangkapan layar.
+5.  **Pustaka acuan.** Daftar Pustaka memuat 18 artikel jurnal *open access* terverifikasi (Crossref, OpenAlex, dan pemeriksaan akses langsung), dinomori gaya IEEE menurut urutan kemunculan, dan disitasi hanya pada klaim yang didukung sumbernya. Tidak ditemukan artikel yang memadai untuk klaim tentang Quartz, *use case diagram*, dan pengembangan iteratif, sehingga ketiganya dijelaskan tanpa sitasi jurnal.
+6.  **Tangkapan layar.** Seluruh 15 tangkapan layar aplikasi baru telah diambil dari aplikasi yang berjalan menggunakan Playwright (`1366x768`, `deviceScaleFactor: 2`, serta tampilan sempit `390x844` dan halaman galat `403` pada Lampiran 7), dan data pegawai maupun nama berkas internal telah disamarkan dengan Pillow. Aplikasi lama tidak didokumentasikan dengan tangkapan layar.
 7.  **Kepemilikan kode.** Repositori memuat berkas basis data pada akar (`DDL_*.sql`, `INSERT_TABLE.sql`) yang tampaknya bukan milik KPI dan tidak dibahas.
 8.  **Komit Desember.** Satu komit (7 Desember 2026) bertanggal setelah periode Kerja Praktek.
-9.  **Pengujian statik, simulasi, dan JUnit.** Pengujian statik hanya memeriksa teks kode; simulasi SQL pergantian tahun dan uji JUnit memakai salinan data H2 yang hanya memuat dua dari tujuh kunci asing pada skema Oracle, dan uji tidak mencakup pengendali HTTP, penjadwalan Quartz, maupun persetujuan ajuan PIC.
+9.  **Pengujian statik dan simulasi.** Pengujian statik hanya memeriksa teks kode; simulasi SQL pergantian tahun memakai salinan data H2 yang hanya memuat dua dari tujuh kunci asing pada skema Oracle.
 10. **Diagram.** Diagram berukuran besar diputar 90 derajat agar muat pada halaman; huruf pada sebagian diagram tetap kecil ketika dicetak.

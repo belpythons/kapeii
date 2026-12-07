@@ -7,16 +7,16 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | | Pemeriksaan | Keterangan |
 |---|---|---|
 | ✅ | Ukuran kertas A4 (21 x 29,7 cm) | 21.0 x 29.7 cm |
-| ✅ | Margin kiri 4 cm; atas/kanan/bawah 3 cm | diperiksa pada 7 section |
+| ✅ | Margin kiri 4 cm; atas/kanan/bawah 3 cm | diperiksa pada 8 section |
 | ✅ | Huruf isi Times New Roman 12 pt | Times New Roman 12.0 pt |
 | ✅ | Spasi 1,5 | 1.5 |
 | ✅ | Indent paragraf baru 1 cm | 1.00 cm |
 | ✅ | Modul program Courier New 10 pt | Courier New 10.0 pt |
 | ✅ | Bagian awal bernomor romawi | lowerRoman |
-| ✅ | Bagian isi dan lampiran bernomor latin | decimal, decimal, decimal, decimal, decimal, decimal |
-| ✅ | Halaman judul bab: nomor bawah-tengah; halaman lain kanan-atas | 4/4 section bab |
+| ✅ | Bagian isi dan lampiran bernomor latin | decimal (bawaan), decimal (bawaan), decimal (bawaan), decimal (bawaan), decimal (bawaan), decimal (bawaan), decimal (bawaan) |
+| ✅ | Halaman judul bab: nomor bawah-tengah; halaman lain kanan-atas | 5/5 section bab |
 | ✅ | Daftar Pustaka bernomor di bawah tengah pada semua halaman |  |
-| ✅ | Lampiran bernomor berawalan 'L' | footer lampiran: 'L18…' |
+| ✅ | Lampiran bernomor berawalan 'L' | footer lampiran: 'L………' |
 | ✅ | Bagian awal memuat HALAMAN PERSETUJUAN DOSEN PEMBIMBING |  |
 | ✅ | Bagian awal memuat LEMBAR PENGESAHAN |  |
 | ✅ | Bagian awal memuat PERNYATAAN KEASLIAN LAPORAN KERJA PRAKTEK |  |
@@ -33,7 +33,7 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | ✅ | Memuat BAB V PENUTUP |  |
 | ✅ | Memuat DAFTAR PUSTAKA |  |
 | ✅ | Memuat LAMPIRAN |  |
-| ✅ | Gambar dinomori per bab dan berurutan (33 gambar) | [] |
+| ✅ | Gambar dinomori per bab dan berurutan (58 gambar) | [] |
 | ✅ | Tabel dinomori per bab dan berurutan (21 tabel) | [] |
 | ✅ | Modul Program dinomori per bab dan berurutan (9 modul program) | [] |
 | ✅ | Caption tabel berada di atas tabel | [] |
@@ -42,7 +42,7 @@ Dihasilkan otomatis oleh `cek_kepatuhan.py` terhadap `LAPORAN_KP_BELVA_202312066
 | ✅ | Setiap sitasi punya entri di Daftar Pustaka | 32 entri untuk 32 sitasi unik |
 | ✅ | Tidak ada entri Daftar Pustaka yang tidak disitasi | tidak disitasi: [] |
 | ✅ | Tidak ada penanda build tersisa | [] |
-| ✅ | Bagian yang butuh input ditandai jelas (38 penanda) |  |
+| ✅ | Bagian yang butuh input ditandai jelas (3 penanda) |  |
 
 ## Yang tidak dapat diperiksa otomatis
 

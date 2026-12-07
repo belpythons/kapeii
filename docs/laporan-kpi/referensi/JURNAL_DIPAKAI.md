@@ -13,7 +13,7 @@
 | `resistor2018` | I. P. A. E. D. Udayana | 2018 | Jurnal RESISTOR (Rekayasa Sistem Komputer) | STMIK STIKOM Indonesia | 10.31598/jurnalresistor.v1i1.265 | III.3.1.5 |
 | `jatisi2021` | W. C. Umbu Dagha | 2021 | JATISI (Jurnal Teknik Informatika dan Sistem Informasi) | LPPM STMIK Global Informatika MDP | 10.35957/jatisi.v8i3.1052 | III.3.1.2 |
 | `jcsi2021` | M. Jeleń | 2021 | Journal of Computer Sciences Institute | Politechnika Lubelska | 10.35784/jcsi.2724 | III.3.1.2 |
-| `vial2019` | G. Vial | 2019 | IEEE Software | Institute of Electrical and Electronics Engineers (IEEE) | 10.1109/ms.2018.227105428 | III.3.1.3 |
+| `riyanto2023` | N. R. D. Riyanto | 2023 | Jurnal Ilmu Komputer dan Agri-Informatika | Institut Pertanian Bogor | 10.29244/jika.10.1.57-69 | III.3.1.3 (OA) |
 | `gollapudi2022` | R. Gollapudi | 2022 | International Journal of Computational and Experimental Science and Engineering | Iskender AKKURT | 10.22399/ijcesen.5382 | III.3.1.4 |
 | `choina2022` | M. Choina | 2022 | Journal of Computer Sciences Institute | Politechnika Lubelska | 10.35784/jcsi.3000 | III.3.1.3 |
 | `srinivas2016` | M. Srinivas | 2016 | International Journal of Electrical and Computer Engineering (IJECE) | Institute of Advanced Engineering and Science | 10.11591/ijece.v6i1.pp292-297 | I.1.1 |
@@ -21,7 +21,7 @@
 | `setiyani2022` | L. Setiyani | 2022 | Jurnal E-Komtek (Elektro-Komputer-Teknik) | Politeknik Dharma Patria Kebumen | 10.37339/e-komtek.v6i1.860 | III.3.1.8 |
 | `afiifah2022` | K. ’Afiifah | 2022 | INTECH | Universitas Baturaja | 10.54895/intech.v3i1.1261 | III.3.1.8 |
 | `maspupah2024` | A. Maspupah | 2024 | Jurnal Techno Nusa Mandiri | LPPM Universitas Nusa Mandiri | 10.33480/techno.v21i2.5776 | III.3.1.9 |
-| `gupta2018` | N. Gupta | 2018 | ACM Computing Surveys | Association for Computing Machinery (ACM) | 10.1145/3232520 | III.3.1.9 |
+| `adiatma2026` | S. Adiatma, A. Kurniawati | 2026 | SISTEMASI | Universitas Islam Indragiri | 10.32520/stmsi.v15i5.6329 | III.3.1.9 (OA) |
 
 Catatan metadata: nama jurnal dan ejaan judul mengikuti catatan Crossref apa adanya (mis. `gandhi2024` tercatat dengan ejaan penerbit "INTERANTIONAL"). Entri `iamsys2018` memuat catatan penulis ganda berupa afiliasi pada Crossref; entri afiliasi tanpa nama depan dibuang oleh skrip. `rostami2023` tidak memiliki volume dan halaman pada Crossref.
 

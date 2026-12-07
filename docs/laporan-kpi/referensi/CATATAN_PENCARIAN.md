@@ -9,8 +9,8 @@
 4. `verifikasi_pustaka.py`: menarik metadata tiap DOI dari API Crossref dan mencocokkan tahun terbit dengan OpenAlex; entri gagal dibuang. Metadata tidak diketik tangan. Membuat entri IEEE tanpa nomor, `.bib`, dan `.ris`.
 
 ## Batas verifikasi
-- Resolusi `doi.org` tidak terjangkau dari lingkungan penyusunan; verifikasi memakai API Crossref (agen registrasi DOI) dan OpenAlex. Tiap entri memiliki DOI yang terdaftar di Crossref.
-- Dukungan klaim ditinjau dari abstrak, bukan isi lengkap artikel.
+- Seluruh 18 entri jurnal pada `terverifikasi.json` telah diverifikasi berstatus *open access* (`open_access.is_oa = true`) melalui API OpenAlex dan memiliki `oa_url` serta DOI terdaftar di Crossref. Dua kandidat sebelumnya yang berstatus tertutup (`vial2019` dan `gupta2018`) dibuang dan diganti dengan artikel *open access* terakreditasi Indonesia (`riyanto2023` dan `adiatma2026`).
+- Dukungan klaim ditinjau dari abstrak OpenAlex dan verifikasi akses terbuka; rincian bagian yang dibaca dicatat pada `RINGKASAN_RELEVANSI.md`.
 - Tidak ditemukan artikel yang memadai untuk Quartz, *use case diagram*, dan pengembangan iteratif; ketiganya ditulis tanpa sitasi. Satu kandidat (*Analysis of Different ORM Tools...*, DOI 10.15379/ijmst.v10i1.2842) dibuang karena terbit pada jurnal dengan lingkup (ilmu membran) yang tidak sesuai dengan topiknya.
 - SINTA dan Garuda tidak dipakai langsung; jurnal nasional yang dipakai ditemukan lewat Crossref dan OpenAlex.
 

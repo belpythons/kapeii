@@ -28,11 +28,12 @@ Pemeriksaan data H2: salin `local/data/kpi.mv.db.clean` ke direktori kerja sebag
 - Daftar isi diperbarui lewat LibreOffice UNO (SES: Word/pywin32). LibreOffice menggabungkan satu section kosong dan mengubah format nomor halaman menjadi desimal, sehingga `build_laporan.py` memulihkan format romawi/latin/lampiran sesudahnya (`_pulihkan_nomor`). Variabel `SKIP_LO=1` melewati langkah ini.
 - Sumber gambar hanya `gambar/` (SES: tiga folder).
 
-## Blokir yang ditemui
-| Blokir | Dampak | Penanganan |
-|---|---|---|
-| `doi.org` tidak terjangkau; Crossref dan OpenAlex terjangkau | Verifikasi lewat API Crossref dicocokkan OpenAlex | 18 jurnal terverifikasi; dukungan klaim dari abstrak saja |
-| `com.badaklng:platform` 2.0.0 hanya di Gitea internal (tidak terjangkau); `kpi.war` hanya penunjuk LFS | Aplikasi tidak dapat dibangun, tanpa tangkapan layar dan uji fungsional | Dilaporkan sebagai batasan; pemeriksaan data memakai H2 |
+## Pembaruan lanjutan (7 Des 2026)
+- **Lampiran 2**: Disalin dari SES (`logbook-01.jpg`..`logbook-21.jpg`); tabel logbook mingguan tulisan agen dihapus dan `Tabel L.n` dinomori ulang (`Tabel L.1`..`L.5`).
+- **Build & Uji Dinamis**: `mvn -Ph2 test` dijalankan di modul `boot` dengan JDK 25.0.2 dan `platform` 2.0.0 (13/13 lulus, `bukti/mvn-test.txt`), ditambah uji rute HTTP (`bukti/uji-rute.txt`).
+- **Tangkapan layar**: `tangkap_layar.js` (Playwright Chromium, `1366x768` skala 2 + `390x844`) menghasilkan 15 tangkapan layar yang disamarkan dengan Pillow dan disisipkan ke Subbab 4.2.4 dan Lampiran 7.
+- **Pustaka & Sitasi**: 2 entri tertutup (`vial2019`, `gupta2018`) diganti dengan entri *open access* (`riyanto2023`, `adiatma2026`); pemeriksaan otomatis lewat `python docs/laporan-kpi/periksa_sitasi.py` (`bukti/periksa-sitasi.txt`).
+- **Build akhir**: `python docs/laporan-kpi/build_laporan.py` (Word memperbarui Daftar Isi), `python docs/laporan-kpi/cek_kepatuhan.py` -> **37/37 lulus**, PDF Word **135 halaman**.
 | Hook privasi menolak skrip SES yang memuat surel | Skrip tidak disalin | Skrip pustaka ditulis ulang tanpa data pribadi |
 | Aplikasi utuh tidak dapat dijalankan (platform jar internal, JDK 25) | Tanpa tangkapan layar aplikasi baru, tanpa uji Playwright, tanpa uji persetujuan PIC dan Quartz | Dilaporkan; uji dinamis memakai harness H2 |
 | Snapshot H2 berupa penunjuk LFS | Data tidak terbaca | `git lfs pull` (570 MB) |
